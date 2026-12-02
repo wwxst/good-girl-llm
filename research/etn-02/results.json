@@ -1,0 +1,8933 @@
+{
+  "config": {
+    "N": 64,
+    "B": 10000,
+    "D": 6,
+    "seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "train": 16,
+    "library": [
+      5,
+      40
+    ]
+  },
+  "summary": {
+    "composed_bfs": {
+      "tasks": 40,
+      "exact": 14,
+      "meanCandidates": 8308.725,
+      "meanAccuracy": 0.35
+    },
+    "composed_bidir": {
+      "tasks": 40,
+      "exact": 40,
+      "meanCandidates": 323.175,
+      "meanAccuracy": 1
+    },
+    "composed_skill5": {
+      "tasks": 40,
+      "exact": 40,
+      "meanCandidates": 106.725,
+      "meanAccuracy": 1
+    },
+    "composed_skill40": {
+      "tasks": 40,
+      "exact": 40,
+      "meanCandidates": 417.35,
+      "meanAccuracy": 1
+    },
+    "composed_biSkill5": {
+      "tasks": 40,
+      "exact": 40,
+      "meanCandidates": 20.025,
+      "meanAccuracy": 1
+    },
+    "composed_biSkill40": {
+      "tasks": 40,
+      "exact": 40,
+      "meanCandidates": 55.025,
+      "meanAccuracy": 1
+    },
+    "composed_portfolio5": {
+      "tasks": 40,
+      "exact": 40,
+      "meanCandidates": 106.725,
+      "meanAccuracy": 1
+    },
+    "composed_portfolio40": {
+      "tasks": 40,
+      "exact": 40,
+      "meanCandidates": 417.35,
+      "meanAccuracy": 1
+    },
+    "random_bfs": {
+      "tasks": 40,
+      "exact": 20,
+      "meanCandidates": 5645.65,
+      "meanAccuracy": 0.5
+    },
+    "random_bidir": {
+      "tasks": 40,
+      "exact": 40,
+      "meanCandidates": 227.875,
+      "meanAccuracy": 1
+    },
+    "random_skill5": {
+      "tasks": 40,
+      "exact": 22,
+      "meanCandidates": 6219.775,
+      "meanAccuracy": 0.55
+    },
+    "random_skill40": {
+      "tasks": 40,
+      "exact": 16,
+      "meanCandidates": 7118.575,
+      "meanAccuracy": 0.4
+    },
+    "random_biSkill5": {
+      "tasks": 40,
+      "exact": 40,
+      "meanCandidates": 869.05,
+      "meanAccuracy": 1
+    },
+    "random_biSkill40": {
+      "tasks": 40,
+      "exact": 34,
+      "meanCandidates": 2869.25,
+      "meanAccuracy": 0.85
+    },
+    "random_portfolio5": {
+      "tasks": 40,
+      "exact": 40,
+      "meanCandidates": 1129.625,
+      "meanAccuracy": 1
+    },
+    "random_portfolio40": {
+      "tasks": 40,
+      "exact": 40,
+      "meanCandidates": 1134.95,
+      "meanAccuracy": 1
+    }
+  },
+  "rows": [
+    {
+      "seed": 11,
+      "task": 0,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 11,
+      "task": 0,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 451,
+      "code": [
+        "rot1",
+        "rot1",
+        "add7",
+        "add7",
+        "swap",
+        "xor42"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 0,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 106,
+      "code": [
+        "skill2",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 0,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 421,
+      "code": [
+        "skill2",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 0,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 18,
+      "code": [
+        "skill2",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 0,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 53,
+      "code": [
+        "skill2",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 0,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 106,
+      "code": [
+        "skill2",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 0,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 421,
+      "code": [
+        "skill2",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 1,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 11,
+      "task": 1,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 285,
+      "code": [
+        "mul5",
+        "xor13",
+        "mul5",
+        "rot1",
+        "rot1",
+        "add7"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 1,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 97,
+      "code": [
+        "skill1",
+        "skill2"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 1,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 377,
+      "code": [
+        "skill1",
+        "skill2"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 1,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 20,
+      "code": [
+        "skill1",
+        "skill2"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 1,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 55,
+      "code": [
+        "skill1",
+        "skill2"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 1,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 97,
+      "code": [
+        "skill1",
+        "skill2"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 1,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 377,
+      "code": [
+        "skill1",
+        "skill2"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 2,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 11,
+      "task": 2,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 382,
+      "code": [
+        "xor13",
+        "swap",
+        "mul5",
+        "mul5",
+        "xor13",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 2,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 118,
+      "code": [
+        "skill3",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 2,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 468,
+      "code": [
+        "skill3",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 2,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 19,
+      "code": [
+        "skill3",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 2,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 54,
+      "code": [
+        "skill3",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 2,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 118,
+      "code": [
+        "skill3",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 2,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 468,
+      "code": [
+        "skill3",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 3,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 11,
+      "task": 3,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 383,
+      "code": [
+        "mul5",
+        "xor13",
+        "mul5",
+        "swap",
+        "xor13",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 3,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 98,
+      "code": [
+        "skill1",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 3,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 378,
+      "code": [
+        "skill1",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 3,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 21,
+      "code": [
+        "skill1",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 3,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 56,
+      "code": [
+        "skill1",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 3,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 98,
+      "code": [
+        "skill1",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 3,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 378,
+      "code": [
+        "skill1",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 4,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 11,
+      "task": 4,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 285,
+      "code": [
+        "add7",
+        "swap",
+        "xor42",
+        "rot1",
+        "rot1",
+        "add7"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 4,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 86,
+      "code": [
+        "skill0",
+        "skill2"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 4,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 331,
+      "code": [
+        "skill0",
+        "skill2"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 4,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 20,
+      "code": [
+        "skill0",
+        "skill2"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 4,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 55,
+      "code": [
+        "skill0",
+        "skill2"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 4,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 86,
+      "code": [
+        "skill0",
+        "skill2"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 4,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 331,
+      "code": [
+        "skill0",
+        "skill2"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 5,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 11,
+      "task": 5,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 439,
+      "code": [
+        "add7",
+        "swap",
+        "xor42",
+        "add7",
+        "rot1",
+        "xor42"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 5,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 88,
+      "code": [
+        "skill0",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 5,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 333,
+      "code": [
+        "skill0",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 5,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 22,
+      "code": [
+        "skill0",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 5,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 57,
+      "code": [
+        "skill0",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 5,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 88,
+      "code": [
+        "skill0",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 5,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 333,
+      "code": [
+        "skill0",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 6,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 8956,
+      "code": [
+        "add7",
+        "rot1",
+        "xor42",
+        "mul5",
+        "xor13",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 6,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 382,
+      "code": [
+        "add7",
+        "rot1",
+        "xor42",
+        "mul5",
+        "xor13",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 6,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 129,
+      "code": [
+        "skill4",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 6,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 514,
+      "code": [
+        "skill4",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 6,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 19,
+      "code": [
+        "skill4",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 6,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 54,
+      "code": [
+        "skill4",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 6,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 129,
+      "code": [
+        "skill4",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 6,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 514,
+      "code": [
+        "skill4",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 7,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 7906,
+      "code": [
+        "add7",
+        "xor13",
+        "swap",
+        "xor42",
+        "swap",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 7,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 383,
+      "code": [
+        "add7",
+        "swap",
+        "xor42",
+        "swap",
+        "xor13",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 7,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 87,
+      "code": [
+        "skill0",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 7,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 332,
+      "code": [
+        "skill0",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 7,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 21,
+      "code": [
+        "skill0",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 7,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 56,
+      "code": [
+        "skill0",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 7,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 87,
+      "code": [
+        "skill0",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 7,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 332,
+      "code": [
+        "skill0",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 8,
+      "phase": "random",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 11,
+      "task": 8,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 282,
+      "code": [
+        "swap",
+        "rot1",
+        "swap",
+        "xor42",
+        "xor13",
+        "add7"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 8,
+      "phase": "random",
+      "model": "skill5",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 11,
+      "task": 8,
+      "phase": "random",
+      "model": "skill40",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 11,
+      "task": 8,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1513,
+      "code": [
+        "swap",
+        "rot1",
+        "swap",
+        "xor42",
+        "xor13",
+        "add7"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 8,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 2225,
+      "code": [
+        "xor13",
+        "distractor22",
+        "distractor5",
+        "add7"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 8,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1282,
+      "code": [
+        "swap",
+        "rot1",
+        "swap",
+        "xor42",
+        "xor13",
+        "add7"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 8,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1282,
+      "code": [
+        "swap",
+        "rot1",
+        "swap",
+        "xor42",
+        "xor13",
+        "add7"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 9,
+      "phase": "random",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 544,
+      "code": [
+        "xor13",
+        "swap",
+        "xor42",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 9,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 68,
+      "code": [
+        "swap",
+        "xor42",
+        "xor13",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 9,
+      "phase": "random",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 2963,
+      "code": [
+        "xor13",
+        "swap",
+        "xor42",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 9,
+      "phase": "random",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 4788,
+      "code": [
+        "xor13",
+        "distractor5",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 9,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 178,
+      "code": [
+        "swap",
+        "xor42",
+        "xor13",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 9,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 155,
+      "code": [
+        "xor13",
+        "distractor5",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 9,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1068,
+      "code": [
+        "swap",
+        "xor42",
+        "xor13",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 9,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1068,
+      "code": [
+        "swap",
+        "xor42",
+        "xor13",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 10,
+      "phase": "random",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 550,
+      "code": [
+        "xor13",
+        "xor42",
+        "add7",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 10,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 67,
+      "code": [
+        "xor13",
+        "xor42",
+        "add7",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 10,
+      "phase": "random",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 3018,
+      "code": [
+        "xor13",
+        "xor42",
+        "add7",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 10,
+      "phase": "random",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 4650,
+      "code": [
+        "xor13",
+        "distractor2",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 10,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 177,
+      "code": [
+        "xor13",
+        "xor42",
+        "add7",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 10,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 152,
+      "code": [
+        "xor13",
+        "distractor2",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 10,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1067,
+      "code": [
+        "xor13",
+        "xor42",
+        "add7",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 10,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1067,
+      "code": [
+        "xor13",
+        "xor42",
+        "add7",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 11,
+      "phase": "random",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 11,
+      "task": 11,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 324,
+      "code": [
+        "swap",
+        "mul5",
+        "mul5",
+        "xor42",
+        "mul5",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 11,
+      "phase": "random",
+      "model": "skill5",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 11,
+      "task": 11,
+      "phase": "random",
+      "model": "skill40",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 11,
+      "task": 11,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1645,
+      "code": [
+        "xor13",
+        "skill3",
+        "mul5",
+        "xor42",
+        "mul5",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 11,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 6654,
+      "code": [
+        "xor13",
+        "skill3",
+        "distractor18",
+        "mul5",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 11,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1324,
+      "code": [
+        "swap",
+        "mul5",
+        "mul5",
+        "xor42",
+        "mul5",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 11,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1324,
+      "code": [
+        "swap",
+        "mul5",
+        "mul5",
+        "xor42",
+        "mul5",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 12,
+      "phase": "random",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 814,
+      "code": [
+        "mul5",
+        "xor13",
+        "swap",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 12,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 68,
+      "code": [
+        "mul5",
+        "swap",
+        "xor13",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 12,
+      "phase": "random",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 54,
+      "code": [
+        "mul5",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 12,
+      "phase": "random",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 194,
+      "code": [
+        "mul5",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 12,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 21,
+      "code": [
+        "mul5",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 12,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 56,
+      "code": [
+        "mul5",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 12,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 54,
+      "code": [
+        "mul5",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 12,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 194,
+      "code": [
+        "mul5",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 13,
+      "phase": "random",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 824,
+      "code": [
+        "mul5",
+        "rot1",
+        "add7",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 13,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 55,
+      "code": [
+        "mul5",
+        "rot1",
+        "add7",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 13,
+      "phase": "random",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 5139,
+      "code": [
+        "mul5",
+        "rot1",
+        "add7",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 13,
+      "phase": "random",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1396,
+      "code": [
+        "distractor18",
+        "distractor4"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 13,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 155,
+      "code": [
+        "mul5",
+        "rot1",
+        "add7",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 13,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 62,
+      "code": [
+        "distractor18",
+        "distractor4"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 13,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1055,
+      "code": [
+        "mul5",
+        "rot1",
+        "add7",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 13,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1055,
+      "code": [
+        "mul5",
+        "rot1",
+        "add7",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 14,
+      "phase": "random",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 11,
+      "task": 14,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 421,
+      "code": [
+        "mul5",
+        "rot1",
+        "rot1",
+        "add7",
+        "mul5",
+        "swap"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 14,
+      "phase": "random",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 5824,
+      "code": [
+        "mul5",
+        "skill2",
+        "mul5",
+        "swap"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 14,
+      "phase": "random",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 8405,
+      "code": [
+        "mul5",
+        "skill2",
+        "distractor21"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 14,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 191,
+      "code": [
+        "mul5",
+        "skill2",
+        "mul5",
+        "swap"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 14,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 239,
+      "code": [
+        "mul5",
+        "skill2",
+        "distractor21"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 14,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1421,
+      "code": [
+        "mul5",
+        "rot1",
+        "rot1",
+        "add7",
+        "mul5",
+        "swap"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 14,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1421,
+      "code": [
+        "mul5",
+        "rot1",
+        "rot1",
+        "add7",
+        "mul5",
+        "swap"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 15,
+      "phase": "random",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 28,
+      "code": [
+        "mul5",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 15,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 10,
+      "code": [
+        "mul5",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 15,
+      "phase": "random",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 48,
+      "code": [
+        "mul5",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 15,
+      "phase": "random",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 188,
+      "code": [
+        "mul5",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 15,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 15,
+      "code": [
+        "mul5",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 15,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 50,
+      "code": [
+        "mul5",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 15,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 48,
+      "code": [
+        "mul5",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 11,
+      "task": 15,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 188,
+      "code": [
+        "mul5",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 0,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 9376,
+      "code": [
+        "add7",
+        "mul5",
+        "rot1",
+        "xor13",
+        "add7",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 0,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 374,
+      "code": [
+        "add7",
+        "mul5",
+        "rot1",
+        "xor13",
+        "add7",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 0,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 110,
+      "code": [
+        "skill2",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 0,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 425,
+      "code": [
+        "skill2",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 0,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 22,
+      "code": [
+        "skill2",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 0,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 57,
+      "code": [
+        "skill2",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 0,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 110,
+      "code": [
+        "skill2",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 0,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 425,
+      "code": [
+        "skill2",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 1,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 22,
+      "task": 1,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 374,
+      "code": [
+        "rot1",
+        "add7",
+        "add7",
+        "xor13",
+        "add7",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 1,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 88,
+      "code": [
+        "skill0",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 1,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 333,
+      "code": [
+        "skill0",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 1,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 22,
+      "code": [
+        "skill0",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 1,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 57,
+      "code": [
+        "skill0",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 1,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 88,
+      "code": [
+        "skill0",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 1,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 333,
+      "code": [
+        "skill0",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 2,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 22,
+      "task": 2,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 375,
+      "code": [
+        "rot1",
+        "add7",
+        "add7",
+        "rot1",
+        "add7",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 2,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 87,
+      "code": [
+        "skill0",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 2,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 332,
+      "code": [
+        "skill0",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 2,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 21,
+      "code": [
+        "skill0",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 2,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 56,
+      "code": [
+        "skill0",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 2,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 87,
+      "code": [
+        "skill0",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 2,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 332,
+      "code": [
+        "skill0",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 3,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 9418,
+      "code": [
+        "add7",
+        "mul5",
+        "rot1",
+        "rot1",
+        "add7",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 3,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 375,
+      "code": [
+        "add7",
+        "mul5",
+        "rot1",
+        "rot1",
+        "add7",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 3,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 109,
+      "code": [
+        "skill2",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 3,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 424,
+      "code": [
+        "skill2",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 3,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 21,
+      "code": [
+        "skill2",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 3,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 56,
+      "code": [
+        "skill2",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 3,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 109,
+      "code": [
+        "skill2",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 3,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 424,
+      "code": [
+        "skill2",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 4,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 22,
+      "task": 4,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 374,
+      "code": [
+        "rot1",
+        "add7",
+        "mul5",
+        "xor13",
+        "add7",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 4,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 121,
+      "code": [
+        "skill3",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 4,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 471,
+      "code": [
+        "skill3",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 4,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 22,
+      "code": [
+        "skill3",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 4,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 57,
+      "code": [
+        "skill3",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 4,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 121,
+      "code": [
+        "skill3",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 4,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 471,
+      "code": [
+        "skill3",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 5,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 22,
+      "task": 5,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 375,
+      "code": [
+        "xor42",
+        "mul5",
+        "xor13",
+        "rot1",
+        "add7",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 5,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 98,
+      "code": [
+        "skill1",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 5,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 378,
+      "code": [
+        "skill1",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 5,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 21,
+      "code": [
+        "skill1",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 5,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 56,
+      "code": [
+        "skill1",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 5,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 98,
+      "code": [
+        "skill1",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 5,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 378,
+      "code": [
+        "skill1",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 6,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 9518,
+      "code": [
+        "add7",
+        "mul5",
+        "rot1",
+        "xor42",
+        "mul5",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 6,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 324,
+      "code": [
+        "add7",
+        "mul5",
+        "rot1",
+        "xor42",
+        "mul5",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 6,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 107,
+      "code": [
+        "skill2",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 6,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 422,
+      "code": [
+        "skill2",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 6,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 19,
+      "code": [
+        "skill2",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 6,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 54,
+      "code": [
+        "skill2",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 6,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 107,
+      "code": [
+        "skill2",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 6,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 422,
+      "code": [
+        "skill2",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 7,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 22,
+      "task": 7,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 273,
+      "code": [
+        "xor42",
+        "mul5",
+        "xor13",
+        "rot1",
+        "add7",
+        "add7"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 7,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 95,
+      "code": [
+        "skill1",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 7,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 375,
+      "code": [
+        "skill1",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 7,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 18,
+      "code": [
+        "skill1",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 7,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 53,
+      "code": [
+        "skill1",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 7,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 95,
+      "code": [
+        "skill1",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 7,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 375,
+      "code": [
+        "skill1",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 8,
+      "phase": "random",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 429,
+      "code": [
+        "xor13",
+        "add7",
+        "rot1",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 8,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 63,
+      "code": [
+        "xor13",
+        "add7",
+        "rot1",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 8,
+      "phase": "random",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 2588,
+      "code": [
+        "xor13",
+        "add7",
+        "rot1",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 8,
+      "phase": "random",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 5109,
+      "code": [
+        "xor13",
+        "distractor14",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 8,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 168,
+      "code": [
+        "xor13",
+        "add7",
+        "rot1",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 8,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 164,
+      "code": [
+        "xor13",
+        "distractor14",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 8,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1063,
+      "code": [
+        "xor13",
+        "add7",
+        "rot1",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 8,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1063,
+      "code": [
+        "xor13",
+        "add7",
+        "rot1",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 9,
+      "phase": "random",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 22,
+      "task": 9,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 301,
+      "code": [
+        "swap",
+        "mul5",
+        "xor13",
+        "add7",
+        "xor42",
+        "add7"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 9,
+      "phase": "random",
+      "model": "skill5",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 22,
+      "task": 9,
+      "phase": "random",
+      "model": "skill40",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 22,
+      "task": 9,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1541,
+      "code": [
+        "swap",
+        "mul5",
+        "xor13",
+        "add7",
+        "xor42",
+        "add7"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 9,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 22,
+      "task": 9,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1301,
+      "code": [
+        "swap",
+        "mul5",
+        "xor13",
+        "add7",
+        "xor42",
+        "add7"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 9,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1301,
+      "code": [
+        "swap",
+        "mul5",
+        "xor13",
+        "add7",
+        "xor42",
+        "add7"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 10,
+      "phase": "random",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 22,
+      "task": 10,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 301,
+      "code": [
+        "swap",
+        "mul5",
+        "rot1",
+        "add7",
+        "xor42",
+        "add7"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 10,
+      "phase": "random",
+      "model": "skill5",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 22,
+      "task": 10,
+      "phase": "random",
+      "model": "skill40",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 22,
+      "task": 10,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1541,
+      "code": [
+        "swap",
+        "mul5",
+        "rot1",
+        "add7",
+        "xor42",
+        "add7"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 10,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 22,
+      "task": 10,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1301,
+      "code": [
+        "swap",
+        "mul5",
+        "rot1",
+        "add7",
+        "xor42",
+        "add7"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 10,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1301,
+      "code": [
+        "swap",
+        "mul5",
+        "rot1",
+        "add7",
+        "xor42",
+        "add7"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 11,
+      "phase": "random",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 22,
+      "task": 11,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 338,
+      "code": [
+        "mul5",
+        "rot1",
+        "add7",
+        "xor13",
+        "add7",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 11,
+      "phase": "random",
+      "model": "skill5",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 22,
+      "task": 11,
+      "phase": "random",
+      "model": "skill40",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 22,
+      "task": 11,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1718,
+      "code": [
+        "mul5",
+        "rot1",
+        "add7",
+        "xor13",
+        "add7",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 11,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 22,
+      "task": 11,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1338,
+      "code": [
+        "mul5",
+        "rot1",
+        "add7",
+        "xor13",
+        "add7",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 11,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1338,
+      "code": [
+        "mul5",
+        "rot1",
+        "add7",
+        "xor13",
+        "add7",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 12,
+      "phase": "random",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 889,
+      "code": [
+        "mul5",
+        "mul5",
+        "xor42",
+        "add7"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 12,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 54,
+      "code": [
+        "mul5",
+        "mul5",
+        "xor42",
+        "add7"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 12,
+      "phase": "random",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 5160,
+      "code": [
+        "mul5",
+        "mul5",
+        "xor42",
+        "add7"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 12,
+      "phase": "random",
+      "model": "skill40",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 22,
+      "task": 12,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 149,
+      "code": [
+        "mul5",
+        "mul5",
+        "xor42",
+        "add7"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 12,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 2214,
+      "code": [
+        "mul5",
+        "mul5",
+        "xor42",
+        "add7"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 12,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1054,
+      "code": [
+        "mul5",
+        "mul5",
+        "xor42",
+        "add7"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 12,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1054,
+      "code": [
+        "mul5",
+        "mul5",
+        "xor42",
+        "add7"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 13,
+      "phase": "random",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 22,
+      "task": 13,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 424,
+      "code": [
+        "add7",
+        "swap",
+        "rot1",
+        "mul5",
+        "mul5",
+        "swap"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 13,
+      "phase": "random",
+      "model": "skill5",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 22,
+      "task": 13,
+      "phase": "random",
+      "model": "skill40",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 22,
+      "task": 13,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1973,
+      "code": [
+        "add7",
+        "swap",
+        "rot1",
+        "mul5",
+        "mul5",
+        "swap"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 13,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 22,
+      "task": 13,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1424,
+      "code": [
+        "add7",
+        "swap",
+        "rot1",
+        "mul5",
+        "mul5",
+        "swap"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 13,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1424,
+      "code": [
+        "add7",
+        "swap",
+        "rot1",
+        "mul5",
+        "mul5",
+        "swap"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 14,
+      "phase": "random",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 263,
+      "code": [
+        "add7",
+        "add7",
+        "xor42",
+        "swap"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 14,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 78,
+      "code": [
+        "add7",
+        "add7",
+        "xor42",
+        "swap"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 14,
+      "phase": "random",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1413,
+      "code": [
+        "add7",
+        "add7",
+        "xor42",
+        "swap"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 14,
+      "phase": "random",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 2192,
+      "code": [
+        "add7",
+        "add7",
+        "distractor18"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 14,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 193,
+      "code": [
+        "add7",
+        "add7",
+        "xor42",
+        "swap"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 14,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 93,
+      "code": [
+        "add7",
+        "add7",
+        "distractor18"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 14,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1078,
+      "code": [
+        "add7",
+        "add7",
+        "xor42",
+        "swap"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 14,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1078,
+      "code": [
+        "add7",
+        "add7",
+        "xor42",
+        "swap"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 15,
+      "phase": "random",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 22,
+      "task": 15,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 356,
+      "code": [
+        "swap",
+        "mul5",
+        "rot1",
+        "xor13",
+        "mul5",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 15,
+      "phase": "random",
+      "model": "skill5",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 22,
+      "task": 15,
+      "phase": "random",
+      "model": "skill40",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 22,
+      "task": 15,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1751,
+      "code": [
+        "swap",
+        "mul5",
+        "rot1",
+        "xor13",
+        "mul5",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 15,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 22,
+      "task": 15,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1356,
+      "code": [
+        "swap",
+        "mul5",
+        "rot1",
+        "xor13",
+        "mul5",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 22,
+      "task": 15,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1356,
+      "code": [
+        "swap",
+        "mul5",
+        "rot1",
+        "xor13",
+        "mul5",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 0,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1116,
+      "code": [
+        "xor42",
+        "rot1",
+        "add7",
+        "xor42"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 0,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 79,
+      "code": [
+        "xor42",
+        "rot1",
+        "add7",
+        "xor42"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 0,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 85,
+      "code": [
+        "skill0",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 0,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 330,
+      "code": [
+        "skill0",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 0,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 19,
+      "code": [
+        "skill0",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 0,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 54,
+      "code": [
+        "skill0",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 0,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 85,
+      "code": [
+        "skill0",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 0,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 330,
+      "code": [
+        "skill0",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 1,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 396,
+      "code": [
+        "add7",
+        "xor42",
+        "add7",
+        "xor42"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 1,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 79,
+      "code": [
+        "add7",
+        "xor42",
+        "add7",
+        "xor42"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 1,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 107,
+      "code": [
+        "skill2",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 1,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 422,
+      "code": [
+        "skill2",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 1,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 19,
+      "code": [
+        "skill2",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 1,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 54,
+      "code": [
+        "skill2",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 1,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 107,
+      "code": [
+        "skill2",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 1,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 422,
+      "code": [
+        "skill2",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 2,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 614,
+      "code": [
+        "rot1",
+        "xor13",
+        "rot1",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 2,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 57,
+      "code": [
+        "rot1",
+        "xor13",
+        "rot1",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 2,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 87,
+      "code": [
+        "skill0",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 2,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 332,
+      "code": [
+        "skill0",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 2,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 18,
+      "code": [
+        "skill3",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 2,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 53,
+      "code": [
+        "skill3",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 2,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 87,
+      "code": [
+        "skill0",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 2,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 332,
+      "code": [
+        "skill0",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 3,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 738,
+      "code": [
+        "rot1",
+        "xor42",
+        "add7",
+        "xor42"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 3,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 79,
+      "code": [
+        "rot1",
+        "xor42",
+        "add7",
+        "xor42"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 3,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 118,
+      "code": [
+        "skill3",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 3,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 468,
+      "code": [
+        "skill3",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 3,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 19,
+      "code": [
+        "skill3",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 3,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 54,
+      "code": [
+        "skill3",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 3,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 118,
+      "code": [
+        "skill3",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 3,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 468,
+      "code": [
+        "skill3",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 4,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1056,
+      "code": [
+        "swap",
+        "xor42",
+        "add7",
+        "xor42"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 4,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 79,
+      "code": [
+        "swap",
+        "xor42",
+        "add7",
+        "xor42"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 4,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 129,
+      "code": [
+        "skill4",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 4,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 514,
+      "code": [
+        "skill4",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 4,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 19,
+      "code": [
+        "skill4",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 4,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 54,
+      "code": [
+        "skill4",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 4,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 129,
+      "code": [
+        "skill4",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 4,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 514,
+      "code": [
+        "skill4",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 5,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 33,
+      "task": 5,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 331,
+      "code": [
+        "xor13",
+        "swap",
+        "xor42",
+        "add7",
+        "xor42",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 5,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 130,
+      "code": [
+        "skill4",
+        "skill2"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 5,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 515,
+      "code": [
+        "skill4",
+        "skill2"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 5,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 20,
+      "code": [
+        "skill4",
+        "skill2"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 5,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 55,
+      "code": [
+        "skill4",
+        "skill2"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 5,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 130,
+      "code": [
+        "skill4",
+        "skill2"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 5,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 515,
+      "code": [
+        "skill4",
+        "skill2"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 6,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 530,
+      "code": [
+        "xor13",
+        "swap",
+        "rot1",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 6,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 57,
+      "code": [
+        "xor13",
+        "swap",
+        "rot1",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 6,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 128,
+      "code": [
+        "skill4",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 6,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 513,
+      "code": [
+        "skill4",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 6,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 18,
+      "code": [
+        "skill4",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 6,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 53,
+      "code": [
+        "skill4",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 6,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 128,
+      "code": [
+        "skill4",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 6,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 513,
+      "code": [
+        "skill4",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 7,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 33,
+      "task": 7,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 333,
+      "code": [
+        "xor13",
+        "add7",
+        "xor42",
+        "rot1",
+        "xor42",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 7,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 98,
+      "code": [
+        "skill1",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 7,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 378,
+      "code": [
+        "skill1",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 7,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 21,
+      "code": [
+        "skill1",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 7,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 56,
+      "code": [
+        "skill1",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 7,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 98,
+      "code": [
+        "skill1",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 7,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 378,
+      "code": [
+        "skill1",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 8,
+      "phase": "random",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 33,
+      "task": 8,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 340,
+      "code": [
+        "rot1",
+        "add7",
+        "xor42",
+        "mul5",
+        "add7",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 8,
+      "phase": "random",
+      "model": "skill5",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 33,
+      "task": 8,
+      "phase": "random",
+      "model": "skill40",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 33,
+      "task": 8,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1599,
+      "code": [
+        "rot1",
+        "add7",
+        "xor42",
+        "mul5",
+        "add7",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 8,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 2301,
+      "code": [
+        "distractor5",
+        "distractor6",
+        "add7",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 8,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1340,
+      "code": [
+        "rot1",
+        "add7",
+        "xor42",
+        "mul5",
+        "add7",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 8,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1340,
+      "code": [
+        "rot1",
+        "add7",
+        "xor42",
+        "mul5",
+        "add7",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 9,
+      "phase": "random",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 868,
+      "code": [
+        "mul5",
+        "mul5",
+        "xor13",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 9,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 68,
+      "code": [
+        "mul5",
+        "mul5",
+        "xor13",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 9,
+      "phase": "random",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 4657,
+      "code": [
+        "mul5",
+        "mul5",
+        "xor13",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 9,
+      "phase": "random",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 2050,
+      "code": [
+        "distractor32",
+        "distractor14"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 9,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 178,
+      "code": [
+        "mul5",
+        "mul5",
+        "xor13",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 9,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 72,
+      "code": [
+        "distractor32",
+        "distractor14"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 9,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1068,
+      "code": [
+        "mul5",
+        "mul5",
+        "xor13",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 9,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1068,
+      "code": [
+        "mul5",
+        "mul5",
+        "xor13",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 10,
+      "phase": "random",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 697,
+      "code": [
+        "rot1",
+        "mul5",
+        "swap",
+        "add7"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 10,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 53,
+      "code": [
+        "rot1",
+        "mul5",
+        "swap",
+        "add7"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 10,
+      "phase": "random",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 3587,
+      "code": [
+        "rot1",
+        "mul5",
+        "swap",
+        "add7"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 10,
+      "phase": "random",
+      "model": "skill40",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 33,
+      "task": 10,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 148,
+      "code": [
+        "rot1",
+        "mul5",
+        "swap",
+        "add7"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 10,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 2213,
+      "code": [
+        "rot1",
+        "mul5",
+        "swap",
+        "add7"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 10,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1053,
+      "code": [
+        "rot1",
+        "mul5",
+        "swap",
+        "add7"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 10,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1053,
+      "code": [
+        "rot1",
+        "mul5",
+        "swap",
+        "add7"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 11,
+      "phase": "random",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 33,
+      "task": 11,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 333,
+      "code": [
+        "rot1",
+        "rot1",
+        "swap",
+        "rot1",
+        "xor42",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 11,
+      "phase": "random",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 3475,
+      "code": [
+        "rot1",
+        "rot1",
+        "swap",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 11,
+      "phase": "random",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 7508,
+      "code": [
+        "rot1",
+        "distractor26",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 11,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 247,
+      "code": [
+        "rot1",
+        "rot1",
+        "swap",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 11,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 222,
+      "code": [
+        "rot1",
+        "distractor26",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 11,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1333,
+      "code": [
+        "rot1",
+        "rot1",
+        "swap",
+        "rot1",
+        "xor42",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 11,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1333,
+      "code": [
+        "rot1",
+        "rot1",
+        "swap",
+        "rot1",
+        "xor42",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 12,
+      "phase": "random",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 33,
+      "task": 12,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 424,
+      "code": [
+        "xor42",
+        "mul5",
+        "mul5",
+        "mul5",
+        "mul5",
+        "swap"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 12,
+      "phase": "random",
+      "model": "skill5",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 33,
+      "task": 12,
+      "phase": "random",
+      "model": "skill40",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 33,
+      "task": 12,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1852,
+      "code": [
+        "xor42",
+        "mul5",
+        "mul5",
+        "mul5",
+        "mul5",
+        "swap"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 12,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 2396,
+      "code": [
+        "distractor6",
+        "distractor32",
+        "mul5",
+        "swap"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 12,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1424,
+      "code": [
+        "xor42",
+        "mul5",
+        "mul5",
+        "mul5",
+        "mul5",
+        "swap"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 12,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1424,
+      "code": [
+        "xor42",
+        "mul5",
+        "mul5",
+        "mul5",
+        "mul5",
+        "swap"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 13,
+      "phase": "random",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 33,
+      "task": 13,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 350,
+      "code": [
+        "mul5",
+        "add7",
+        "xor42",
+        "xor13",
+        "rot1",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 13,
+      "phase": "random",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 5140,
+      "code": [
+        "mul5",
+        "skill2",
+        "rot1",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 13,
+      "phase": "random",
+      "model": "skill40",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 33,
+      "task": 13,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 168,
+      "code": [
+        "mul5",
+        "skill2",
+        "rot1",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 13,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 2264,
+      "code": [
+        "distractor23",
+        "distractor9",
+        "skill3",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 13,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1350,
+      "code": [
+        "mul5",
+        "add7",
+        "xor42",
+        "xor13",
+        "rot1",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 13,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1350,
+      "code": [
+        "mul5",
+        "add7",
+        "xor42",
+        "xor13",
+        "rot1",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 14,
+      "phase": "random",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 342,
+      "code": [
+        "add7",
+        "mul5",
+        "xor13",
+        "xor42"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 14,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 60,
+      "code": [
+        "add7",
+        "mul5",
+        "xor42",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 14,
+      "phase": "random",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1579,
+      "code": [
+        "add7",
+        "mul5",
+        "xor13",
+        "xor42"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 14,
+      "phase": "random",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 2320,
+      "code": [
+        "add7",
+        "mul5",
+        "distractor8"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 14,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 160,
+      "code": [
+        "add7",
+        "mul5",
+        "xor42",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 14,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 96,
+      "code": [
+        "add7",
+        "mul5",
+        "distractor8"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 14,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1060,
+      "code": [
+        "add7",
+        "mul5",
+        "xor42",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 14,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1060,
+      "code": [
+        "add7",
+        "mul5",
+        "xor42",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 15,
+      "phase": "random",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 33,
+      "task": 15,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 437,
+      "code": [
+        "xor42",
+        "swap",
+        "xor42",
+        "swap",
+        "add7",
+        "xor42"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 15,
+      "phase": "random",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 3209,
+      "code": [
+        "xor13",
+        "skill4",
+        "skill4",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 15,
+      "phase": "random",
+      "model": "skill40",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 33,
+      "task": 15,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 163,
+      "code": [
+        "skill4",
+        "skill4",
+        "skill2",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 15,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 2263,
+      "code": [
+        "skill4",
+        "skill4",
+        "skill2",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 15,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1437,
+      "code": [
+        "xor42",
+        "swap",
+        "xor42",
+        "swap",
+        "add7",
+        "xor42"
+      ]
+    },
+    {
+      "seed": 33,
+      "task": 15,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1437,
+      "code": [
+        "xor42",
+        "swap",
+        "xor42",
+        "swap",
+        "add7",
+        "xor42"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 0,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 44,
+      "task": 0,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 298,
+      "code": [
+        "swap",
+        "xor42",
+        "swap",
+        "mul5",
+        "swap",
+        "add7"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 0,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 119,
+      "code": [
+        "skill3",
+        "skill2"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 0,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 469,
+      "code": [
+        "skill3",
+        "skill2"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 0,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 20,
+      "code": [
+        "skill3",
+        "skill2"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 0,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 55,
+      "code": [
+        "skill3",
+        "skill2"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 0,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 119,
+      "code": [
+        "skill3",
+        "skill2"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 0,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 469,
+      "code": [
+        "skill3",
+        "skill2"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 1,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 44,
+      "task": 1,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 431,
+      "code": [
+        "swap",
+        "add7",
+        "xor42",
+        "swap",
+        "xor42",
+        "swap"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 1,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 131,
+      "code": [
+        "skill4",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 1,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 516,
+      "code": [
+        "skill4",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 1,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 21,
+      "code": [
+        "skill4",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 1,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 56,
+      "code": [
+        "skill4",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 1,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 131,
+      "code": [
+        "skill4",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 1,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 516,
+      "code": [
+        "skill4",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 2,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 44,
+      "task": 2,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 437,
+      "code": [
+        "mul5",
+        "rot1",
+        "mul5",
+        "swap",
+        "add7",
+        "xor42"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 2,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 99,
+      "code": [
+        "skill1",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 2,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 379,
+      "code": [
+        "skill1",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 2,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 22,
+      "code": [
+        "skill1",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 2,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 57,
+      "code": [
+        "skill1",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 2,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 99,
+      "code": [
+        "skill1",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 2,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 379,
+      "code": [
+        "skill1",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 3,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 44,
+      "task": 3,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 431,
+      "code": [
+        "xor13",
+        "swap",
+        "mul5",
+        "swap",
+        "xor42",
+        "swap"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 3,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 87,
+      "code": [
+        "skill0",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 3,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 332,
+      "code": [
+        "skill0",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 3,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 21,
+      "code": [
+        "skill0",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 3,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 56,
+      "code": [
+        "skill0",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 3,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 87,
+      "code": [
+        "skill0",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 3,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 332,
+      "code": [
+        "skill0",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 4,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 44,
+      "task": 4,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 431,
+      "code": [
+        "mul5",
+        "swap",
+        "add7",
+        "swap",
+        "xor42",
+        "swap"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 4,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 109,
+      "code": [
+        "skill2",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 4,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 424,
+      "code": [
+        "skill2",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 4,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 21,
+      "code": [
+        "skill2",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 4,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 56,
+      "code": [
+        "skill2",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 4,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 109,
+      "code": [
+        "skill2",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 4,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 424,
+      "code": [
+        "skill2",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 5,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 44,
+      "task": 5,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 388,
+      "code": [
+        "mul5",
+        "swap",
+        "add7",
+        "mul5",
+        "rot1",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 5,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 107,
+      "code": [
+        "skill2",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 5,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 422,
+      "code": [
+        "skill2",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 5,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 19,
+      "code": [
+        "skill2",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 5,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 54,
+      "code": [
+        "skill2",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 5,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 107,
+      "code": [
+        "skill2",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 5,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 422,
+      "code": [
+        "skill2",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 6,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 44,
+      "task": 6,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 383,
+      "code": [
+        "mul5",
+        "swap",
+        "add7",
+        "swap",
+        "xor13",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 6,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 106,
+      "code": [
+        "skill2",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 6,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 421,
+      "code": [
+        "skill2",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 6,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 18,
+      "code": [
+        "skill2",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 6,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 53,
+      "code": [
+        "skill2",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 6,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 106,
+      "code": [
+        "skill2",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 6,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 421,
+      "code": [
+        "skill2",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 7,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 44,
+      "task": 7,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 298,
+      "code": [
+        "xor13",
+        "swap",
+        "mul5",
+        "mul5",
+        "swap",
+        "add7"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 7,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 86,
+      "code": [
+        "skill0",
+        "skill2"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 7,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 331,
+      "code": [
+        "skill0",
+        "skill2"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 7,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 20,
+      "code": [
+        "skill0",
+        "skill2"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 7,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 55,
+      "code": [
+        "skill0",
+        "skill2"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 7,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 86,
+      "code": [
+        "skill0",
+        "skill2"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 7,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 331,
+      "code": [
+        "skill0",
+        "skill2"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 8,
+      "phase": "random",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 44,
+      "task": 8,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 363,
+      "code": [
+        "swap",
+        "xor42",
+        "add7",
+        "rot1",
+        "swap",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 8,
+      "phase": "random",
+      "model": "skill5",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 44,
+      "task": 8,
+      "phase": "random",
+      "model": "skill40",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 44,
+      "task": 8,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1708,
+      "code": [
+        "swap",
+        "xor42",
+        "add7",
+        "rot1",
+        "swap",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 8,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 536,
+      "code": [
+        "skill3",
+        "distractor18",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 8,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1363,
+      "code": [
+        "swap",
+        "xor42",
+        "add7",
+        "rot1",
+        "swap",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 8,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1363,
+      "code": [
+        "swap",
+        "xor42",
+        "add7",
+        "rot1",
+        "swap",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 9,
+      "phase": "random",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 34,
+      "code": [
+        "swap",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 9,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 10,
+      "code": [
+        "swap",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 9,
+      "phase": "random",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 29,
+      "code": [
+        "xor13",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 9,
+      "phase": "random",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 99,
+      "code": [
+        "xor13",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 9,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 15,
+      "code": [
+        "swap",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 9,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 50,
+      "code": [
+        "swap",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 9,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 29,
+      "code": [
+        "xor13",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 9,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 99,
+      "code": [
+        "xor13",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 10,
+      "phase": "random",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 915,
+      "code": [
+        "mul5",
+        "swap",
+        "xor42",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 10,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 66,
+      "code": [
+        "mul5",
+        "swap",
+        "xor42",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 10,
+      "phase": "random",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 5162,
+      "code": [
+        "mul5",
+        "swap",
+        "xor42",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 10,
+      "phase": "random",
+      "model": "skill40",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 44,
+      "task": 10,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 170,
+      "code": [
+        "mul5",
+        "skill3",
+        "swap",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 10,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 2305,
+      "code": [
+        "mul5",
+        "skill3",
+        "swap",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 10,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1066,
+      "code": [
+        "mul5",
+        "swap",
+        "xor42",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 10,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1066,
+      "code": [
+        "mul5",
+        "swap",
+        "xor42",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 11,
+      "phase": "random",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 7726,
+      "code": [
+        "add7",
+        "xor13",
+        "mul5",
+        "mul5",
+        "xor42",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 11,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 406,
+      "code": [
+        "add7",
+        "xor13",
+        "mul5",
+        "mul5",
+        "xor42",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 11,
+      "phase": "random",
+      "model": "skill5",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 44,
+      "task": 11,
+      "phase": "random",
+      "model": "skill40",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 44,
+      "task": 11,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1841,
+      "code": [
+        "add7",
+        "xor13",
+        "mul5",
+        "mul5",
+        "xor42",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 11,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 2390,
+      "code": [
+        "swap",
+        "distractor17",
+        "distractor32",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 11,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1406,
+      "code": [
+        "add7",
+        "xor13",
+        "mul5",
+        "mul5",
+        "xor42",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 11,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1406,
+      "code": [
+        "add7",
+        "xor13",
+        "mul5",
+        "mul5",
+        "xor42",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 12,
+      "phase": "random",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 44,
+      "task": 12,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 382,
+      "code": [
+        "mul5",
+        "xor13",
+        "xor42",
+        "mul5",
+        "xor13",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 12,
+      "phase": "random",
+      "model": "skill5",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 44,
+      "task": 12,
+      "phase": "random",
+      "model": "skill40",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 44,
+      "task": 12,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1797,
+      "code": [
+        "mul5",
+        "xor13",
+        "xor42",
+        "mul5",
+        "xor13",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 12,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 2388,
+      "code": [
+        "distractor32",
+        "swap",
+        "distractor30",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 12,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1382,
+      "code": [
+        "mul5",
+        "xor13",
+        "xor42",
+        "mul5",
+        "xor13",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 12,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1382,
+      "code": [
+        "mul5",
+        "xor13",
+        "xor42",
+        "mul5",
+        "xor13",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 13,
+      "phase": "random",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 44,
+      "task": 13,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 371,
+      "code": [
+        "mul5",
+        "add7",
+        "mul5",
+        "swap",
+        "xor42",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 13,
+      "phase": "random",
+      "model": "skill5",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 44,
+      "task": 13,
+      "phase": "random",
+      "model": "skill40",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 44,
+      "task": 13,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1715,
+      "code": [
+        "mul5",
+        "add7",
+        "mul5",
+        "skill3",
+        "swap",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 13,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 44,
+      "task": 13,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1371,
+      "code": [
+        "mul5",
+        "add7",
+        "mul5",
+        "swap",
+        "xor42",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 13,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1371,
+      "code": [
+        "mul5",
+        "add7",
+        "mul5",
+        "swap",
+        "xor42",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 14,
+      "phase": "random",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 44,
+      "task": 14,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 443,
+      "code": [
+        "rot1",
+        "add7",
+        "rot1",
+        "swap",
+        "rot1",
+        "xor42"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 14,
+      "phase": "random",
+      "model": "skill5",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 44,
+      "task": 14,
+      "phase": "random",
+      "model": "skill40",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 44,
+      "task": 14,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 2018,
+      "code": [
+        "rot1",
+        "add7",
+        "rot1",
+        "swap",
+        "rot1",
+        "xor42"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 14,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 2272,
+      "code": [
+        "rot1",
+        "distractor24",
+        "distractor6",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 14,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1443,
+      "code": [
+        "rot1",
+        "add7",
+        "rot1",
+        "swap",
+        "rot1",
+        "xor42"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 14,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1443,
+      "code": [
+        "rot1",
+        "add7",
+        "rot1",
+        "swap",
+        "rot1",
+        "xor42"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 15,
+      "phase": "random",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 23,
+      "code": [
+        "rot1",
+        "swap"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 15,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 11,
+      "code": [
+        "rot1",
+        "swap"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 15,
+      "phase": "random",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 38,
+      "code": [
+        "rot1",
+        "swap"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 15,
+      "phase": "random",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 143,
+      "code": [
+        "rot1",
+        "swap"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 15,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 16,
+      "code": [
+        "rot1",
+        "swap"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 15,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 51,
+      "code": [
+        "rot1",
+        "swap"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 15,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 38,
+      "code": [
+        "rot1",
+        "swap"
+      ]
+    },
+    {
+      "seed": 44,
+      "task": 15,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 143,
+      "code": [
+        "rot1",
+        "swap"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 0,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 7355,
+      "code": [
+        "add7",
+        "xor13",
+        "add7",
+        "mul5",
+        "xor42",
+        "swap"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 0,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 430,
+      "code": [
+        "add7",
+        "xor13",
+        "add7",
+        "mul5",
+        "xor42",
+        "swap"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 0,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 121,
+      "code": [
+        "skill3",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 0,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 471,
+      "code": [
+        "skill3",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 0,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 22,
+      "code": [
+        "skill3",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 0,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 57,
+      "code": [
+        "skill3",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 0,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 121,
+      "code": [
+        "skill3",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 0,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 471,
+      "code": [
+        "skill3",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 1,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 55,
+      "task": 1,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 331,
+      "code": [
+        "mul5",
+        "xor42",
+        "swap",
+        "add7",
+        "xor42",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 1,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 129,
+      "code": [
+        "skill4",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 1,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 514,
+      "code": [
+        "skill4",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 1,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 19,
+      "code": [
+        "skill4",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 1,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 54,
+      "code": [
+        "skill4",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 1,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 129,
+      "code": [
+        "skill4",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 1,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 514,
+      "code": [
+        "skill4",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 2,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 55,
+      "task": 2,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 277,
+      "code": [
+        "mul5",
+        "xor42",
+        "swap",
+        "add7",
+        "xor13",
+        "add7"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 2,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 131,
+      "code": [
+        "skill4",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 2,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 516,
+      "code": [
+        "skill4",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 2,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 21,
+      "code": [
+        "skill4",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 2,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 56,
+      "code": [
+        "skill4",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 2,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 131,
+      "code": [
+        "skill4",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 2,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 516,
+      "code": [
+        "skill4",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 3,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 55,
+      "task": 3,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 413,
+      "code": [
+        "xor13",
+        "swap",
+        "mul5",
+        "swap",
+        "add7",
+        "swap"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 3,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 106,
+      "code": [
+        "skill2",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 3,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 421,
+      "code": [
+        "skill2",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 3,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 18,
+      "code": [
+        "skill2",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 3,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 53,
+      "code": [
+        "skill2",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 3,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 106,
+      "code": [
+        "skill2",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 3,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 421,
+      "code": [
+        "skill2",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 4,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 8009,
+      "code": [
+        "add7",
+        "xor13",
+        "xor42",
+        "mul5",
+        "xor42",
+        "swap"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 4,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 430,
+      "code": [
+        "add7",
+        "xor13",
+        "xor42",
+        "mul5",
+        "xor42",
+        "swap"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 4,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 99,
+      "code": [
+        "skill1",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 4,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 379,
+      "code": [
+        "skill1",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 4,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 22,
+      "code": [
+        "skill1",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 4,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 57,
+      "code": [
+        "skill1",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 4,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 99,
+      "code": [
+        "skill1",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 4,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 379,
+      "code": [
+        "skill1",
+        "skill4"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 5,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 55,
+      "task": 5,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 277,
+      "code": [
+        "xor13",
+        "swap",
+        "mul5",
+        "add7",
+        "xor13",
+        "add7"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 5,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 109,
+      "code": [
+        "skill2",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 5,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 424,
+      "code": [
+        "skill2",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 5,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 21,
+      "code": [
+        "skill2",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 5,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 56,
+      "code": [
+        "skill2",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 5,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 109,
+      "code": [
+        "skill2",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 5,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 424,
+      "code": [
+        "skill2",
+        "skill3"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 6,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 7361,
+      "code": [
+        "add7",
+        "xor13",
+        "add7",
+        "swap",
+        "add7",
+        "swap"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 6,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 413,
+      "code": [
+        "add7",
+        "xor13",
+        "add7",
+        "swap",
+        "add7",
+        "swap"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 6,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 117,
+      "code": [
+        "skill3",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 6,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 467,
+      "code": [
+        "skill3",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 6,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 18,
+      "code": [
+        "skill3",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 6,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 53,
+      "code": [
+        "skill3",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 6,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 117,
+      "code": [
+        "skill3",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 6,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 467,
+      "code": [
+        "skill3",
+        "skill0"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 7,
+      "phase": "composed",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 55,
+      "task": 7,
+      "phase": "composed",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 331,
+      "code": [
+        "xor13",
+        "swap",
+        "mul5",
+        "add7",
+        "xor42",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 7,
+      "phase": "composed",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 107,
+      "code": [
+        "skill2",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 7,
+      "phase": "composed",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 422,
+      "code": [
+        "skill2",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 7,
+      "phase": "composed",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 19,
+      "code": [
+        "skill2",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 7,
+      "phase": "composed",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 54,
+      "code": [
+        "skill2",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 7,
+      "phase": "composed",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 107,
+      "code": [
+        "skill2",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 7,
+      "phase": "composed",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 422,
+      "code": [
+        "skill2",
+        "skill1"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 8,
+      "phase": "random",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 391,
+      "code": [
+        "add7",
+        "xor42",
+        "add7",
+        "add7"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 8,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 49,
+      "code": [
+        "add7",
+        "xor42",
+        "add7",
+        "add7"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 8,
+      "phase": "random",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1849,
+      "code": [
+        "add7",
+        "xor42",
+        "add7",
+        "add7"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 8,
+      "phase": "random",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 3589,
+      "code": [
+        "add7",
+        "distractor22",
+        "add7"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 8,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 144,
+      "code": [
+        "add7",
+        "xor42",
+        "add7",
+        "add7"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 8,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 126,
+      "code": [
+        "add7",
+        "distractor22",
+        "add7"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 8,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1049,
+      "code": [
+        "add7",
+        "xor42",
+        "add7",
+        "add7"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 8,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1049,
+      "code": [
+        "add7",
+        "xor42",
+        "add7",
+        "add7"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 9,
+      "phase": "random",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 470,
+      "code": [
+        "xor13",
+        "rot1",
+        "mul5",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 9,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 58,
+      "code": [
+        "xor13",
+        "rot1",
+        "mul5",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 9,
+      "phase": "random",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 2664,
+      "code": [
+        "xor13",
+        "rot1",
+        "mul5",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 9,
+      "phase": "random",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1288,
+      "code": [
+        "distractor15",
+        "distractor34"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 9,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 158,
+      "code": [
+        "xor13",
+        "rot1",
+        "mul5",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 9,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 92,
+      "code": [
+        "distractor15",
+        "distractor34"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 9,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1058,
+      "code": [
+        "xor13",
+        "rot1",
+        "mul5",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 9,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1058,
+      "code": [
+        "xor13",
+        "rot1",
+        "mul5",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 10,
+      "phase": "random",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 55,
+      "task": 10,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 393,
+      "code": [
+        "add7",
+        "xor42",
+        "swap",
+        "rot1",
+        "mul5",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 10,
+      "phase": "random",
+      "model": "skill5",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 55,
+      "task": 10,
+      "phase": "random",
+      "model": "skill40",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 55,
+      "task": 10,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1851,
+      "code": [
+        "add7",
+        "xor42",
+        "swap",
+        "rot1",
+        "mul5",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 10,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 2352,
+      "code": [
+        "distractor29",
+        "distractor31",
+        "xor42",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 10,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1393,
+      "code": [
+        "add7",
+        "xor42",
+        "swap",
+        "rot1",
+        "mul5",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 10,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1393,
+      "code": [
+        "add7",
+        "xor42",
+        "swap",
+        "rot1",
+        "mul5",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 11,
+      "phase": "random",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 8175,
+      "code": [
+        "add7",
+        "rot1",
+        "add7",
+        "swap",
+        "add7",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 11,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 341,
+      "code": [
+        "add7",
+        "rot1",
+        "add7",
+        "swap",
+        "add7",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 11,
+      "phase": "random",
+      "model": "skill5",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 55,
+      "task": 11,
+      "phase": "random",
+      "model": "skill40",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 55,
+      "task": 11,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1699,
+      "code": [
+        "add7",
+        "rot1",
+        "add7",
+        "swap",
+        "add7",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 11,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 4417,
+      "code": [
+        "add7",
+        "rot1",
+        "add7",
+        "distractor18",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 11,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1341,
+      "code": [
+        "add7",
+        "rot1",
+        "add7",
+        "swap",
+        "add7",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 11,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1341,
+      "code": [
+        "add7",
+        "rot1",
+        "add7",
+        "swap",
+        "add7",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 12,
+      "phase": "random",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 989,
+      "code": [
+        "swap",
+        "rot1",
+        "xor13",
+        "swap"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 12,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 59,
+      "code": [
+        "swap",
+        "rot1",
+        "swap",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 12,
+      "phase": "random",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 6110,
+      "code": [
+        "swap",
+        "rot1",
+        "xor13",
+        "swap"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 12,
+      "phase": "random",
+      "model": "skill40",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 55,
+      "task": 12,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 159,
+      "code": [
+        "swap",
+        "rot1",
+        "swap",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 12,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 2259,
+      "code": [
+        "swap",
+        "rot1",
+        "swap",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 12,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1059,
+      "code": [
+        "swap",
+        "rot1",
+        "swap",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 12,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1059,
+      "code": [
+        "swap",
+        "rot1",
+        "swap",
+        "xor13"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 13,
+      "phase": "random",
+      "model": "bfs",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 855,
+      "code": [
+        "mul5",
+        "rot1",
+        "xor42",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 13,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 66,
+      "code": [
+        "mul5",
+        "rot1",
+        "xor42",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 13,
+      "phase": "random",
+      "model": "skill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 5085,
+      "code": [
+        "mul5",
+        "rot1",
+        "xor42",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 13,
+      "phase": "random",
+      "model": "skill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 824,
+      "code": [
+        "distractor5",
+        "distractor30"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 13,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 171,
+      "code": [
+        "mul5",
+        "rot1",
+        "xor42",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 13,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 88,
+      "code": [
+        "distractor5",
+        "distractor30"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 13,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1066,
+      "code": [
+        "mul5",
+        "rot1",
+        "xor42",
+        "rot1"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 13,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 824,
+      "code": [
+        "distractor5",
+        "distractor30"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 14,
+      "phase": "random",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 55,
+      "task": 14,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 379,
+      "code": [
+        "xor42",
+        "add7",
+        "xor42",
+        "add7",
+        "xor13",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 14,
+      "phase": "random",
+      "model": "skill5",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 55,
+      "task": 14,
+      "phase": "random",
+      "model": "skill40",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 55,
+      "task": 14,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1827,
+      "code": [
+        "xor42",
+        "add7",
+        "xor42",
+        "add7",
+        "xor13",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 14,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 2348,
+      "code": [
+        "distractor22",
+        "distractor22",
+        "xor13",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 14,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1379,
+      "code": [
+        "xor42",
+        "add7",
+        "xor42",
+        "add7",
+        "xor13",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 14,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1379,
+      "code": [
+        "xor42",
+        "add7",
+        "xor42",
+        "add7",
+        "xor13",
+        "mul5"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 15,
+      "phase": "random",
+      "model": "bfs",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 55,
+      "task": 15,
+      "phase": "random",
+      "model": "bidir",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 443,
+      "code": [
+        "rot1",
+        "xor13",
+        "add7",
+        "swap",
+        "rot1",
+        "xor42"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 15,
+      "phase": "random",
+      "model": "skill5",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 55,
+      "task": 15,
+      "phase": "random",
+      "model": "skill40",
+      "exact": false,
+      "accuracy": 0,
+      "candidates": 10000,
+      "code": null
+    },
+    {
+      "seed": 55,
+      "task": 15,
+      "phase": "random",
+      "model": "biSkill5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 2029,
+      "code": [
+        "rot1",
+        "xor13",
+        "add7",
+        "swap",
+        "rot1",
+        "xor42"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 15,
+      "phase": "random",
+      "model": "biSkill40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 9205,
+      "code": [
+        "rot1",
+        "distractor12",
+        "swap",
+        "rot1",
+        "xor42"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 15,
+      "phase": "random",
+      "model": "portfolio5",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1443,
+      "code": [
+        "rot1",
+        "xor13",
+        "add7",
+        "swap",
+        "rot1",
+        "xor42"
+      ]
+    },
+    {
+      "seed": 55,
+      "task": 15,
+      "phase": "random",
+      "model": "portfolio40",
+      "exact": true,
+      "accuracy": 1,
+      "candidates": 1443,
+      "code": [
+        "rot1",
+        "xor13",
+        "add7",
+        "swap",
+        "rot1",
+        "xor42"
+      ]
+    }
+  ]
+}
