@@ -24,3 +24,7 @@
 ### 最新进展：DEV-03A（2026-12-02）
 
 [实验报告](research/dev-03/REPORT.md) · [逐种子数据](research/dev-03/seed_metrics.csv) · [下一步 DEV-03B](research/dev-03/NEXT.md)。DEV-02 完整复现；反馈调节输出权重改善反转适应，联合重组门控损失长延迟概率。DEV-03 尚未全部完成。
+
+## 最新补充
+- [DEV-03A 扩展实验](research/dev-03/REPORT_EXTENDED.md)：奖励调节、固定强衰减、简单状态与显式记忆对照、反馈噪声、返回旧规律和表示漂移诊断。与同目录原报告是不同参数和对照组的两个批次，不合并统计。
+- [DEV-03B 补充方案](research/dev-03/NEXT_EXTENDED.md)：与原 NEXT.md 合并阅读，优先核验真实记忆而非置信度。
