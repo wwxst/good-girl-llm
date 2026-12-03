@@ -7,7 +7,7 @@
 1. [研究交接 AGENTS.md](AGENTS.md)：当前状态、续研方式及实验原则。
 2. [研究历程与关键对话](research/RESEARCH_LOG.md)：为什么从 DCN / ETN 转向 DEV。
 3. [DEV-01 / 02 实验报告](research/dev/REPORT.md)：源码、原始数据、结论、失败与限制。
-4. [DEV-03 下一步方案](research/dev/NEXT.md)：尚未实施的实验计划。
+4. [最新下一步 DEV-03B5](research/dev-03b4/NEXT.md)：结构归纳与规律发现。
 
 ## 研究路线
 
@@ -18,7 +18,8 @@
 - [DEV-03A](research/dev-03/REPORT.md)：两个独立批次，研究反馈调节和环境反转适应。
 - [DEV-03B1](research/dev-03b1/REPORT.md)：学新保旧与记忆探针历史实验。
 - [DEV-03B2](research/dev-03b2/REPORT.md)：二行动反馈学习及其先验限制。
-- [DEV-03B3](research/dev-03b3/REPORT.md)：四行动标量反馈对照；当前下一步为 [DEV-03B4](research/dev-03b3/NEXT.md)。
+- [DEV-03B3](research/dev-03b3/REPORT.md)：四行动标量反馈对照。
+- [DEV-03B4](research/dev-03b4/REPORT.md)：组合泛化实测；下一步 [DEV-03B5](research/dev-03b4/NEXT.md)。
 
 ## 原则
 
@@ -44,3 +45,9 @@
 ## 最新研究：DEV-03B3（2026-12-03）
 
 [四行动实验报告](research/dev-03b3/REPORT.md) · [下一步DEV-03B4](research/dev-03b3/NEXT.md) · [逐种子核心指标](research/dev-03b3/seed_metrics_compact.csv.xz)。24参数线性策略和表格bandit在固定one-hot线索任务上超过当前动态储备网络；动态重连未显示稳定收益。当前任务未测试未见属性组合，下一步转向组合泛化。
+
+## 最新研究：DEV-03B4（2026-12-03）
+
+DEV-03B4已运行：验证5/独立测试20种子，8模型、2规则、3噪声，3960000训练交互、1200条完整逐检查点记录。bits无噪声零样本：linear/MLP/RNN/GRU均100%，固定储备73.8%，局部70%，增长36.3%，表格25%；mod4四个常规网络及固定/局部均0%，增长2.5%，表格25%，RNN已见92.9%。修正bits时常规网络Ch=100%但A/B退步，表格保留A/B却Ch=0%；mod4未有效迁移。当前动态结构没有优势。JS实现未做独立BPTT有限差分、旧实验未复现、未匹配计算预算。下一步DEV-03B5先测试结构先验、可辨识性与因子化/跨任务结构发现，不增加重连复杂度。
+
+[实验报告](research/dev-03b4/REPORT.md) · [完整实验源码](research/dev-03b4/experiment.js) · [汇总数据](research/dev-03b4/summary.json) · [下一步](research/dev-03b4/NEXT.md)。

@@ -1,0 +1,425 @@
+{
+  "method": "paired percentile bootstrap, 10000 draws, LCG seed 2026",
+  "stats": [
+    {
+      "rule": "bits",
+      "noise": 0,
+      "model": "linear",
+      "base": "table",
+      "mean": 0.75,
+      "ci": [
+        0.75,
+        0.75
+      ],
+      "wins": 20,
+      "n": 20,
+      "metric": "zero_greedy"
+    },
+    {
+      "rule": "bits",
+      "noise": 0,
+      "model": "mlp",
+      "base": "table",
+      "mean": 0.75,
+      "ci": [
+        0.75,
+        0.75
+      ],
+      "wins": 20,
+      "n": 20,
+      "metric": "zero_greedy"
+    },
+    {
+      "rule": "bits",
+      "noise": 0,
+      "model": "rnn",
+      "base": "table",
+      "mean": 0.75,
+      "ci": [
+        0.75,
+        0.75
+      ],
+      "wins": 20,
+      "n": 20,
+      "metric": "zero_greedy"
+    },
+    {
+      "rule": "bits",
+      "noise": 0,
+      "model": "gru",
+      "base": "table",
+      "mean": 0.75,
+      "ci": [
+        0.75,
+        0.75
+      ],
+      "wins": 20,
+      "n": 20,
+      "metric": "zero_greedy"
+    },
+    {
+      "rule": "bits",
+      "noise": 0,
+      "model": "growth",
+      "base": "local",
+      "mean": -0.3375,
+      "ci": [
+        -0.4625,
+        -0.2125
+      ],
+      "wins": 2,
+      "n": 20,
+      "metric": "zero_greedy"
+    },
+    {
+      "rule": "bits",
+      "noise": 0.1,
+      "model": "linear",
+      "base": "table",
+      "mean": 0.725,
+      "ci": [
+        0.6875,
+        0.75
+      ],
+      "wins": 20,
+      "n": 20,
+      "metric": "zero_greedy"
+    },
+    {
+      "rule": "bits",
+      "noise": 0.1,
+      "model": "mlp",
+      "base": "table",
+      "mean": 0.7375,
+      "ci": [
+        0.7125,
+        0.75
+      ],
+      "wins": 20,
+      "n": 20,
+      "metric": "zero_greedy"
+    },
+    {
+      "rule": "bits",
+      "noise": 0.1,
+      "model": "rnn",
+      "base": "table",
+      "mean": 0.7375,
+      "ci": [
+        0.7125,
+        0.75
+      ],
+      "wins": 20,
+      "n": 20,
+      "metric": "zero_greedy"
+    },
+    {
+      "rule": "bits",
+      "noise": 0.1,
+      "model": "gru",
+      "base": "table",
+      "mean": 0.75,
+      "ci": [
+        0.75,
+        0.75
+      ],
+      "wins": 20,
+      "n": 20,
+      "metric": "zero_greedy"
+    },
+    {
+      "rule": "bits",
+      "noise": 0.1,
+      "model": "growth",
+      "base": "local",
+      "mean": -0.4625,
+      "ci": [
+        -0.6,
+        -0.325
+      ],
+      "wins": 0,
+      "n": 20,
+      "metric": "zero_greedy"
+    },
+    {
+      "rule": "bits",
+      "noise": 0.2,
+      "model": "linear",
+      "base": "table",
+      "mean": 0.6875,
+      "ci": [
+        0.6375,
+        0.7375
+      ],
+      "wins": 20,
+      "n": 20,
+      "metric": "zero_greedy"
+    },
+    {
+      "rule": "bits",
+      "noise": 0.2,
+      "model": "mlp",
+      "base": "table",
+      "mean": 0.65,
+      "ci": [
+        0.575,
+        0.7125
+      ],
+      "wins": 20,
+      "n": 20,
+      "metric": "zero_greedy"
+    },
+    {
+      "rule": "bits",
+      "noise": 0.2,
+      "model": "rnn",
+      "base": "table",
+      "mean": 0.7,
+      "ci": [
+        0.65,
+        0.7375
+      ],
+      "wins": 20,
+      "n": 20,
+      "metric": "zero_greedy"
+    },
+    {
+      "rule": "bits",
+      "noise": 0.2,
+      "model": "gru",
+      "base": "table",
+      "mean": 0.7125,
+      "ci": [
+        0.675,
+        0.75
+      ],
+      "wins": 20,
+      "n": 20,
+      "metric": "zero_greedy"
+    },
+    {
+      "rule": "bits",
+      "noise": 0.2,
+      "model": "growth",
+      "base": "local",
+      "mean": -0.325,
+      "ci": [
+        -0.45,
+        -0.1875
+      ],
+      "wins": 1,
+      "n": 20,
+      "metric": "zero_greedy"
+    },
+    {
+      "rule": "mod4",
+      "noise": 0,
+      "model": "linear",
+      "base": "table",
+      "mean": -0.25,
+      "ci": [
+        -0.25,
+        -0.25
+      ],
+      "wins": 0,
+      "n": 20,
+      "metric": "zero_greedy"
+    },
+    {
+      "rule": "mod4",
+      "noise": 0,
+      "model": "mlp",
+      "base": "table",
+      "mean": -0.25,
+      "ci": [
+        -0.25,
+        -0.25
+      ],
+      "wins": 0,
+      "n": 20,
+      "metric": "zero_greedy"
+    },
+    {
+      "rule": "mod4",
+      "noise": 0,
+      "model": "rnn",
+      "base": "table",
+      "mean": -0.25,
+      "ci": [
+        -0.25,
+        -0.25
+      ],
+      "wins": 0,
+      "n": 20,
+      "metric": "zero_greedy"
+    },
+    {
+      "rule": "mod4",
+      "noise": 0,
+      "model": "gru",
+      "base": "table",
+      "mean": -0.25,
+      "ci": [
+        -0.25,
+        -0.25
+      ],
+      "wins": 0,
+      "n": 20,
+      "metric": "zero_greedy"
+    },
+    {
+      "rule": "mod4",
+      "noise": 0,
+      "model": "growth",
+      "base": "local",
+      "mean": 0.025,
+      "ci": [
+        0,
+        0.0625
+      ],
+      "wins": 2,
+      "n": 20,
+      "metric": "zero_greedy"
+    },
+    {
+      "rule": "mod4",
+      "noise": 0.1,
+      "model": "linear",
+      "base": "table",
+      "mean": -0.25,
+      "ci": [
+        -0.25,
+        -0.25
+      ],
+      "wins": 0,
+      "n": 20,
+      "metric": "zero_greedy"
+    },
+    {
+      "rule": "mod4",
+      "noise": 0.1,
+      "model": "mlp",
+      "base": "table",
+      "mean": -0.25,
+      "ci": [
+        -0.25,
+        -0.25
+      ],
+      "wins": 0,
+      "n": 20,
+      "metric": "zero_greedy"
+    },
+    {
+      "rule": "mod4",
+      "noise": 0.1,
+      "model": "rnn",
+      "base": "table",
+      "mean": -0.25,
+      "ci": [
+        -0.25,
+        -0.25
+      ],
+      "wins": 0,
+      "n": 20,
+      "metric": "zero_greedy"
+    },
+    {
+      "rule": "mod4",
+      "noise": 0.1,
+      "model": "gru",
+      "base": "table",
+      "mean": -0.25,
+      "ci": [
+        -0.25,
+        -0.25
+      ],
+      "wins": 0,
+      "n": 20,
+      "metric": "zero_greedy"
+    },
+    {
+      "rule": "mod4",
+      "noise": 0.1,
+      "model": "growth",
+      "base": "local",
+      "mean": 0.0125,
+      "ci": [
+        -0.025,
+        0.05
+      ],
+      "wins": 2,
+      "n": 20,
+      "metric": "zero_greedy"
+    },
+    {
+      "rule": "mod4",
+      "noise": 0.2,
+      "model": "linear",
+      "base": "table",
+      "mean": -0.25,
+      "ci": [
+        -0.25,
+        -0.25
+      ],
+      "wins": 0,
+      "n": 20,
+      "metric": "zero_greedy"
+    },
+    {
+      "rule": "mod4",
+      "noise": 0.2,
+      "model": "mlp",
+      "base": "table",
+      "mean": -0.25,
+      "ci": [
+        -0.25,
+        -0.25
+      ],
+      "wins": 0,
+      "n": 20,
+      "metric": "zero_greedy"
+    },
+    {
+      "rule": "mod4",
+      "noise": 0.2,
+      "model": "rnn",
+      "base": "table",
+      "mean": -0.25,
+      "ci": [
+        -0.25,
+        -0.25
+      ],
+      "wins": 0,
+      "n": 20,
+      "metric": "zero_greedy"
+    },
+    {
+      "rule": "mod4",
+      "noise": 0.2,
+      "model": "gru",
+      "base": "table",
+      "mean": -0.25,
+      "ci": [
+        -0.25,
+        -0.25
+      ],
+      "wins": 0,
+      "n": 20,
+      "metric": "zero_greedy"
+    },
+    {
+      "rule": "mod4",
+      "noise": 0.2,
+      "model": "growth",
+      "base": "local",
+      "mean": 0.0375,
+      "ci": [
+        -0.0125,
+        0.0875
+      ],
+      "wins": 4,
+      "n": 20,
+      "metric": "zero_greedy"
+    }
+  ]
+}
