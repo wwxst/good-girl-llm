@@ -1,0 +1,60 @@
+{
+  "results": [
+    {
+      "mode": "mlp",
+      "parameters": 212,
+      "maxAbs": 1.3302137169546313e-11,
+      "maxRelative": 2.5203288284595243e-9,
+      "pass": true
+    },
+    {
+      "mode": "rnn",
+      "parameters": 202,
+      "maxAbs": 1.3398409118292598e-11,
+      "maxRelative": 3.733523091353085e-7,
+      "pass": true
+    },
+    {
+      "mode": "gru",
+      "parameters": 234,
+      "maxAbs": 1.781035635270954e-11,
+      "maxRelative": 0.0000025404683307727907,
+      "pass": true
+    }
+  ],
+  "frozen": [
+    {
+      "mode": "table",
+      "pass": true
+    },
+    {
+      "mode": "linear",
+      "pass": true
+    },
+    {
+      "mode": "mlp",
+      "pass": true
+    },
+    {
+      "mode": "rnn",
+      "pass": true
+    },
+    {
+      "mode": "gru",
+      "pass": true
+    },
+    {
+      "mode": "reservoir",
+      "pass": true
+    },
+    {
+      "mode": "local",
+      "pass": true
+    },
+    {
+      "mode": "growth",
+      "pass": true
+    }
+  ],
+  "scope": "B4 finite differences for one reward=1 sample at initialization, no independent reward=0 sample; checks all parameters and forward mutation after 120 updates"
+}

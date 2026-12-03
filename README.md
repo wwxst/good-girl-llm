@@ -7,7 +7,7 @@
 1. [研究交接 AGENTS.md](AGENTS.md)：当前状态、续研方式及实验原则。
 2. [研究历程与关键对话](research/RESEARCH_LOG.md)：为什么从 DCN / ETN 转向 DEV。
 3. [DEV-01 / 02 实验报告](research/dev/REPORT.md)：源码、原始数据、结论、失败与限制。
-4. [最新下一步 DEV-03B5](research/dev-03b4/NEXT.md)：结构归纳与规律发现。
+4. [最新下一步 DEV-03B5b](research/dev-03b5a/NEXT.md)：形成新规律。
 
 ## 研究路线
 
@@ -53,3 +53,9 @@ DEV-03B4已运行：验证5/独立测试20种子，8模型、2规则、3噪声�
 [实验报告](research/dev-03b4/REPORT.md) · [完整实验源码](research/dev-03b4/experiment.js) · [汇总数据](research/dev-03b4/summary.json) · [下一步](research/dev-03b4/NEXT.md)。
 
 [研究方向调整：从连接变化到规律形成](research/DIRECTION.md)。
+
+## DEV-03B5a（2026-12-03）
+
+DEV-03B5a已实际执行第一批结构先验诊断：25种子、5规则、4留出、3噪声，1500组环境记录、1152000条共享探索经历。匹配留出无噪声的20测试种子：mixture对bits/mod4/xor均100%，random/未预设row均25%；双线性分别68.75/5/10/27.5/97.5%。mixture使用人为设定的216个bits和576个Latin候选及独立表格，选择结构不等于创造规律；不支持普遍超越神经网络。B4补充有限差分及冻结检查通过有限审计。DEV-03B5完整计划未完成；下一步B5b研究生成新结构、跨任务学习、主动探索与局部修正。
+
+[报告](research/dev-03b5a/REPORT.md) · [源码](research/dev-03b5a/experiment.js) · [数据](research/dev-03b5a/summary.json) · [下一步](research/dev-03b5a/NEXT.md)。
