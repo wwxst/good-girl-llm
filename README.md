@@ -51,3 +51,5 @@
 DEV-03B4已运行：验证5/独立测试20种子，8模型、2规则、3噪声，3960000训练交互、1200条完整逐检查点记录。bits无噪声零样本：linear/MLP/RNN/GRU均100%，固定储备73.8%，局部70%，增长36.3%，表格25%；mod4四个常规网络及固定/局部均0%，增长2.5%，表格25%，RNN已见92.9%。修正bits时常规网络Ch=100%但A/B退步，表格保留A/B却Ch=0%；mod4未有效迁移。当前动态结构没有优势。JS实现未做独立BPTT有限差分、旧实验未复现、未匹配计算预算。下一步DEV-03B5先测试结构先验、可辨识性与因子化/跨任务结构发现，不增加重连复杂度。
 
 [实验报告](research/dev-03b4/REPORT.md) · [完整实验源码](research/dev-03b4/experiment.js) · [汇总数据](research/dev-03b4/summary.json) · [下一步](research/dev-03b4/NEXT.md)。
+
+[研究方向调整：从连接变化到规律形成](research/DIRECTION.md)。
