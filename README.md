@@ -15,15 +15,16 @@
 - DCN：概念关系图、规则学习、激活传播、融合、抑制、CU 原型。历史研究，主要是对话实验，不强制沿用。
 - [ETN-01](research/etn-01/REPORT.md) / [ETN-02](research/etn-02/REPORT.md)：可执行方法搜索、技能复用及强搜索基线；保留成果与失败，暂不作为主线。
 - [DEV-01 / DEV-02](research/dev/REPORT.md)：从随机小型循环网络出发，观察经历是否带来记忆、适应、连接变化。当前主线。
-- [DEV-03](research/dev/NEXT.md)：待实施；学习稳定性与可塑性调节、结构重组消融与旧能力保留。
+- [DEV-03A](research/dev-03/REPORT.md)：两个独立批次，研究反馈调节和环境反转适应。
+- [DEV-03B1](research/dev-03b1/REPORT.md)：已完成学新保旧与记忆探针；当前下一步为 [DEV-03B2](research/dev-03b1/NEXT.md)。
 
 ## 原则
 
 保留失败结果、源码、随机种子和原始记录；区分人工先验与学得能力；使用相同信息、合理预算和强对照；不把合成任务成功解释为 AGI、真实人脑复现或全面超过神经网络。普通 CPU 优先，代码中文注释，结论大白话、可复现、可反驳。
 
-### 最新进展：DEV-03A（2026-12-02）
+### 最新进展：DEV-03B1（2026-12-03）
 
-[实验报告](research/dev-03/REPORT.md) · [逐种子数据](research/dev-03/seed_metrics.csv) · [下一步 DEV-03B](research/dev-03/NEXT.md)。DEV-02 完整复现；反馈调节输出权重改善反转适应，联合重组门控损失长延迟概率。DEV-03 尚未全部完成。
+[实验报告](research/dev-03b1/REPORT.md) · [逐种子数据](research/dev-03b1/seed_metrics.txt) · [下一步 DEV-03B2](research/dev-03b1/NEXT.md)。固定稀疏零衰减在不冲突的新能力学习中保留旧任务95.55%；自组织普通衰减为71.03%。自组织网络在延迟带读出噪声的身份探针上有优势，但不代表全面记忆能力更强。DEV-03整体仍未完成。
 
 ## 最新补充
 - [DEV-03A 扩展实验](research/dev-03/REPORT_EXTENDED.md)：奖励调节、固定强衰减、简单状态与显式记忆对照、反馈噪声、返回旧规律和表示漂移诊断。与同目录原报告是不同参数和对照组的两个批次，不合并统计。
