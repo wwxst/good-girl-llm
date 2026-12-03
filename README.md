@@ -7,7 +7,7 @@
 1. [研究交接 AGENTS.md](AGENTS.md)：当前状态、续研方式及实验原则。
 2. [研究历程与关键对话](research/RESEARCH_LOG.md)：为什么从 DCN / ETN 转向 DEV。
 3. [DEV-01 / 02 实验报告](research/dev/REPORT.md)：源码、原始数据、结论、失败与限制。
-4. [最新下一步 DEV-03B5b-2](research/dev-03b5b/NEXT.md)：关系表示与局部修正。
+4. [最新下一步 DEV-03B5b-3](research/dev-03b5c/NEXT.md)：总学习成本与持续修正。
 
 ## 研究路线
 
@@ -65,3 +65,9 @@ DEV-03B5a已实际执行第一批结构先验诊断：25种子、5规则、4留�
 DEV-03B5b-1第一批已完成：3验证/20测试种子、6规则、2留出、3噪声、8模型；828环境、每模型317952交互。分组机制由15×15通用属性划分产生225候选，非预写完整规律。matching4无噪声，分组bits/row/blocks=100/100/96.25%，固定B5a家族100/25/27.5%，MLP83.75/100/65%；分组mod4/XOR仅25%，fixed均100%。20%噪声96回合主动分组相对随机bits/row/blocks +8.75/+10/+7.5点，区间仅row不含0（未多重校正）。没有普遍优胜，不是自主发明规则。下一步B5b-2：通用关系表示、跨任务先验、局部修正和主动观察；完整计划未完成。
 
 [报告](research/dev-03b5b/REPORT.md) · [源码](research/dev-03b5b/experiment.js) · [数据](research/dev-03b5b/summary.json) · [下一步](research/dev-03b5b/NEXT.md)。
+
+## DEV-03B5b-2（2026-12-03）
+
+DEV-03B5b-2已完成跨任务结构迁移与局部遗忘实验：5验证/20测试种子、4规则、2噪声、2分支、10模型，4000条记录，3,072,000次模型目标更新（共享源/目标轨迹共345600次环境交互）。20%噪声96次，shared从头63.75%、迁移91.25%；new_combination66.25→82.5%；regroup无明确收益。局部遗忘shared变化96次Ch65→95%，最终A均98.33%；硬清除在稳定任务也误重置。预训练成本未证明摊销收益，目标新规则仍共享矩形分组先验，未实现一般结构发现。下一步B5b-3组合迁移与局部遗忘并计入总学习成本，继续一般关系表示、主动观察与强基线；完整B5b未完成。
+
+[报告](research/dev-03b5c/REPORT.md) · [源码](research/dev-03b5c/experiment.js) · [数据](research/dev-03b5c/summary.json) · [下一步](research/dev-03b5c/NEXT.md)。
