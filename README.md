@@ -17,7 +17,8 @@
 - [DEV-01 / DEV-02](research/dev/REPORT.md)：从随机小型循环网络出发，观察经历是否带来记忆、适应、连接变化。当前主线。
 - [DEV-03A](research/dev-03/REPORT.md)：两个独立批次，研究反馈调节和环境反转适应。
 - [DEV-03B1](research/dev-03b1/REPORT.md)：学新保旧与记忆探针历史实验。
-- [DEV-03B2](research/dev-03b2/REPORT.md)：同一网络保留A、学习B、修正C；当前下一步为 [DEV-03B3](research/dev-03b2/NEXT.md)。
+- [DEV-03B2](research/dev-03b2/REPORT.md)：二行动反馈学习及其先验限制。
+- [DEV-03B3](research/dev-03b3/REPORT.md)：四行动标量反馈对照；当前下一步为 [DEV-03B4](research/dev-03b3/NEXT.md)。
 
 ## 原则
 
@@ -38,3 +39,8 @@
 ## 最新研究：DEV-03B2（2026-12-03）
 
 [实验报告](research/dev-03b2/REPORT.md) · [下一步DEV-03B3](research/dev-03b2/NEXT.md) · [逐种子数据](research/dev-03b2/seed_metrics_compact.csv) · [运行说明](research/dev-03b2/README.md)。20个独立测试种子、15组模型、3档反馈噪声。二动作环境中，约310参数GRU配合反馈反事实更新，在0/10%噪声下同时保留旧能力、学习新能力和修正变化映射；该方法依赖二动作先验，必须在4行动环境中重新验证。动态网络本轮没有超过GRU。
+
+
+## 最新研究：DEV-03B3（2026-12-03）
+
+[四行动实验报告](research/dev-03b3/REPORT.md) · [下一步DEV-03B4](research/dev-03b3/NEXT.md) · [逐种子核心指标](research/dev-03b3/seed_metrics_compact.csv.xz)。24参数线性策略和表格bandit在固定one-hot线索任务上超过当前动态储备网络；动态重连未显示稳定收益。当前任务未测试未见属性组合，下一步转向组合泛化。
