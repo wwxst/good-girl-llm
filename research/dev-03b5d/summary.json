@@ -151,7 +151,8 @@
     "Raw interaction trajectories are not separately archived; deterministic seeds and source regenerate checkpoint CSVs."
   ],
   "artifacts": {
-    "experiment_script_sha256": "7172b09c49f1d4fbd71ebe808976b2628a147f98",
-    "seed_metrics_sha256": "c9c3b7c365c647385b61137f97d7970a6ff64e55"
+    "experiment_script_sha256": "bb6737f10da39a1b4a01c0d0f74bf4bd5600a56d",
+    "seed_metrics_sha256": "c9c3b7c365c647385b61137f97d7970a6ff64e55",
+    "script_note": "Removed unguarded benchmark runs; CLI now executes each benchmark once."
   }
 }
