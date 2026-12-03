@@ -78,3 +78,10 @@ DEV-03B5b-2已完成跨任务结构迁移与局部遗忘实验：5验证/20测�
 [实验报告](research/dev-03b5d/REPORT.md) · [下一步DEV-03B5b-4](research/dev-03b5d/NEXT.md) · [实验说明](research/dev-03b5d/README.md) · [汇总指标](research/dev-03b5d/summary.json) · [逐种子汇总](research/dev-03b5d/seed_metrics.csv.gz) · [复现实验源码（gzip）](research/dev-03b5d/experiment.py.gz)。
 
 20个独立测试种子、20%反馈噪声。保留跨任务结构后验在same/partial/unrelated合成任务中降低后续学习成本；但把源任务预训练成本摊销后，六目标任务窗口内K=0持续学习最省。随机关系没有收益。局部遗忘能帮助适应局部变化，但会损失未变化知识，尚未学会拆分关系结构。不能据此声称自主创造规律或超过神经网络。
+
+
+## 最新研究：DEV-03B5b-3（2026-12-03）
+
+[实验报告](research/dev-03b5d/REPORT.md) · [下一步DEV-03B5b-4](research/dev-03b5d/NEXT.md) · [实验说明](research/dev-03b5d/README.md) · [汇总指标](research/dev-03b5d/summary.json) · [逐种子汇总](research/dev-03b5d/seed_metrics.csv.gz) · [复现实验源码（gzip）](research/dev-03b5d/experiment.py.gz)。
+
+20个独立测试种子、20%反馈噪声。保留跨任务结构后验在same/partial/unrelated合成任务中降低后续学习成本；但把源任务预训练成本摊销后，六目标任务窗口内K=0持续学习最省。随机关系没有收益。局部遗忘能帮助适应局部变化，但会损失未变化知识，尚未学会拆分关系结构。不能据此声称自主创造规律或超过神经网络。
