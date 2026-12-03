@@ -1,0 +1,248 @@
+{
+  "experiment": "DEV-03B5b-3",
+  "date": "2026-12-03",
+  "validation_seeds": [
+    380,
+    389
+  ],
+  "independent_test_seeds": [
+    400,
+    419
+  ],
+  "feedback_flip_probability": 0.2,
+  "source_task_interactions": 128,
+  "target_tasks_per_condition": 6,
+  "target_task_interaction_cap": 192,
+  "learning_threshold": {
+    "metric": "mean posterior probability of the true action on held-out combinations",
+    "value": 0.65,
+    "random_baseline": 0.25
+  },
+  "candidate_structure_count": 225,
+  "reset_baseline_mean_cost": {
+    "same": [
+      127.8,
+      119.6,
+      136.2
+    ],
+    "partial": [
+      137,
+      127.2,
+      147.2
+    ],
+    "unrelated": [
+      130.8,
+      122,
+      139.6
+    ],
+    "random": [
+      192,
+      192,
+      192
+    ]
+  },
+  "cost_by_source_task_count": {
+    "same": [
+      {
+        "K": 0,
+        "target_steps": 66.4,
+        "amortized_per_target": 66.4
+      },
+      {
+        "K": 1,
+        "target_steps": 53.6,
+        "amortized_per_target": 74.9
+      },
+      {
+        "K": 3,
+        "target_steps": 49,
+        "amortized_per_target": 113
+      },
+      {
+        "K": 6,
+        "target_steps": 48.4,
+        "amortized_per_target": 176.4
+      },
+      {
+        "K": 12,
+        "target_steps": 48.2,
+        "amortized_per_target": 304.2
+      }
+    ],
+    "partial": [
+      {
+        "K": 0,
+        "target_steps": 64.2,
+        "amortized_per_target": 64.2
+      },
+      {
+        "K": 1,
+        "target_steps": 67.8,
+        "amortized_per_target": 89.13
+      },
+      {
+        "K": 3,
+        "target_steps": 65,
+        "amortized_per_target": 129
+      },
+      {
+        "K": 6,
+        "target_steps": 67.4,
+        "amortized_per_target": 195.4
+      },
+      {
+        "K": 12,
+        "target_steps": 67,
+        "amortized_per_target": 323
+      }
+    ],
+    "unrelated": [
+      {
+        "K": 0,
+        "target_steps": 67,
+        "amortized_per_target": 67
+      },
+      {
+        "K": 1,
+        "target_steps": 70.2,
+        "amortized_per_target": 91.53
+      },
+      {
+        "K": 3,
+        "target_steps": 68.6,
+        "amortized_per_target": 132.6
+      },
+      {
+        "K": 6,
+        "target_steps": 67.8,
+        "amortized_per_target": 195.8
+      },
+      {
+        "K": 12,
+        "target_steps": 67.8,
+        "amortized_per_target": 323.8
+      }
+    ],
+    "random": "All conditions censored at 192; threshold not reached."
+  },
+  "k0_meta_minus_reset_p_true_192": {
+    "same": [
+      0.0891,
+      0.0698,
+      0.1093
+    ],
+    "partial": [
+      0.1028,
+      0.0886,
+      0.118
+    ],
+    "unrelated": [
+      0.0607,
+      0.0497,
+      0.0725
+    ],
+    "random": [
+      -0.0131,
+      -0.0271,
+      -0.0015
+    ]
+  },
+  "k6_first_target_transfer_weight_24_to_192": {
+    "same": [
+      0.934,
+      0.997
+    ],
+    "partial": [
+      0.885,
+      0.112
+    ],
+    "unrelated": [
+      0.855,
+      0.011
+    ],
+    "random": [
+      0.918,
+      0.0004
+    ]
+  },
+  "mlp_p_true_at_192": {
+    "same": {
+      "meta_K0": 0.485,
+      "meta_K6": 0.525,
+      "reset": 0.463
+    },
+    "partial": {
+      "meta_K0": 0.532,
+      "meta_K6": 0.556,
+      "reset": 0.505
+    },
+    "unrelated": {
+      "meta_K0": 0.499,
+      "meta_K6": 0.513,
+      "reset": 0.481
+    },
+    "random": {
+      "meta_K0": 0.242,
+      "meta_K6": 0.236,
+      "reset": 0.25
+    }
+  },
+  "local_change_after_96": {
+    "transfer_static": {
+      "changed": 0.146,
+      "unchanged": 0.913
+    },
+    "transfer_local": {
+      "changed": 0.216,
+      "unchanged": 0.87
+    },
+    "scratch_static": {
+      "changed": 0.303,
+      "unchanged": 0.756
+    },
+    "scratch_local": {
+      "changed": 0.41,
+      "unchanged": 0.67
+    },
+    "paired_transfer_local_minus_static": {
+      "changed": [
+        0.07,
+        0.05,
+        0.09
+      ],
+      "unchanged": [
+        -0.043,
+        -0.062,
+        -0.023
+      ]
+    }
+  },
+  "local_decay_uniform_floor_sweep": {
+    "floor_0_05": {
+      "changed": 0.216,
+      "unchanged": 0.87
+    },
+    "floor_0_75": {
+      "changed": 0.321,
+      "unchanged": 0.775
+    }
+  },
+  "validation_selection": {
+    "uniform_floor": 0.05,
+    "mlp_hidden_units": 32,
+    "mlp_learning_rate": 0.03,
+    "mlp_parameters": 420
+  },
+  "limitations": [
+    "Finite, hand-designed partition candidate family; not open-ended rule invention.",
+    "Synthetic environment is matched to the Bayesian structural prior.",
+    "Small MLP is a reference baseline, not a fully optimized neural-network upper bound.",
+    "Only 20 independent test seeds and 20% feedback noise in the main batch.",
+    "The 0.65 threshold and 192-interaction cap censor tasks that do not reach the threshold.",
+    "Raw per-interaction trajectories are not separately archived; deterministic seeds and source regenerate checkpoint CSVs."
+  ],
+  "artifacts": {
+    "experiment_script_sha256": "b8ff84924818a478532face29a686ec9d375803a7a35725eb4c16368d17e9045",
+    "seed_metrics_sha256": "e8013b5cf2ff22589109d273b899583a8ee900764b6e52612a248198a7394965"
+  }
+}

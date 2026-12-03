@@ -7,7 +7,7 @@
 1. [研究交接 AGENTS.md](AGENTS.md)：当前状态、续研方式及实验原则。
 2. [研究历程与关键对话](research/RESEARCH_LOG.md)：为什么从 DCN / ETN 转向 DEV。
 3. [DEV-01 / 02 实验报告](research/dev/REPORT.md)：源码、原始数据、结论、失败与限制。
-4. [最新下一步 DEV-03B5b-3](research/dev-03b5c/NEXT.md)：总学习成本与持续修正。
+4. [最新下一步 DEV-03B5b-4](research/dev-03b5d/NEXT.md)：总学习成本与持续修正。
 
 ## 研究路线
 
@@ -71,3 +71,10 @@ DEV-03B5b-1第一批已完成：3验证/20测试种子、6规则、2留出、3�
 DEV-03B5b-2已完成跨任务结构迁移与局部遗忘实验：5验证/20测试种子、4规则、2噪声、2分支、10模型，4000条记录，3,072,000次模型目标更新（共享源/目标轨迹共345600次环境交互）。20%噪声96次，shared从头63.75%、迁移91.25%；new_combination66.25→82.5%；regroup无明确收益。局部遗忘shared变化96次Ch65→95%，最终A均98.33%；硬清除在稳定任务也误重置。预训练成本未证明摊销收益，目标新规则仍共享矩形分组先验，未实现一般结构发现。下一步B5b-3组合迁移与局部遗忘并计入总学习成本，继续一般关系表示、主动观察与强基线；完整B5b未完成。
 
 [报告](research/dev-03b5c/REPORT.md) · [源码](research/dev-03b5c/experiment.js) · [数据](research/dev-03b5c/summary.json) · [下一步](research/dev-03b5c/NEXT.md)。
+
+
+## 最新研究：DEV-03B5b-3（2026-12-03）
+
+[实验报告](research/dev-03b5d/REPORT.md) · [下一步DEV-03B5b-4](research/dev-03b5d/NEXT.md) · [实验说明](research/dev-03b5d/README.md) · [汇总指标](research/dev-03b5d/summary.json) · [逐种子汇总](research/dev-03b5d/seed_metrics.csv.gz) · [复现实验源码（gzip）](research/dev-03b5d/experiment.py.gz)。
+
+20个独立测试种子、20%反馈噪声。保留跨任务结构后验在same/partial/unrelated合成任务中降低后续学习成本；但把源任务预训练成本摊销后，六目标任务窗口内K=0持续学习最省。随机关系没有收益。局部遗忘能帮助适应局部变化，但会损失未变化知识，尚未学会拆分关系结构。不能据此声称自主创造规律或超过神经网络。
