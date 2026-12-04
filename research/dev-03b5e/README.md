@@ -6,7 +6,7 @@
 - `experiment.py.gz`：可复现实验源码，解压后运行。
 - `seed_metrics.csv.gz`：逐种子局部拆分、稳定环境和无噪声检查点。
 - `transfer_seed_metrics.csv.gz`：独立测试逐种子跨任务迁移检查点；验证集聚合结果见 `summary.json`。
-- `SHA256SUMS.txt`：归档文件校验值。
+- `SHA256SUMS.txt`：二进制数据文件校验值。
 
 依赖：Python 3、NumPy、pandas。普通 CPU 即可，无 GPU 要求。
 

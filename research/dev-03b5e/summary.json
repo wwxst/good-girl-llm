@@ -302,7 +302,7 @@
     "Unlabeled A-to-B-to-A retrieval and active observation remain untested."
   ],
   "artifactHashes": {
-    "experimentPySha256": "2fe57b1e...",
+    "experimentPySha256": "2fe57b8d9391a49636bdc863f7b8d784dbd3d5c781e657937719eb618f9923ef",
     "localMetricsCsvGzSha256": "fa9585d4dd657ad7131167b1611ddce1510a9c846e9b757cb1eddcd2d4c2f9bf",
     "transferMetricsCsvGzSha256": "d21af86f5ae54f5f2a1917557a9f158dd3aaefc7d37e6d9474756239b53b504a"
   }
