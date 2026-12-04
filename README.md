@@ -7,7 +7,7 @@
 1. [研究交接 AGENTS.md](AGENTS.md)：当前状态、续研方式及实验原则。
 2. [研究历程与关键对话](research/RESEARCH_LOG.md)：为什么从 DCN / ETN 转向 DEV。
 3. [DEV-01 / 02 实验报告](research/dev/REPORT.md)：源码、原始数据、结论、失败与限制。
-4. [最新下一步 DEV-03B5b-4](research/dev-03b5d/NEXT.md)：总学习成本与持续修正。
+4. [最新下一步 DEV-03B5b-4](research/dev-03b5e/NEXT.md)：总学习成本与持续修正。
 
 ## 研究路线
 
@@ -85,3 +85,12 @@ DEV-03B5b-2已完成跨任务结构迁移与局部遗忘实验：5验证/20测�
 [实验报告](research/dev-03b5d/REPORT.md) · [下一步DEV-03B5b-4](research/dev-03b5d/NEXT.md) · [实验说明](research/dev-03b5d/README.md) · [汇总指标](research/dev-03b5d/summary.json) · [逐种子汇总](research/dev-03b5d/seed_metrics.csv.gz) · [复现实验源码（gzip）](research/dev-03b5d/experiment.py.gz)。
 
 20个独立测试种子、20%反馈噪声。保留跨任务结构后验在same/partial/unrelated合成任务中降低后续学习成本；但把源任务预训练成本摊销后，六目标任务窗口内K=0持续学习最省。随机关系没有收益。局部遗忘能帮助适应局部变化，但会损失未变化知识，尚未学会拆分关系结构。不能据此声称自主创造规律或超过神经网络。
+
+
+## 最新研究：DEV-03B5b-4（2026-12-04）
+
+[第一批实验报告](research/dev-03b5e/REPORT.md) / [下一步计划](research/dev-03b5e/NEXT.md) / [源码与数据说明](research/dev-03b5e/README.md)。
+
+20个独立测试种子、20%反馈噪声下，局部关系拆分在384次后变化区域准确率78.8%、未变化区域99.2%；全局重置最终更高（91.2%/99.5%），但在96–192次预算下动态拆分整体表现更好，旧能力损伤更小。稳定控制20个种子无误触发。跨任务测试显示结构先验帮助相同/部分相同任务，却会对不相关任务造成明显负迁移。
+
+这只证明人工枚举分组候选与人工局部门控在小型合成任务上的效果，不证明开放式自主发现、AGI或超过神经网络。下一步重点是无阶段标签A→B→局部变化→A返回、任务快照检索和主动观察。

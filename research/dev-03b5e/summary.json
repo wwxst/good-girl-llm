@@ -1,0 +1,309 @@
+{
+  "experiment": "DEV-03B5b-4 first batch",
+  "date": "2026-12-04",
+  "status": "first independent test batch complete; overall B5b-4 incomplete",
+  "protocol": {
+    "attributes": [
+      6,
+      4
+    ],
+    "actions": 4,
+    "contexts": 24,
+    "partitionsPerAxis": [
+      203,
+      15
+    ],
+    "jointCandidateStructures": 3045,
+    "sourceSteps": 512,
+    "localChangeSteps": 384,
+    "feedbackFlipProbability": 0.2,
+    "trainContexts": 18,
+    "heldoutContexts": 6,
+    "validationSeeds": "430-439",
+    "independentTestSeeds": "450-469",
+    "stableControlSeeds": "540-559",
+    "zeroNoiseSanitySeeds": "470-474",
+    "localGate": {
+      "minimumObservations": 8,
+      "failureRateThreshold": 0.65,
+      "minimumDistinctOtherValues": {
+        "Aaxis": 3,
+        "Baxis": 4
+      },
+      "countDecay": 0.005,
+      "posteriorSoftening": 0.9
+    },
+    "bayesSufficientStatisticArraysBytes": 2436000,
+    "mlpTrainableParameters": 484
+  },
+  "localTestMeans": {
+    "96": {
+      "dynamic_split": {
+        "changed": 0.4,
+        "unchanged": 0.85,
+        "overall": 0.775
+      },
+      "global_reset": {
+        "changed": 0.462,
+        "unchanged": 0.535,
+        "overall": 0.523
+      },
+      "fixed_structure_local_gate": {
+        "changed": 0.05,
+        "unchanged": 0.905
+      },
+      "no_local_gate": {
+        "changed": 0.025,
+        "unchanged": 0.995
+      },
+      "mlp": {
+        "changed": 0.125,
+        "unchanged": 0.895
+      },
+      "table_local_gate": {
+        "changed": 0.325,
+        "unchanged": 0.802
+      }
+    },
+    "192": {
+      "dynamic_split": {
+        "changed": 0.612,
+        "unchanged": 0.925,
+        "overall": 0.873
+      },
+      "global_reset": {
+        "changed": 0.812,
+        "unchanged": 0.79,
+        "overall": 0.794
+      },
+      "fixed_structure_local_gate": {
+        "changed": 0.125,
+        "unchanged": 0.905
+      },
+      "no_local_gate": {
+        "changed": 0.05,
+        "unchanged": 0.995
+      },
+      "mlp": {
+        "changed": 0.15,
+        "unchanged": 0.888
+      },
+      "table_local_gate": {
+        "changed": 0.462,
+        "unchanged": 0.802
+      }
+    },
+    "384": {
+      "dynamic_split": {
+        "changed": 0.788,
+        "unchanged": 0.992,
+        "changedHoldout": 0.6,
+        "unchangedHoldout": 0.98,
+        "overall": 0.958
+      },
+      "global_reset": {
+        "changed": 0.912,
+        "unchanged": 0.995,
+        "changedHoldout": 0.8,
+        "unchangedHoldout": 1,
+        "overall": 0.981
+      },
+      "fixed_structure_local_gate": {
+        "changed": 0.05,
+        "unchanged": 0.98
+      },
+      "no_local_gate": {
+        "changed": 0.238,
+        "unchanged": 1
+      },
+      "mlp": {
+        "changed": 0.225,
+        "unchanged": 0.91
+      },
+      "table_local_gate": {
+        "changed": 0.612,
+        "unchanged": 0.812,
+        "changedHoldout": 0.25
+      }
+    }
+  },
+  "dynamicMinusGlobalPairedBootstrap95CI": {
+    "96": {
+      "changed": [
+        -0.0625,
+        -0.1625,
+        0.0375
+      ],
+      "unchanged": [
+        0.315,
+        0.2125,
+        0.4125
+      ],
+      "overall": [
+        0.252,
+        0.175,
+        0.329
+      ]
+    },
+    "192": {
+      "changed": [
+        -0.2,
+        -0.3125,
+        -0.0875
+      ],
+      "unchanged": [
+        0.135,
+        0.0625,
+        0.208
+      ],
+      "overall": [
+        0.079,
+        0.008,
+        0.146
+      ]
+    },
+    "384": {
+      "changed": [
+        -0.125,
+        -0.225,
+        -0.025
+      ],
+      "unchanged": [
+        -0.0025,
+        -0.015,
+        0.01
+      ],
+      "overall": [
+        -0.023,
+        -0.042,
+        -0.004
+      ]
+    }
+  },
+  "transferTestMeans": {
+    "same": {
+      "64": {
+        "transfer": 0.9,
+        "fresh": 0.542
+      },
+      "192": {
+        "transfer": 0.983,
+        "fresh": 0.925
+      },
+      "384": {
+        "transfer": 0.983,
+        "fresh": 1
+      }
+    },
+    "partial": {
+      "64": {
+        "transfer": 0.692,
+        "fresh": 0.508
+      },
+      "192": {
+        "transfer": 0.892,
+        "fresh": 0.9
+      },
+      "384": {
+        "transfer": 0.975,
+        "fresh": 0.95
+      }
+    },
+    "unrelated": {
+      "64": {
+        "transfer": 0.242,
+        "fresh": 0.592
+      },
+      "192": {
+        "transfer": 0.5,
+        "fresh": 0.942
+      },
+      "384": {
+        "transfer": 0.783,
+        "fresh": 0.983
+      }
+    },
+    "xor": {
+      "64": {
+        "transfer": 0.225,
+        "fresh": 0.158
+      },
+      "192": {
+        "transfer": 0.3,
+        "fresh": 0.392
+      },
+      "384": {
+        "transfer": 0.492,
+        "fresh": 0.783
+      }
+    },
+    "mod4": {
+      "64": {
+        "transfer": 0.208,
+        "fresh": 0.183
+      },
+      "192": {
+        "transfer": 0.292,
+        "fresh": 0.292
+      },
+      "384": {
+        "transfer": 0.558,
+        "fresh": 0.808
+      }
+    },
+    "random": {
+      "64": {
+        "transfer": 0.275,
+        "fresh": 0.267
+      },
+      "192": {
+        "transfer": 0.275,
+        "fresh": 0.233
+      },
+      "384": {
+        "transfer": 0.292,
+        "fresh": 0.325
+      }
+    }
+  },
+  "triggerResults": {
+    "dynamicSplit": {
+      "changedAValueDetectedSeeds": 20,
+      "wrongBValueExtraTriggerSeeds": 1,
+      "atLeastOneTriggerBy96Seeds": 17,
+      "atLeastOneTriggerBy192Seeds": 20
+    },
+    "stableControl": {
+      "n": 20,
+      "falseTriggerSeeds": 0,
+      "accuracyAt384": 1
+    }
+  },
+  "sourceLearning": {
+    "bayesAccuracy": 0.9958,
+    "mlpAccuracy": 0.9042,
+    "tableAccuracy": 0.7979,
+    "transferSourceHoldoutAccuracy": 0.9833
+  },
+  "zeroNoiseSanity": {
+    "n": 5,
+    "dynamicChangedAccuracy96": 0.85,
+    "dynamicChangedAccuracy192": 1,
+    "dynamicUnchangedAccuracy192": 1
+  },
+  "limitations": [
+    "Enumerates a hand-designed partition family; not open-ended rule invention.",
+    "Local change detector and thresholds are manually designed and validation-selected.",
+    "The complete partition family includes singleton groups and can represent any finite 6x4 deterministic mapping; XOR/mod4/random are complexity and transfer diagnostics, not true out-of-family tests.",
+    "Small 484-parameter REINFORCE MLP is not a fully tuned neural upper bound.",
+    "Bayesian model state is much larger than MLP; FLOPs and memory are not matched.",
+    "Main metric is held-out argmax action accuracy, not the posterior-probability metric used in some earlier phases.",
+    "Per-interaction trajectories were not separately stored; fixed seeds and source regenerate checkpoints.",
+    "Unlabeled A-to-B-to-A retrieval and active observation remain untested."
+  ],
+  "artifactHashes": {
+    "experimentPySha256": "2fe57b1e...",
+    "localMetricsCsvGzSha256": "fa9585d4dd657ad7131167b1611ddce1510a9c846e9b757cb1eddcd2d4c2f9bf",
+    "transferMetricsCsvGzSha256": "d21af86f5ae54f5f2a1917557a9f158dd3aaefc7d37e6d9474756239b53b504a"
+  }
+}
