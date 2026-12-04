@@ -1,0 +1,565 @@
+{
+  "config": {
+    "seeds": [
+      680,
+      681,
+      682,
+      683,
+      684,
+      685,
+      686,
+      687,
+      688,
+      689,
+      690,
+      691,
+      692,
+      693,
+      694,
+      695,
+      696,
+      697,
+      698,
+      699
+    ],
+    "S": 16,
+    "A": 4,
+    "T": 32,
+    "sourceTrialsPerPair": 8,
+    "prior": [
+      0.25,
+      0.25,
+      0.5
+    ]
+  },
+  "summary": {
+    "0/return/random": [
+      {
+        "t": 4,
+        "identity": 0.95,
+        "accuracy": 0.959375
+      },
+      {
+        "t": 8,
+        "identity": 1,
+        "accuracy": 1
+      },
+      {
+        "t": 16,
+        "identity": 1,
+        "accuracy": 1
+      },
+      {
+        "t": 32,
+        "identity": 1,
+        "accuracy": 1
+      }
+    ],
+    "0/return/disagreement": [
+      {
+        "t": 4,
+        "identity": 1,
+        "accuracy": 1
+      },
+      {
+        "t": 8,
+        "identity": 1,
+        "accuracy": 1
+      },
+      {
+        "t": 16,
+        "identity": 1,
+        "accuracy": 1
+      },
+      {
+        "t": 32,
+        "identity": 1,
+        "accuracy": 1
+      }
+    ],
+    "0/return/information": [
+      {
+        "t": 4,
+        "identity": 1,
+        "accuracy": 1
+      },
+      {
+        "t": 8,
+        "identity": 1,
+        "accuracy": 1
+      },
+      {
+        "t": 16,
+        "identity": 1,
+        "accuracy": 1
+      },
+      {
+        "t": 32,
+        "identity": 1,
+        "accuracy": 1
+      }
+    ],
+    "0/return/uniform_scan": [
+      {
+        "t": 4,
+        "identity": 1,
+        "accuracy": 1
+      },
+      {
+        "t": 8,
+        "identity": 1,
+        "accuracy": 1
+      },
+      {
+        "t": 16,
+        "identity": 1,
+        "accuracy": 1
+      },
+      {
+        "t": 32,
+        "identity": 1,
+        "accuracy": 1
+      }
+    ],
+    "0/novel/random": [
+      {
+        "t": 4,
+        "identity": 0.65,
+        "accuracy": 0.325
+      },
+      {
+        "t": 8,
+        "identity": 0.9,
+        "accuracy": 0.375
+      },
+      {
+        "t": 16,
+        "identity": 0.95,
+        "accuracy": 0.465625
+      },
+      {
+        "t": 32,
+        "identity": 1,
+        "accuracy": 0.6375
+      }
+    ],
+    "0/novel/disagreement": [
+      {
+        "t": 4,
+        "identity": 0.85,
+        "accuracy": 0.309375
+      },
+      {
+        "t": 8,
+        "identity": 1,
+        "accuracy": 0.38125
+      },
+      {
+        "t": 16,
+        "identity": 1,
+        "accuracy": 0.5
+      },
+      {
+        "t": 32,
+        "identity": 1,
+        "accuracy": 0.628125
+      }
+    ],
+    "0/novel/information": [
+      {
+        "t": 4,
+        "identity": 1,
+        "accuracy": 0.284375
+      },
+      {
+        "t": 8,
+        "identity": 1,
+        "accuracy": 0.2875
+      },
+      {
+        "t": 16,
+        "identity": 1,
+        "accuracy": 0.359375
+      },
+      {
+        "t": 32,
+        "identity": 1,
+        "accuracy": 0.565625
+      }
+    ],
+    "0/novel/uniform_scan": [
+      {
+        "t": 4,
+        "identity": 0.65,
+        "accuracy": 0.303125
+      },
+      {
+        "t": 8,
+        "identity": 0.75,
+        "accuracy": 0.375
+      },
+      {
+        "t": 16,
+        "identity": 1,
+        "accuracy": 0.496875
+      },
+      {
+        "t": 32,
+        "identity": 1,
+        "accuracy": 0.746875
+      }
+    ],
+    "0/stable/random": [
+      {
+        "t": 4,
+        "identity": 0.75,
+        "accuracy": 0.8375
+      },
+      {
+        "t": 8,
+        "identity": 0.85,
+        "accuracy": 0.903125
+      },
+      {
+        "t": 16,
+        "identity": 0.95,
+        "accuracy": 0.975
+      },
+      {
+        "t": 32,
+        "identity": 1,
+        "accuracy": 1
+      }
+    ],
+    "0/stable/disagreement": [
+      {
+        "t": 4,
+        "identity": 1,
+        "accuracy": 1
+      },
+      {
+        "t": 8,
+        "identity": 1,
+        "accuracy": 1
+      },
+      {
+        "t": 16,
+        "identity": 1,
+        "accuracy": 1
+      },
+      {
+        "t": 32,
+        "identity": 1,
+        "accuracy": 1
+      }
+    ],
+    "0/stable/information": [
+      {
+        "t": 4,
+        "identity": 1,
+        "accuracy": 1
+      },
+      {
+        "t": 8,
+        "identity": 1,
+        "accuracy": 1
+      },
+      {
+        "t": 16,
+        "identity": 1,
+        "accuracy": 1
+      },
+      {
+        "t": 32,
+        "identity": 1,
+        "accuracy": 1
+      }
+    ],
+    "0/stable/uniform_scan": [
+      {
+        "t": 4,
+        "identity": 0.9,
+        "accuracy": 0.934375
+      },
+      {
+        "t": 8,
+        "identity": 0.95,
+        "accuracy": 0.965625
+      },
+      {
+        "t": 16,
+        "identity": 1,
+        "accuracy": 1
+      },
+      {
+        "t": 32,
+        "identity": 1,
+        "accuracy": 1
+      }
+    ],
+    "0.2/return/random": [
+      {
+        "t": 4,
+        "identity": 0.4,
+        "accuracy": 0.503125
+      },
+      {
+        "t": 8,
+        "identity": 0.6,
+        "accuracy": 0.684375
+      },
+      {
+        "t": 16,
+        "identity": 0.9,
+        "accuracy": 0.915625
+      },
+      {
+        "t": 32,
+        "identity": 1,
+        "accuracy": 0.990625
+      }
+    ],
+    "0.2/return/disagreement": [
+      {
+        "t": 4,
+        "identity": 0.65,
+        "accuracy": 0.740625
+      },
+      {
+        "t": 8,
+        "identity": 0.75,
+        "accuracy": 0.828125
+      },
+      {
+        "t": 16,
+        "identity": 0.95,
+        "accuracy": 0.965625
+      },
+      {
+        "t": 32,
+        "identity": 1,
+        "accuracy": 0.990625
+      }
+    ],
+    "0.2/return/information": [
+      {
+        "t": 4,
+        "identity": 0.75,
+        "accuracy": 0.8
+      },
+      {
+        "t": 8,
+        "identity": 0.8,
+        "accuracy": 0.8375
+      },
+      {
+        "t": 16,
+        "identity": 1,
+        "accuracy": 0.990625
+      },
+      {
+        "t": 32,
+        "identity": 0.85,
+        "accuracy": 0.95
+      }
+    ],
+    "0.2/return/uniform_scan": [
+      {
+        "t": 4,
+        "identity": 0.4,
+        "accuracy": 0.521875
+      },
+      {
+        "t": 8,
+        "identity": 0.55,
+        "accuracy": 0.65
+      },
+      {
+        "t": 16,
+        "identity": 0.8,
+        "accuracy": 0.846875
+      },
+      {
+        "t": 32,
+        "identity": 0.95,
+        "accuracy": 0.95625
+      }
+    ],
+    "0.2/novel/random": [
+      {
+        "t": 4,
+        "identity": 0.8,
+        "accuracy": 0.284375
+      },
+      {
+        "t": 8,
+        "identity": 0.7,
+        "accuracy": 0.309375
+      },
+      {
+        "t": 16,
+        "identity": 0.85,
+        "accuracy": 0.38125
+      },
+      {
+        "t": 32,
+        "identity": 0.9,
+        "accuracy": 0.48125
+      }
+    ],
+    "0.2/novel/disagreement": [
+      {
+        "t": 4,
+        "identity": 0.8,
+        "accuracy": 0.29375
+      },
+      {
+        "t": 8,
+        "identity": 0.8,
+        "accuracy": 0.33125
+      },
+      {
+        "t": 16,
+        "identity": 0.9,
+        "accuracy": 0.425
+      },
+      {
+        "t": 32,
+        "identity": 0.95,
+        "accuracy": 0.48125
+      }
+    ],
+    "0.2/novel/information": [
+      {
+        "t": 4,
+        "identity": 0.85,
+        "accuracy": 0.284375
+      },
+      {
+        "t": 8,
+        "identity": 0.95,
+        "accuracy": 0.290625
+      },
+      {
+        "t": 16,
+        "identity": 1,
+        "accuracy": 0.3
+      },
+      {
+        "t": 32,
+        "identity": 1,
+        "accuracy": 0.328125
+      }
+    ],
+    "0.2/novel/uniform_scan": [
+      {
+        "t": 4,
+        "identity": 0.8,
+        "accuracy": 0.278125
+      },
+      {
+        "t": 8,
+        "identity": 0.75,
+        "accuracy": 0.303125
+      },
+      {
+        "t": 16,
+        "identity": 0.95,
+        "accuracy": 0.4125
+      },
+      {
+        "t": 32,
+        "identity": 0.9,
+        "accuracy": 0.521875
+      }
+    ],
+    "0.2/stable/random": [
+      {
+        "t": 4,
+        "identity": 0.4,
+        "accuracy": 0.54375
+      },
+      {
+        "t": 8,
+        "identity": 0.5,
+        "accuracy": 0.634375
+      },
+      {
+        "t": 16,
+        "identity": 0.8,
+        "accuracy": 0.8375
+      },
+      {
+        "t": 32,
+        "identity": 0.95,
+        "accuracy": 0.959375
+      }
+    ],
+    "0.2/stable/disagreement": [
+      {
+        "t": 4,
+        "identity": 0.5,
+        "accuracy": 0.634375
+      },
+      {
+        "t": 8,
+        "identity": 0.7,
+        "accuracy": 0.790625
+      },
+      {
+        "t": 16,
+        "identity": 0.9,
+        "accuracy": 0.94375
+      },
+      {
+        "t": 32,
+        "identity": 1,
+        "accuracy": 0.990625
+      }
+    ],
+    "0.2/stable/information": [
+      {
+        "t": 4,
+        "identity": 0.8,
+        "accuracy": 0.84375
+      },
+      {
+        "t": 8,
+        "identity": 0.85,
+        "accuracy": 0.896875
+      },
+      {
+        "t": 16,
+        "identity": 0.95,
+        "accuracy": 0.971875
+      },
+      {
+        "t": 32,
+        "identity": 0.9,
+        "accuracy": 0.959375
+      }
+    ],
+    "0.2/stable/uniform_scan": [
+      {
+        "t": 4,
+        "identity": 0.45,
+        "accuracy": 0.596875
+      },
+      {
+        "t": 8,
+        "identity": 0.55,
+        "accuracy": 0.6625
+      },
+      {
+        "t": 16,
+        "identity": 0.8,
+        "accuracy": 0.859375
+      },
+      {
+        "t": 32,
+        "identity": 0.9,
+        "accuracy": 0.946875
+      }
+    ]
+  }
+}
