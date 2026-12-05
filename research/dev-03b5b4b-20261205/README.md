@@ -6,7 +6,7 @@
 - seed_metrics.csv.gz：20 个独立测试种子的逐种子阶段末指标及稳定控制。
 - validation_metrics.csv.gz：10 个验证种子的逐种子指标。
 - noiseless_metrics.csv.gz：5 个无噪声检查种子的逐种子指标。
-- seed_summary.json：每个测试种子的恢复交互数与变化状态索引。
+- return_recovery.csv：每个测试种子、每种方法的旧任务恢复交互数。
 - config.json、validation_config.json、noiseless_config.json：实验参数。
 
 复现命令：
