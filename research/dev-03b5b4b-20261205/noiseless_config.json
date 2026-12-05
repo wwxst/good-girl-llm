@@ -1,0 +1,11 @@
+{
+  "split": "test",
+  "validation_seeds": [1000,1001,1002,1003,1004,1005,1006,1007,1008,1009],
+  "test_seeds": [3000,3001,3002,3003,3004],
+  "states": 16, "actions": 4, "noise": 0.0, "assumed_noise_for_likelihood": 0.01,
+  "epsilon": 0.3, "initial_steps": 512, "adaptation_phase_steps": 384,
+  "window": 24, "min_evidence": 16, "log_bf_threshold": 2.995732273553991,
+  "methods": ["cumulative_table","sliding_table","episodic_patch","mlp"],
+  "runtime_seconds": 12.700908184051514,
+  "notes": "Agent receives state, chosen action and scalar binary reward only. No phase labels or boundary notifications."
+}
