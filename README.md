@@ -7,7 +7,7 @@
 1. [研究交接 AGENTS.md](AGENTS.md)：当前状态、续研方式及实验原则。
 2. [研究历程与关键对话](research/RESEARCH_LOG.md)：为什么从 DCN / ETN 转向 DEV。
 3. [DEV-01 / 02 实验报告](research/dev/REPORT.md)：源码、原始数据、结论、失败与限制。
-4. [最新下一步 DEV-03B5b-4](research/dev-03b5e/NEXT.md)：总学习成本与持续修正。
+4. [最新实验与下一步 DEV-03B5b-4B](research/dev-03b5b4b-20261205/REPORT.md)：无标签任务返回、快照补丁和滑动窗口对照；后续计划见同目录 NEXT.md。
 
 ## 研究路线
 
@@ -99,3 +99,10 @@ DEV-03B5b-2已完成跨任务结构迁移与局部遗忘实验：5验证/20测�
 ## 2026-12-05 主动识别独立试验
 
 见 `research/active-identification-20261205/REPORT.md`。20测试种子，480轨迹、15360测试反馈；20%噪声下身份信息增益8次返回A识别80% vs 随机60%，但32次新任务行动准确率32.81% vs 均匀扫描52.19%。身份识别不等于学习，下一步验证联合信息目标与切换策略；源快照边界已知，完整无标签连续任务计划未完成。
+
+
+## 最新研究：DEV-03B5b-4B（2026-12-05）
+
+[实验报告](research/dev-03b5b4b-20261205/REPORT.md) · [下一步](research/dev-03b5b4b-20261205/NEXT.md) · [源码](research/dev-03b5b4b-20261205/experiment.py) · [测试逐种子数据](research/dev-03b5b4b-20261205/seed_metrics.csv.gz) · [验证数据](research/dev-03b5b4b-20261205/validation_metrics.csv.gz) · [无噪声检查](research/dev-03b5b4b-20261205/noiseless_metrics.csv.gz)。
+
+A→B→局部变化C→A返回实验使用20个独立测试种子。快照补丁比累计学习更能恢复旧任务，但没有胜过简单滑动窗口；只在A返回时有小幅恢复速度优势，并带来额外快照与补丁碎片。当前不把快照记忆升级为核心机制。主动观察与真正表达家族外任务仍待验证。
