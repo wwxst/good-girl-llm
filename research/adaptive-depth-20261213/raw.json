@@ -1,0 +1,1282 @@
+[
+  {
+    "noise": 0,
+    "seed": 8100,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 35,
+        "evals": 1560,
+        "ms": 2
+      },
+      "greedy": {
+        "wins": 30,
+        "evals": 1560,
+        "ms": 4
+      },
+      "depth2": {
+        "wins": 37,
+        "evals": 24600,
+        "ms": 58
+      },
+      "depth3": {
+        "wins": 38,
+        "evals": 301080,
+        "ms": 691
+      },
+      "adaptive": {
+        "wins": 37,
+        "evals": 24312,
+        "ms": 59
+      }
+    }
+  },
+  {
+    "noise": 0,
+    "seed": 8101,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 35,
+        "evals": 1560,
+        "ms": 3
+      },
+      "greedy": {
+        "wins": 29,
+        "evals": 1560,
+        "ms": 8
+      },
+      "depth2": {
+        "wins": 36,
+        "evals": 24600,
+        "ms": 54
+      },
+      "depth3": {
+        "wins": 36,
+        "evals": 301080,
+        "ms": 673
+      },
+      "adaptive": {
+        "wins": 36,
+        "evals": 24600,
+        "ms": 57
+      }
+    }
+  },
+  {
+    "noise": 0,
+    "seed": 8102,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 37,
+        "evals": 1560,
+        "ms": 2
+      },
+      "greedy": {
+        "wins": 27,
+        "evals": 1560,
+        "ms": 4
+      },
+      "depth2": {
+        "wins": 38,
+        "evals": 24600,
+        "ms": 55
+      },
+      "depth3": {
+        "wins": 38,
+        "evals": 301080,
+        "ms": 672
+      },
+      "adaptive": {
+        "wins": 38,
+        "evals": 24600,
+        "ms": 54
+      }
+    }
+  },
+  {
+    "noise": 0,
+    "seed": 8103,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 36,
+        "evals": 1560,
+        "ms": 3
+      },
+      "greedy": {
+        "wins": 31,
+        "evals": 1560,
+        "ms": 5
+      },
+      "depth2": {
+        "wins": 39,
+        "evals": 24600,
+        "ms": 58
+      },
+      "depth3": {
+        "wins": 39,
+        "evals": 301080,
+        "ms": 690
+      },
+      "adaptive": {
+        "wins": 39,
+        "evals": 24600,
+        "ms": 55
+      }
+    }
+  },
+  {
+    "noise": 0,
+    "seed": 8104,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 35,
+        "evals": 1560,
+        "ms": 6
+      },
+      "greedy": {
+        "wins": 31,
+        "evals": 1560,
+        "ms": 4
+      },
+      "depth2": {
+        "wins": 37,
+        "evals": 24600,
+        "ms": 53
+      },
+      "depth3": {
+        "wins": 36,
+        "evals": 301080,
+        "ms": 674
+      },
+      "adaptive": {
+        "wins": 37,
+        "evals": 24600,
+        "ms": 54
+      }
+    }
+  },
+  {
+    "noise": 0,
+    "seed": 8105,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 38,
+        "evals": 1560,
+        "ms": 4
+      },
+      "greedy": {
+        "wins": 31,
+        "evals": 1560,
+        "ms": 2
+      },
+      "depth2": {
+        "wins": 39,
+        "evals": 24600,
+        "ms": 58
+      },
+      "depth3": {
+        "wins": 39,
+        "evals": 301080,
+        "ms": 678
+      },
+      "adaptive": {
+        "wins": 39,
+        "evals": 24312,
+        "ms": 56
+      }
+    }
+  },
+  {
+    "noise": 0,
+    "seed": 8106,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 37,
+        "evals": 1560,
+        "ms": 4
+      },
+      "greedy": {
+        "wins": 30,
+        "evals": 1560,
+        "ms": 3
+      },
+      "depth2": {
+        "wins": 39,
+        "evals": 24600,
+        "ms": 55
+      },
+      "depth3": {
+        "wins": 40,
+        "evals": 301080,
+        "ms": 685
+      },
+      "adaptive": {
+        "wins": 39,
+        "evals": 24600,
+        "ms": 55
+      }
+    }
+  },
+  {
+    "noise": 0,
+    "seed": 8107,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 37,
+        "evals": 1560,
+        "ms": 5
+      },
+      "greedy": {
+        "wins": 31,
+        "evals": 1560,
+        "ms": 6
+      },
+      "depth2": {
+        "wins": 38,
+        "evals": 24600,
+        "ms": 59
+      },
+      "depth3": {
+        "wins": 38,
+        "evals": 301080,
+        "ms": 684
+      },
+      "adaptive": {
+        "wins": 38,
+        "evals": 24024,
+        "ms": 53
+      }
+    }
+  },
+  {
+    "noise": 0,
+    "seed": 8108,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 37,
+        "evals": 1560,
+        "ms": 7
+      },
+      "greedy": {
+        "wins": 33,
+        "evals": 1560,
+        "ms": 2
+      },
+      "depth2": {
+        "wins": 38,
+        "evals": 24600,
+        "ms": 59
+      },
+      "depth3": {
+        "wins": 39,
+        "evals": 301080,
+        "ms": 688
+      },
+      "adaptive": {
+        "wins": 38,
+        "evals": 24600,
+        "ms": 61
+      }
+    }
+  },
+  {
+    "noise": 0,
+    "seed": 8109,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 35,
+        "evals": 1560,
+        "ms": 5
+      },
+      "greedy": {
+        "wins": 30,
+        "evals": 1560,
+        "ms": 2
+      },
+      "depth2": {
+        "wins": 38,
+        "evals": 24600,
+        "ms": 56
+      },
+      "depth3": {
+        "wins": 38,
+        "evals": 301080,
+        "ms": 680
+      },
+      "adaptive": {
+        "wins": 38,
+        "evals": 24024,
+        "ms": 50
+      }
+    }
+  },
+  {
+    "noise": 0,
+    "seed": 8110,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 37,
+        "evals": 1560,
+        "ms": 2
+      },
+      "greedy": {
+        "wins": 34,
+        "evals": 1560,
+        "ms": 6
+      },
+      "depth2": {
+        "wins": 38,
+        "evals": 24600,
+        "ms": 53
+      },
+      "depth3": {
+        "wins": 37,
+        "evals": 301080,
+        "ms": 696
+      },
+      "adaptive": {
+        "wins": 38,
+        "evals": 24312,
+        "ms": 57
+      }
+    }
+  },
+  {
+    "noise": 0,
+    "seed": 8111,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 37,
+        "evals": 1560,
+        "ms": 7
+      },
+      "greedy": {
+        "wins": 32,
+        "evals": 1560,
+        "ms": 1
+      },
+      "depth2": {
+        "wins": 38,
+        "evals": 24600,
+        "ms": 58
+      },
+      "depth3": {
+        "wins": 39,
+        "evals": 301080,
+        "ms": 674
+      },
+      "adaptive": {
+        "wins": 38,
+        "evals": 24312,
+        "ms": 52
+      }
+    }
+  },
+  {
+    "noise": 0,
+    "seed": 8112,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 37,
+        "evals": 1560,
+        "ms": 4
+      },
+      "greedy": {
+        "wins": 25,
+        "evals": 1560,
+        "ms": 4
+      },
+      "depth2": {
+        "wins": 38,
+        "evals": 24600,
+        "ms": 54
+      },
+      "depth3": {
+        "wins": 39,
+        "evals": 301080,
+        "ms": 686
+      },
+      "adaptive": {
+        "wins": 38,
+        "evals": 24600,
+        "ms": 58
+      }
+    }
+  },
+  {
+    "noise": 0,
+    "seed": 8113,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 39,
+        "evals": 1560,
+        "ms": 8
+      },
+      "greedy": {
+        "wins": 34,
+        "evals": 1560,
+        "ms": 1
+      },
+      "depth2": {
+        "wins": 38,
+        "evals": 24600,
+        "ms": 54
+      },
+      "depth3": {
+        "wins": 40,
+        "evals": 301080,
+        "ms": 693
+      },
+      "adaptive": {
+        "wins": 38,
+        "evals": 24312,
+        "ms": 69
+      }
+    }
+  },
+  {
+    "noise": 0,
+    "seed": 8114,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 38,
+        "evals": 1560,
+        "ms": 2
+      },
+      "greedy": {
+        "wins": 34,
+        "evals": 1560,
+        "ms": 3
+      },
+      "depth2": {
+        "wins": 38,
+        "evals": 24600,
+        "ms": 55
+      },
+      "depth3": {
+        "wins": 38,
+        "evals": 301080,
+        "ms": 688
+      },
+      "adaptive": {
+        "wins": 38,
+        "evals": 24600,
+        "ms": 62
+      }
+    }
+  },
+  {
+    "noise": 0,
+    "seed": 8115,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 39,
+        "evals": 1560,
+        "ms": 5
+      },
+      "greedy": {
+        "wins": 35,
+        "evals": 1560,
+        "ms": 2
+      },
+      "depth2": {
+        "wins": 39,
+        "evals": 24600,
+        "ms": 61
+      },
+      "depth3": {
+        "wins": 40,
+        "evals": 301080,
+        "ms": 683
+      },
+      "adaptive": {
+        "wins": 39,
+        "evals": 24024,
+        "ms": 48
+      }
+    }
+  },
+  {
+    "noise": 0,
+    "seed": 8116,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 38,
+        "evals": 1560,
+        "ms": 5
+      },
+      "greedy": {
+        "wins": 30,
+        "evals": 1560,
+        "ms": 9
+      },
+      "depth2": {
+        "wins": 38,
+        "evals": 24600,
+        "ms": 55
+      },
+      "depth3": {
+        "wins": 38,
+        "evals": 301080,
+        "ms": 675
+      },
+      "adaptive": {
+        "wins": 38,
+        "evals": 24312,
+        "ms": 50
+      }
+    }
+  },
+  {
+    "noise": 0,
+    "seed": 8117,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 35,
+        "evals": 1560,
+        "ms": 2
+      },
+      "greedy": {
+        "wins": 30,
+        "evals": 1560,
+        "ms": 5
+      },
+      "depth2": {
+        "wins": 38,
+        "evals": 24600,
+        "ms": 51
+      },
+      "depth3": {
+        "wins": 39,
+        "evals": 301080,
+        "ms": 675
+      },
+      "adaptive": {
+        "wins": 38,
+        "evals": 24312,
+        "ms": 63
+      }
+    }
+  },
+  {
+    "noise": 0,
+    "seed": 8118,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 38,
+        "evals": 1560,
+        "ms": 0
+      },
+      "greedy": {
+        "wins": 36,
+        "evals": 1560,
+        "ms": 3
+      },
+      "depth2": {
+        "wins": 39,
+        "evals": 24600,
+        "ms": 52
+      },
+      "depth3": {
+        "wins": 39,
+        "evals": 301080,
+        "ms": 681
+      },
+      "adaptive": {
+        "wins": 39,
+        "evals": 24312,
+        "ms": 65
+      }
+    }
+  },
+  {
+    "noise": 0,
+    "seed": 8119,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 37,
+        "evals": 1560,
+        "ms": 3
+      },
+      "greedy": {
+        "wins": 33,
+        "evals": 1560,
+        "ms": 6
+      },
+      "depth2": {
+        "wins": 39,
+        "evals": 24600,
+        "ms": 55
+      },
+      "depth3": {
+        "wins": 40,
+        "evals": 301080,
+        "ms": 684
+      },
+      "adaptive": {
+        "wins": 39,
+        "evals": 24600,
+        "ms": 55
+      }
+    }
+  },
+  {
+    "noise": 0.15,
+    "seed": 8100,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 25,
+        "evals": 1560,
+        "ms": 6
+      },
+      "greedy": {
+        "wins": 23,
+        "evals": 1560,
+        "ms": 5
+      },
+      "depth2": {
+        "wins": 28,
+        "evals": 24600,
+        "ms": 56
+      },
+      "depth3": {
+        "wins": 27,
+        "evals": 301080,
+        "ms": 701
+      },
+      "adaptive": {
+        "wins": 28,
+        "evals": 24600,
+        "ms": 54
+      }
+    }
+  },
+  {
+    "noise": 0.15,
+    "seed": 8101,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 25,
+        "evals": 1560,
+        "ms": 1
+      },
+      "greedy": {
+        "wins": 24,
+        "evals": 1560,
+        "ms": 5
+      },
+      "depth2": {
+        "wins": 27,
+        "evals": 24600,
+        "ms": 57
+      },
+      "depth3": {
+        "wins": 26,
+        "evals": 301080,
+        "ms": 699
+      },
+      "adaptive": {
+        "wins": 27,
+        "evals": 24600,
+        "ms": 58
+      }
+    }
+  },
+  {
+    "noise": 0.15,
+    "seed": 8102,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 27,
+        "evals": 1560,
+        "ms": 4
+      },
+      "greedy": {
+        "wins": 22,
+        "evals": 1560,
+        "ms": 5
+      },
+      "depth2": {
+        "wins": 24,
+        "evals": 24600,
+        "ms": 54
+      },
+      "depth3": {
+        "wins": 23,
+        "evals": 301080,
+        "ms": 679
+      },
+      "adaptive": {
+        "wins": 24,
+        "evals": 24600,
+        "ms": 57
+      }
+    }
+  },
+  {
+    "noise": 0.15,
+    "seed": 8103,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 25,
+        "evals": 1560,
+        "ms": 6
+      },
+      "greedy": {
+        "wins": 26,
+        "evals": 1560,
+        "ms": 9
+      },
+      "depth2": {
+        "wins": 27,
+        "evals": 24600,
+        "ms": 52
+      },
+      "depth3": {
+        "wins": 27,
+        "evals": 301080,
+        "ms": 679
+      },
+      "adaptive": {
+        "wins": 27,
+        "evals": 24600,
+        "ms": 51
+      }
+    }
+  },
+  {
+    "noise": 0.15,
+    "seed": 8104,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 23,
+        "evals": 1560,
+        "ms": 2
+      },
+      "greedy": {
+        "wins": 23,
+        "evals": 1560,
+        "ms": 0
+      },
+      "depth2": {
+        "wins": 23,
+        "evals": 24600,
+        "ms": 61
+      },
+      "depth3": {
+        "wins": 22,
+        "evals": 301080,
+        "ms": 691
+      },
+      "adaptive": {
+        "wins": 23,
+        "evals": 24600,
+        "ms": 58
+      }
+    }
+  },
+  {
+    "noise": 0.15,
+    "seed": 8105,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 26,
+        "evals": 1560,
+        "ms": 1
+      },
+      "greedy": {
+        "wins": 24,
+        "evals": 1560,
+        "ms": 7
+      },
+      "depth2": {
+        "wins": 27,
+        "evals": 24600,
+        "ms": 58
+      },
+      "depth3": {
+        "wins": 28,
+        "evals": 301080,
+        "ms": 688
+      },
+      "adaptive": {
+        "wins": 27,
+        "evals": 24600,
+        "ms": 60
+      }
+    }
+  },
+  {
+    "noise": 0.15,
+    "seed": 8106,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 23,
+        "evals": 1560,
+        "ms": 8
+      },
+      "greedy": {
+        "wins": 21,
+        "evals": 1560,
+        "ms": 3
+      },
+      "depth2": {
+        "wins": 24,
+        "evals": 24600,
+        "ms": 54
+      },
+      "depth3": {
+        "wins": 24,
+        "evals": 301080,
+        "ms": 692
+      },
+      "adaptive": {
+        "wins": 24,
+        "evals": 24600,
+        "ms": 55
+      }
+    }
+  },
+  {
+    "noise": 0.15,
+    "seed": 8107,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 25,
+        "evals": 1560,
+        "ms": 4
+      },
+      "greedy": {
+        "wins": 21,
+        "evals": 1560,
+        "ms": 6
+      },
+      "depth2": {
+        "wins": 26,
+        "evals": 24600,
+        "ms": 54
+      },
+      "depth3": {
+        "wins": 26,
+        "evals": 301080,
+        "ms": 687
+      },
+      "adaptive": {
+        "wins": 26,
+        "evals": 24600,
+        "ms": 57
+      }
+    }
+  },
+  {
+    "noise": 0.15,
+    "seed": 8108,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 27,
+        "evals": 1560,
+        "ms": 4
+      },
+      "greedy": {
+        "wins": 25,
+        "evals": 1560,
+        "ms": 3
+      },
+      "depth2": {
+        "wins": 26,
+        "evals": 24600,
+        "ms": 60
+      },
+      "depth3": {
+        "wins": 25,
+        "evals": 301080,
+        "ms": 686
+      },
+      "adaptive": {
+        "wins": 26,
+        "evals": 24600,
+        "ms": 53
+      }
+    }
+  },
+  {
+    "noise": 0.15,
+    "seed": 8109,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 20,
+        "evals": 1560,
+        "ms": 2
+      },
+      "greedy": {
+        "wins": 19,
+        "evals": 1560,
+        "ms": 2
+      },
+      "depth2": {
+        "wins": 21,
+        "evals": 24600,
+        "ms": 62
+      },
+      "depth3": {
+        "wins": 21,
+        "evals": 301080,
+        "ms": 686
+      },
+      "adaptive": {
+        "wins": 21,
+        "evals": 24600,
+        "ms": 55
+      }
+    }
+  },
+  {
+    "noise": 0.15,
+    "seed": 8110,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 25,
+        "evals": 1560,
+        "ms": 8
+      },
+      "greedy": {
+        "wins": 25,
+        "evals": 1560,
+        "ms": 1
+      },
+      "depth2": {
+        "wins": 26,
+        "evals": 24600,
+        "ms": 52
+      },
+      "depth3": {
+        "wins": 26,
+        "evals": 301080,
+        "ms": 681
+      },
+      "adaptive": {
+        "wins": 26,
+        "evals": 24600,
+        "ms": 58
+      }
+    }
+  },
+  {
+    "noise": 0.15,
+    "seed": 8111,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 26,
+        "evals": 1560,
+        "ms": 4
+      },
+      "greedy": {
+        "wins": 25,
+        "evals": 1560,
+        "ms": 3
+      },
+      "depth2": {
+        "wins": 27,
+        "evals": 24600,
+        "ms": 52
+      },
+      "depth3": {
+        "wins": 27,
+        "evals": 301080,
+        "ms": 683
+      },
+      "adaptive": {
+        "wins": 27,
+        "evals": 24312,
+        "ms": 59
+      }
+    }
+  },
+  {
+    "noise": 0.15,
+    "seed": 8112,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 20,
+        "evals": 1560,
+        "ms": 4
+      },
+      "greedy": {
+        "wins": 15,
+        "evals": 1560,
+        "ms": 2
+      },
+      "depth2": {
+        "wins": 21,
+        "evals": 24600,
+        "ms": 60
+      },
+      "depth3": {
+        "wins": 20,
+        "evals": 301080,
+        "ms": 686
+      },
+      "adaptive": {
+        "wins": 21,
+        "evals": 24312,
+        "ms": 53
+      }
+    }
+  },
+  {
+    "noise": 0.15,
+    "seed": 8113,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 27,
+        "evals": 1560,
+        "ms": 7
+      },
+      "greedy": {
+        "wins": 27,
+        "evals": 1560,
+        "ms": 3
+      },
+      "depth2": {
+        "wins": 27,
+        "evals": 24600,
+        "ms": 60
+      },
+      "depth3": {
+        "wins": 28,
+        "evals": 301080,
+        "ms": 694
+      },
+      "adaptive": {
+        "wins": 27,
+        "evals": 24312,
+        "ms": 56
+      }
+    }
+  },
+  {
+    "noise": 0.15,
+    "seed": 8114,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 28,
+        "evals": 1560,
+        "ms": 6
+      },
+      "greedy": {
+        "wins": 28,
+        "evals": 1560,
+        "ms": 4
+      },
+      "depth2": {
+        "wins": 28,
+        "evals": 24600,
+        "ms": 54
+      },
+      "depth3": {
+        "wins": 28,
+        "evals": 301080,
+        "ms": 690
+      },
+      "adaptive": {
+        "wins": 28,
+        "evals": 24600,
+        "ms": 55
+      }
+    }
+  },
+  {
+    "noise": 0.15,
+    "seed": 8115,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 22,
+        "evals": 1560,
+        "ms": 3
+      },
+      "greedy": {
+        "wins": 20,
+        "evals": 1560,
+        "ms": 4
+      },
+      "depth2": {
+        "wins": 22,
+        "evals": 24600,
+        "ms": 60
+      },
+      "depth3": {
+        "wins": 23,
+        "evals": 301080,
+        "ms": 683
+      },
+      "adaptive": {
+        "wins": 22,
+        "evals": 24600,
+        "ms": 53
+      }
+    }
+  },
+  {
+    "noise": 0.15,
+    "seed": 8116,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 24,
+        "evals": 1560,
+        "ms": 8
+      },
+      "greedy": {
+        "wins": 19,
+        "evals": 1560,
+        "ms": 5
+      },
+      "depth2": {
+        "wins": 22,
+        "evals": 24600,
+        "ms": 52
+      },
+      "depth3": {
+        "wins": 22,
+        "evals": 301080,
+        "ms": 684
+      },
+      "adaptive": {
+        "wins": 22,
+        "evals": 24600,
+        "ms": 56
+      }
+    }
+  },
+  {
+    "noise": 0.15,
+    "seed": 8117,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 25,
+        "evals": 1560,
+        "ms": 2
+      },
+      "greedy": {
+        "wins": 19,
+        "evals": 1560,
+        "ms": 7
+      },
+      "depth2": {
+        "wins": 25,
+        "evals": 24600,
+        "ms": 49
+      },
+      "depth3": {
+        "wins": 24,
+        "evals": 301080,
+        "ms": 686
+      },
+      "adaptive": {
+        "wins": 25,
+        "evals": 24600,
+        "ms": 62
+      }
+    }
+  },
+  {
+    "noise": 0.15,
+    "seed": 8118,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 25,
+        "evals": 1560,
+        "ms": 4
+      },
+      "greedy": {
+        "wins": 24,
+        "evals": 1560,
+        "ms": 4
+      },
+      "depth2": {
+        "wins": 24,
+        "evals": 24600,
+        "ms": 56
+      },
+      "depth3": {
+        "wins": 24,
+        "evals": 301080,
+        "ms": 684
+      },
+      "adaptive": {
+        "wins": 24,
+        "evals": 24600,
+        "ms": 57
+      }
+    }
+  },
+  {
+    "noise": 0.15,
+    "seed": 8119,
+    "tasks": 40,
+    "stats": {
+      "entropy": {
+        "wins": 26,
+        "evals": 1560,
+        "ms": 7
+      },
+      "greedy": {
+        "wins": 25,
+        "evals": 1560,
+        "ms": 2
+      },
+      "depth2": {
+        "wins": 26,
+        "evals": 24600,
+        "ms": 59
+      },
+      "depth3": {
+        "wins": 26,
+        "evals": 301080,
+        "ms": 701
+      },
+      "adaptive": {
+        "wins": 26,
+        "evals": 24600,
+        "ms": 53
+      }
+    }
+  }
+]
