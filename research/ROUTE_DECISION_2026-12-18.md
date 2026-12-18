@@ -4,7 +4,7 @@
 
 ## 依据（来自 knowledge/ 的证据）
 
-1. **训练算力的结构性浪费**：当前范式每学一个新能力都要重训/微调，算力不累积；样本效率远低于信息论下界允许的水平（[knowledge/06](../knowledge/06-failure-cases-and-open-problems.md)）。
+1. **训练算力的结构性浪费**：当前范式每学一个新能力都要重训/微调，算力不累积；样本效率远低于信息论下界允许的水平（[knowledge/06](knowledge/06-failure-cases-and-open-problems.md)）。
 2. **持续学习没有成熟方案**：ACM CSUR 综述（arXiv 2406.06391）四类方法都依赖任务边界、旧数据或额外成本；HOPE（NeurIPS 2025）未独立复现；Microfitting 依赖文档 ID；SHINE 依赖底座模型 + 预训练超网络；TTT 仍需外层预训练。
 3. **在线学习有正面信号但起点低**：我们的 P1 探针（无反向传播的 n-gram 混合）在线 7.29 bpc，比冻结好约 1 bit/char，成本约 75 FLOPs/字符——说明"持续适应"有价值，但离神经模型水平远。
 4. **优化器/架构是真实但拥挤的杠杆**：Muon 已在万亿级验证（Kimi K2、DeepSeek-V4）；混合注意力（Kimi Linear、Qwen3.5、DeepSeek-V4）是工业主流——小团队做这两条很难形成"改变训练算力"的突破。
@@ -31,4 +31,4 @@
 
 ## 后续门禁
 
-- P1b 完成后按结果更新 [knowledge/00-landscape-matrix.md](../knowledge/00-landscape-matrix.md) 的在线学习一行与矩阵排序。
+- P1b 完成后按结果更新 [knowledge/00-landscape-matrix.md](knowledge/00-landscape-matrix.md) 的在线学习一行与矩阵排序。
