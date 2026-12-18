@@ -69,3 +69,33 @@
 - **SHINE（北京大学人工智能研究院，2026-03）**：基于超网络的架构（二手，待精读）。
 - **DeepMind × EVE Online（2026-05）**：把运营多年的在线游戏作为长程规划、记忆与持续学习的测试平台（二手，待跟踪）。
 - **Nested Learning 正文**：2026-12-18 两次尝试抓取 arXiv HTML 失败（网络受限），仍停留在摘要级；待换途径精读。
+
+## 第三轮补充（2026-12-18）
+
+### TTT 原文摘要（arXiv 2407.04620 v4, 2025-08 修订）
+
+- **状态**：摘要级（v4）
+- **机制**：把 RNN 隐藏状态本身做成一个小模型（线性模型 = TTT-Linear；两层 MLP = TTT-MLP），更新规则 = 一步自监督学习（对输入 token 做梯度下降）。
+- **规模与对比**：125M–1.3B 参数，对比强 Transformer 与 Mamba；**TTT-Linear/TTT-MLP 像 Transformer 一样能靠更多 token 持续降低困惑度，而 Mamba 在 16k 上下文后不再下降**；TTT-MLP 仍有显存 I/O 挑战，但长上下文潜力更大。
+- **注意**：TTT 层仍然有一个外层预训练阶段来学"如何在线更新"——不是纯无训练在线学习；我们 P1 的纯无训练版本压缩率（7.29 bpc）离它还有很大距离。
+
+### SHINE：一次前向把任意文本变成 LoRA（北大，2026-02/03，arXiv 2602.06358）
+
+- **来源**：机器之心解读（https://baijiahao.baidu.com/s?id=1860437994413752113 ，2026-03-23）；论文/代码/checkpoint 全开源（github.com/Yewei-Liu/SHINE）
+- **状态**：二手解读（全文未读）
+- **机制**：超网络 = 底座 LLM（复用）+ M2P Transformer。文本 → LLM 各层 memory embeddings 位置的 hidden states（memory states）→ M2P Transformer → 输出该 LLM 的 LoRA 参数；只训练 Meta LoRA、memory embeddings 初始值、M2P Transformer。
+- **训练**：预训练（重建 + 补全，6B token，称是目前最大规模的 hypernetwork→LoRA 训练）+ 指令微调（多轮 QA / 单轮 QA）；无需为每篇文本训 LoRA。
+- **结果**：第一阶段逼近 In-Context 黄金标准、远优于 Naive 和 SFT；第二阶段 6 个 QA 数据集 F1 接近甚至部分超过 In-Context；**SQuAD 上单次前向生成的 LoRA 优于 TTT（n=200 最佳设置）需要的大量测试时训练**；随底座规模/LoRA 维度/M2P 层数增加持续提升。
+- **局限（作者自述）**：长文本处理、思维链/推理、多模态未做；架构未必最优；工程 pipeline 待优化。
+- **相关**：Sakana AI 的 Doc-to-LoRA（类似思路 + ICL 蒸馏）、腾讯 HY-WU（图像生成）。
+- **启示**：这是"参数化记忆/持续学习"的第三条路——**把记忆生成变成一次前向**，训练成本外推到超网络上，推理时零额外训练；但它依赖底座模型与预训练好的超网络，本质仍是"给定文本 → 生成适配器"，不是从零学习。
+
+### HOPE 的二手数字（待核实）
+
+- 二手解读称：1.3B 规模下 HOPE 平均准确率 58.04% vs Transformer 53.38%；"同等规模参数效率 +15%"；长上下文任务上 HOPE 与 Titans 显著优于 TTT 与 Mamba2；M3 优化器训练更快、损失更低。
+- **均来自二手文章，未读原文核实**；记入待验证，不作为结论。
+
+### 其他线索
+
+- **ICML 2026（港大）**：首个适配 300+ 任务的持续学习架构（类增量学习），破解遗忘难题（二手，待精读）。
+- Nested Learning 正文第三次抓取失败（arXiv HTML 被限流/代理被拒），继续列为待精读。

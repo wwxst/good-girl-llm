@@ -39,22 +39,30 @@
 9. **扩散 LM 已到千亿体量**（LLaDA 2.0，2025-12）与 26B MoE 开源（DiffusionGemma，2026-06），但作者自述训练/推理仍处早期。
 10. **训练动力学仍是黑盒**：DeepSeek-V4 公开承认压 loss spike 的两个技巧有效但机理不明；架构为长文效率做得激进复杂，未来要精简。
 
+**第三轮（2026-12-18）**
+11. **参数化记忆成为新赛道**：北大 SHINE（arXiv 2602.06358）用超网络一次前向把任意文本变成 LoRA，6B token 训练，SQuAD 上效果超 TTT 且几乎不花时间；Sakana AI Doc-to-LoRA、腾讯 HY-WU 跟进。它把"持续学习"变成"记忆生成"，但依赖底座模型与预训练超网络。
+12. **TTT 原文确认**：TTT-Linear/TTT-MLP 在 125M–1.3B 上像 Transformer 一样靠更多 token 持续降困惑度，Mamba 在 16k 后不再下降；但 TTT 仍有外层预训练，不是纯无训练在线学习。
+13. **DeMo 给出可核对的通信数字**：解耦动量 + DCT + top-k + 误差反馈，每步通信最多降 2 个数量级；300M/1B 模型上每 GPU 传输比 AdamW-DDP 少最多 85×（与 DisTrO 的 1000–10000× 口径不同，勿混用）。
+14. **HOPE 的二手数字**（1.3B 上 58.04% vs 53.38%，参数效率 +15%）仍未读原文核实；Nested Learning 正文三次抓取失败。
+
 ## 更新日志
 
 - 2026-12-18（第一轮）：建立知识库，完成六主题调研（摘要级为主，部分全文：Microfitting、SubQ 质疑文、DisTrO README、modded-nanogpt README、Nested Learning 摘要、Nature PNN 综述、INTELLECT-3 报道）。
 - 2026-12-18（第二轮）：精读/补充 DeepSeek-V4、Qwen3.5、Kimi Linear、ACM CSUR 终生学习综述、扩散 LM、Muon 生产验证；新建 [00-landscape-matrix.md](00-landscape-matrix.md) 对比矩阵与组合机会。Nested Learning 正文抓取失败（网络受限），仍待精读。
+- 2026-12-18（第三轮）：补充 TTT 原文摘要、SHINE（北大超网络生成 LoRA）、DeMo 论文摘要、HOPE 二手数字、港大 300+ 任务持续学习（ICML 2026）；矩阵新增"参数化记忆"一行。
 
 ## 待精读清单（下一轮）
 
-- [ ] Nested Learning (arXiv 2512.24695) 正文：HOPE 的 CMS 更新规则、实验规模、与 Transformer 的公平性（两次抓取失败，换途径）
+- [ ] Nested Learning (arXiv 2512.24695) 正文：HOPE 的 CMS 更新规则、实验规模、与 Transformer 的公平性（三次抓取失败，换途径）
 - [x] Microfitting (arXiv 2611.20258) 正文：配方优化器 Φ 的细节、失败模式（第一轮已读全文要点）
-- [ ] TTT 层原文 (arXiv 2407.04620) 与其后续（2025–2026 的 TTT 进展）
-- [ ] DisTrO 初步报告与 DeMo 论文 (arXiv 2411.19870)：通信-收敛曲线、失效条件
+- [x] TTT 层原文 (arXiv 2407.04620) 摘要（v4）；后续 TTT 进展仍待查
+- [x] DeMo 论文 (arXiv 2411.19870) 摘要（v2）；DisTrO 初步报告 PDF 仍待读
 - [ ] INTELLECT-1 技术报告（Jaghouar et al. 2024）与 INTELLECT-2/3 (arXiv 2512.16144)：哪些是真去中心化
 - [ ] modded-nanogpt 各记录的原始 PR 与消融：哪些改进是尺度不变的
 - [ ] DeepSeek-V4 技术报告原文（CSA/HCA、mHC、Muon 细节与消融）
 - [ ] Kimi Linear 技术报告原文；Qwen3.5 技术报告原文
 - [ ] LLaDA 2.0 与 DiffusionGemma 原文：训练效率与一致性
-- [ ] SHINE（北大，2026-03 超网络架构）原文
+- [x] SHINE（北大，arXiv 2602.06358）二手解读；原文/代码待读
 - [ ] 神经形态计算 2026 具体进展（当前只覆盖到 Nature 综述与个别芯片）
 - [ ] 2026 年持续学习/测试时训练综述（找 survey 原文）
+- [ ] 港大 ICML 2026 300+ 任务持续学习架构；Sakana Doc-to-LoRA；腾讯 HY-WU
