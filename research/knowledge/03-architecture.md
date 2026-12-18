@@ -39,3 +39,42 @@
 
 - 稀疏注意力 × 显式可寻址记忆：把"精确检索"交给外部记忆/索引，把注意力留给推理——绕过"selection 循环"的一条思路。
 - 混合线性注意力 × 在线学习：便宜层负责短期记忆，精确层只处理被检索到的位置。
+
+## 第二轮补充：前沿开源模型的实际架构选择（2026-12-18）
+
+### DeepSeek-V4（2026-04-24 技术报告；1.6T / 284B 两个版本）
+
+- **来源**：量子位深度报道（https://baijiahao.baidu.com/s?id=1863411006344022997 ，2026-04-25）；技术报告原文未读
+- **状态**：二手深度报道
+- **架构**：V4-Pro 1.6T 总参数/49B 活跃，61 层，hidden 7168；V4-Flash 284B/13B 活跃，43 层，hidden 4096；MoE 1 shared + 256/384 routed experts，每 token 激活 6 个；上下文 1M。
+- **混合注意力 CSA + HCA 交替**：
+  - CSA（Compressed Sparse Attention）：先把每 m 个 token 的 KV 压成一块（带学习权重的 attention-like 压缩），再用轻量 lightning indexer 选 top-k 压缩块（继承自 V3.2 的 DSA），在选中块上做 core attention；1M 序列只需 attend 1024 个压缩块；head dim 512 + 分组输出投影。
+  - HCA（Heavily Compressed Attention）：压缩率 m'=128，压完直接对所有压缩 KV 做 dense attention，负责长距离全局汇总。
+  - 辅助：Q/KV RMSNorm、Partial RoPE（只对最后 64 维，输出端加位置 -i 的 RoPE 抵消）、滑动窗口 128 token 分支、attention sink。
+- **mHC（流形约束超连接）**：残差流从 1 条变 n_hc 条并行通道，混合矩阵 B 约束到双随机矩阵（Birkhoff polytope），Sinkhorn-Knopp 20 次迭代，A/C 用 Sigmoid 有界；fused kernel + 选择性重计算后 wall-time 开销约 6.7%。
+- **效率数字**：1M 场景下 V4-Pro 单 token FLOPs 只有 V3.2 的 **27%**，KV cache 只有 **10%**；训练数据 32T/33T token（V3 14.8T）；序列长度 4K→16K→64K→1M 四段课程，前 1T token dense warmup。
+- **性能与差距（V4-Pro-Max）**：SimpleQA-Verified 57.9（K2.6 36.9、GLM-5.1 38.1）；Codeforces 3206（GPT-5.4 3168）；HLE 37.7（Gemini-3.1-Pro 44.4、Opus-4.6-Max 40.0）；官方称落后最前沿闭源 3–6 个月。**V4-Flash-Max 仅 13B 活跃参数就能打平 GPT-5.2 / Gemini-3.0-Pro**（效率最极致的推理模型之一）。
+- **作者自述局限**：为长文效率采取"相对激进的架构设计"，保留大量已验证组件导致架构复杂，未来要"精简到最本质的部分"；Engram 条件记忆模块没进 V4（留给 V5）。
+- **启示**：
+  - 前沿的真实效率进步是"**删**"出来的：MLA→CSA/HCA 每代都在砍 KV cache 与注意力计算量；1M 上下文从不可持续变成可承担。
+  - 这条路线是**推理侧/长上下文效率**的数量级改进（FLOPs 27%、KV 10%），不是"训练总算力降 1000×"；但它是工业界公认的下一步方向（混合压缩注意力 + 稀疏选择 + 系统优化）。
+  - "选择循环"问题依然存在：lightning indexer 的复杂度被转移到哪里、top-k 块选择丢不丢信息，是待精读技术报告的要点。
+
+### Qwen3.5（2026-02-16，阿里）
+
+- **来源**：百度百科词条"混合注意力机制"（二手）
+- **架构**：Gated DeltaNet + Gated Attention 混合注意力 + MoE；397B-A17B 与 1T+ 的 Qwen3-Max-Base 表现相当；32K 上下文解码吞吐是 Qwen3-Max 的 8.6 倍，256K 时最高 19 倍；开源 397B-A17B / 35B-A3B / 122B-A10B / 27B；原生多模态。
+- **启示**：混合线性注意力（DeltaNet 类）已是国产旗舰的默认选择，不再是实验室玩具。
+
+### Kimi Linear（2025-10-31，月之暗面）
+
+- **来源**：百度百科词条 + 知乎解读（二手）
+- **架构**：Kimi Delta Attention（KDA，精细化门控的线性注意力）+ MLA 按 3:1 混合；48B 总参数 / 3B 活跃 MoE；1.4T token 预训练；KV cache 减少 75%，百万上下文解码吞吐 6×、预填充 2.9×；在通用知识/推理/中文任务上优于 MLA 和 hybrid GDN-H 基线；技术报告、代码、checkpoint 全开源。
+- **启示**：3:1 混合是"线性为主 + 少量全注意力兜底"的现实折中；值得关注其后续（2026）是否被更大规模采用。
+
+### 扩散语言模型（非自回归路线）
+
+- **来源**：百度百科"掩码扩散语言模型"、CSDN 报道（二手）
+- **事实**：LLaDA（2025-02，8B，掩码离散扩散，证明扩散 LM 可扩展到 8B 并在上下文学习/指令遵循上媲美自回归）；LLaDA 2.0（2025-12，做到千亿体量）；DiffusionGemma（2026-06，Google 开源 26B MoE 扩散 LM，称推理加速 4×）；Mercury、Gemini Diffusion（商业，Gemini Diffusion 到 2025 年中仍在 waitlist）。
+- **局限**：该领域"训练与推理层面仍处早期"（LLaDA 作者自述，2025-12）；并行解码的一致性、训练效率与自回归的差距待精读。
+- **启示**：扩散 LM 改变的是**生成方式（并行解码）**，不直接解决训练算力；但"任意顺序去噪"可能带来训练信号密度/推理成本的新权衡——列入待调研。

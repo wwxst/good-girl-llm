@@ -38,3 +38,23 @@
 
 - 优化器 × 在线学习：Muon 类方法能否用于每 token 在线更新（低秩/正交化的小步更新）？
 - 数据效率 × 课程：Microfitting 的"效用驱动数据配方"能否搬到从零预训练？
+
+## 第二轮补充：前沿实验室的实战证据（2026-12-18）
+
+### Muon 优化器已在万亿级验证
+- **来源**：Kimi K2 技术报告（2025，二手转述：1T 参数 MoE、15.5T token、Muon+QK-Clip=MuonClip、全程零崩溃）；DeepSeek-V4 技术报告（2026-04-24，二手深度报道）
+- **状态**：二手（未读两份技术报告原文）
+- **事实**：DeepSeek-V4 用 Muon 替换 AdamW 训练绝大多数参数（只优化 2D 矩阵；embedding/head/norm 等仍走 AdamW），自研 hybrid Newton-Schulz 迭代（8 步激进系数 + 2 步温和系数）；Kimi 用 MuonClip（QK-Clip）防 attention logits 爆炸，DeepSeek 改用 QK/V RMSNorm 从源头压制，**同一优化器、两条解决路径**。
+- **启示**：优化器层面的收益已经从"小规模竞赛"走到"万亿参数生产验证"。这是我们能低成本复用/验证的少数真实杠杆之一。
+
+### 训练稳定性仍是黑盒
+- **事实**：DeepSeek-V4 训练中出过一次严重 loss spike，靠 Anticipatory Routing 与 SwiGLU Clamping 两个技巧压住；论文承认"trick work，但底层机理仍是 open question"。
+- **启示**：前沿团队对训练动力学的理解仍不完整——这里有理论空间，但也很危险（容易变成调参玄学）。
+
+### 后训练方法替换
+- **事实**：V4 用 On-Policy Distillation（OPD）替代 mixed RL：先训数学/代码/agent/指令四个 domain specialist，再用 OPD 合并进统一 student（reverse KL 对齐领域 expert）。
+- **启示**：不是从零训练，但说明"多个专才 + 蒸馏合并"是当前前沿后训练的主流；与我们的"从零"约束冲突，仅作了解。
+
+### 训练数据与上下文调度
+- **事实**：V4-Flash/Pro 预训练数据 32T/33T token（V3 为 14.8T）；序列长度四段 4K→16K→64K→1M；前 1T token 用 dense attention warmup，扩到 64K 才引入稀疏。
+- **启示**：前沿训练量级（10^13 token 级）仍在翻倍增长——数据账比我们估计的更紧；"长上下文效率"靠课程式调度而不是一开始就全开。
