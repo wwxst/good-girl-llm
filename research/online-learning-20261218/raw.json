@@ -1,0 +1,289 @@
+{
+  "probe": "P1-online-ngram-mixer",
+  "date": "2026-12-18",
+  "data": {
+    "path": "model-lab/examples/foundation/pretraining.txt",
+    "bytes": 278009,
+    "chars": 100175,
+    "vocab": 2472,
+    "sha256": "dd0f23a88e2cae217e9c2471ba9fe6db8a0e6ac66c3cd7dc1f5c4c298508a1a9",
+    "split_char": 80140,
+    "bytes_per_char": 2.775
+  },
+  "config": {
+    "orders": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "alpha": 32.0,
+    "eta": 0.05,
+    "selection": "alpha/eta chosen on first 80% train_bpc only"
+  },
+  "sweep_train_slice": [
+    {
+      "alpha": 0.5,
+      "eta": 0.02,
+      "train_bpc": 8.5836,
+      "eval_bpc": 8.4526,
+      "sec": 0.87
+    },
+    {
+      "alpha": 0.5,
+      "eta": 0.05,
+      "train_bpc": 8.5823,
+      "eval_bpc": 8.4492,
+      "sec": 0.85
+    },
+    {
+      "alpha": 0.5,
+      "eta": 0.1,
+      "train_bpc": 8.5832,
+      "eval_bpc": 8.4512,
+      "sec": 0.86
+    },
+    {
+      "alpha": 0.5,
+      "eta": 0.2,
+      "train_bpc": 8.5921,
+      "eval_bpc": 8.4829,
+      "sec": 0.85
+    },
+    {
+      "alpha": 1.0,
+      "eta": 0.02,
+      "train_bpc": 8.2799,
+      "eval_bpc": 8.1847,
+      "sec": 0.86
+    },
+    {
+      "alpha": 1.0,
+      "eta": 0.05,
+      "train_bpc": 8.2785,
+      "eval_bpc": 8.1816,
+      "sec": 0.88
+    },
+    {
+      "alpha": 1.0,
+      "eta": 0.1,
+      "train_bpc": 8.2792,
+      "eval_bpc": 8.1814,
+      "sec": 0.85
+    },
+    {
+      "alpha": 1.0,
+      "eta": 0.2,
+      "train_bpc": 8.2857,
+      "eval_bpc": 8.1992,
+      "sec": 0.86
+    },
+    {
+      "alpha": 2.0,
+      "eta": 0.02,
+      "train_bpc": 8.0018,
+      "eval_bpc": 7.9318,
+      "sec": 0.86
+    },
+    {
+      "alpha": 2.0,
+      "eta": 0.05,
+      "train_bpc": 8.0005,
+      "eval_bpc": 7.9289,
+      "sec": 0.85
+    },
+    {
+      "alpha": 2.0,
+      "eta": 0.1,
+      "train_bpc": 8.0009,
+      "eval_bpc": 7.9284,
+      "sec": 0.87
+    },
+    {
+      "alpha": 2.0,
+      "eta": 0.2,
+      "train_bpc": 8.0056,
+      "eval_bpc": 7.9407,
+      "sec": 0.87
+    },
+    {
+      "alpha": 4.0,
+      "eta": 0.02,
+      "train_bpc": 7.7629,
+      "eval_bpc": 7.7046,
+      "sec": 0.88
+    },
+    {
+      "alpha": 4.0,
+      "eta": 0.05,
+      "train_bpc": 7.7615,
+      "eval_bpc": 7.7018,
+      "sec": 0.87
+    },
+    {
+      "alpha": 4.0,
+      "eta": 0.1,
+      "train_bpc": 7.7617,
+      "eval_bpc": 7.7013,
+      "sec": 0.85
+    },
+    {
+      "alpha": 4.0,
+      "eta": 0.2,
+      "train_bpc": 7.7645,
+      "eval_bpc": 7.708,
+      "sec": 0.85
+    },
+    {
+      "alpha": 8.0,
+      "eta": 0.02,
+      "train_bpc": 7.5771,
+      "eval_bpc": 7.5146,
+      "sec": 0.77
+    },
+    {
+      "alpha": 8.0,
+      "eta": 0.05,
+      "train_bpc": 7.5759,
+      "eval_bpc": 7.512,
+      "sec": 0.76
+    },
+    {
+      "alpha": 8.0,
+      "eta": 0.1,
+      "train_bpc": 7.5758,
+      "eval_bpc": 7.511,
+      "sec": 0.77
+    },
+    {
+      "alpha": 8.0,
+      "eta": 0.2,
+      "train_bpc": 7.578,
+      "eval_bpc": 7.514,
+      "sec": 0.76
+    },
+    {
+      "alpha": 16.0,
+      "eta": 0.02,
+      "train_bpc": 7.4589,
+      "eval_bpc": 7.3733,
+      "sec": 0.78
+    },
+    {
+      "alpha": 16.0,
+      "eta": 0.05,
+      "train_bpc": 7.458,
+      "eval_bpc": 7.3712,
+      "sec": 0.76
+    },
+    {
+      "alpha": 16.0,
+      "eta": 0.1,
+      "train_bpc": 7.4578,
+      "eval_bpc": 7.3704,
+      "sec": 0.74
+    },
+    {
+      "alpha": 16.0,
+      "eta": 0.2,
+      "train_bpc": 7.4605,
+      "eval_bpc": 7.3721,
+      "sec": 0.78
+    },
+    {
+      "alpha": 32.0,
+      "eta": 0.02,
+      "train_bpc": 7.4229,
+      "eval_bpc": 7.2935,
+      "sec": 0.77
+    },
+    {
+      "alpha": 32.0,
+      "eta": 0.05,
+      "train_bpc": 7.4222,
+      "eval_bpc": 7.2923,
+      "sec": 0.8
+    },
+    {
+      "alpha": 32.0,
+      "eta": 0.1,
+      "train_bpc": 7.4228,
+      "eval_bpc": 7.2933,
+      "sec": 0.81
+    },
+    {
+      "alpha": 32.0,
+      "eta": 0.2,
+      "train_bpc": 7.4287,
+      "eval_bpc": 7.2962,
+      "sec": 0.78
+    },
+    {
+      "alpha": 64.0,
+      "eta": 0.02,
+      "train_bpc": 7.4938,
+      "eval_bpc": 7.2931,
+      "sec": 0.76
+    },
+    {
+      "alpha": 64.0,
+      "eta": 0.05,
+      "train_bpc": 7.4982,
+      "eval_bpc": 7.3149,
+      "sec": 0.8
+    },
+    {
+      "alpha": 64.0,
+      "eta": 0.1,
+      "train_bpc": 7.4993,
+      "eval_bpc": 7.3593,
+      "sec": 0.78
+    },
+    {
+      "alpha": 64.0,
+      "eta": 0.2,
+      "train_bpc": 7.5116,
+      "eval_bpc": 7.3732,
+      "sec": 0.79
+    }
+  ],
+  "online": {
+    "train_bpc": 7.422235593032742,
+    "eval_bpc": 7.292335888084694,
+    "eval_bpc_by_order": {
+      "1": 7.504990989911359,
+      "2": 7.349513908345269,
+      "3": 7.322520394862337,
+      "4": 7.3131470475447315,
+      "5": 7.30970095996037
+    },
+    "eval_bpc_chunks": {
+      "0": 7.125340047815873,
+      "1": 7.006331739973709,
+      "2": 7.395373062258994,
+      "3": 7.316394610685403,
+      "4": 7.618239979689502
+    }
+  },
+  "frozen_eval": {
+    "eval_bpc": 8.26874691458275,
+    "eval_bpc_by_order": {
+      "1": 8.325235139293488,
+      "2": 8.285229079352769,
+      "3": 8.283279321006034,
+      "4": 8.281713630503228,
+      "5": 8.281515111201657
+    }
+  },
+  "uniform_baseline_bpc": 11.2715,
+  "flops_per_char_est": 75,
+  "compressor_baselines_bpc_whole_file": {
+    "zlib": 9.5932,
+    "bz2": 7.69,
+    "lzma": 8.0592
+  },
+  "wall_sec_online": 0.76,
+  "wall_sec_frozen": 0.71,
+  "chars_per_sec_online": 131047
+}
