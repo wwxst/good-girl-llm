@@ -8,6 +8,7 @@
 2. [研究历程与关键对话](RESEARCH_LOG.md)：为什么从 DCN / ETN 转向 DEV。
 3. [DEV-01 / 02 实验报告](dev/REPORT.md)：源码、原始数据、结论、失败与限制。
 4. [最新实验与下一步 DEV-03B5b-4B](dev-03b5b4b-20261205/REPORT.md)：无标签任务返回、快照补丁和滑动窗口对照；后续计划见同目录 NEXT.md。
+5. [从零自主大模型任务书](AUTONOMOUS_LLM_PROGRAM.md)：2026-12-18 新总目标、算力账、四条线下注与 EXP-01 预注册。
 
 ## 研究路线
 
