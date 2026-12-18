@@ -50,4 +50,4 @@
 
 ## 5. 待核验队列（下一轮精读）
 
-HOPE 官方代码/论文规模独立复现与种子方差；In-Place TTT 图 4 精确开销数字；SHINE 代码链接；modded-nanogpt 逐记录 PR 归因与 n-gram hints 泄漏核查；LLaDA 2.0/DiffusionGemma；Qwen3.5；INTELLECT-2/3；2026 神经形态；港大 ICML 2026；Doc-to-LoRA、HY-WU。
+HOPE 官方代码/论文规模独立复现与种子方差；In-Place TTT 图 4 精确开销数字；SHINE 仓库内容复现；modded-nanogpt 逐记录 PR 归因与 n-gram hints 泄漏核查；LLaDA 2.0/DiffusionGemma；Qwen3.5；INTELLECT-2/3；2026 神经形态；港大 ICML 2026；Doc-to-LoRA、HY-WU。

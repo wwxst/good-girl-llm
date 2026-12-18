@@ -45,7 +45,7 @@
 
 ## 待核验/缺口（下一轮）
 
-- HOPE 官方代码/论文规模独立复现；HOPE、MesaNet 的多种子方差；In-Place TTT 图 4 精确开销数字；SHINE 代码链接。
+- HOPE 官方代码/论文规模独立复现；HOPE、MesaNet 的多种子方差；In-Place TTT 图 4 精确开销数字；SHINE 仓库内容（原文链接 `MuLabPKU/SHINE`）；Microfitting 从零可迁移性（原文未测）。
 - modded-nanogpt 逐记录 PR 归因；2026-10「retrieval-augmented n-gram hints 6.7s」仅博客（A3），需查是否泄漏验证集。
 - LLaDA 2.0 / DiffusionGemma、Qwen3.5、INTELLECT-2/3 原文；2026 神经形态进展；港大 ICML 2026 300+ 任务工作；Doc-to-LoRA、HY-WU。
 - 我们自己的 P1/P1b 协议修复与同分布基线（P0 运行中，见 `../experiments/`）。

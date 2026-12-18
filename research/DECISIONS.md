@@ -44,6 +44,13 @@
   5. 事前写下成功/失败/停止标准；负结果与 bug 照常归档。
 - 说明：这是当前阶段验证标准，不是永久法律；任何修订记入本文件。
 
+## 2026-12-18 — 六篇关键论文原文核验并写回知识库（完成）
+
+- 问题：旧知识库对 HOPE、In-Place TTT、MesaNet、Microfitting、LiT、SHINE 多依赖摘要或二手，数字与口径不可靠。
+- 依据：六篇全文/附录逐项核对（A0）。要点：HOPE Table 2（1.3B/100B acc 58.04 vs Transformer++ 53.38）无 FLOPs 匹配、无种子方差，旧「参数效率 +15%」「M3 更快」原文无据；In-Place TTT drop-in 需约 35B 持续训练 token，从零 500M–4B 同 token 预算但未按 FLOPs 匹配，prefill 开销只有图 4 定性称可忽略；MesaNet 同骨干同 token 预算、非严格 FLOPs 匹配，推理额外 k 步 CG；Microfitting 属 Interval（非 DeepSeek），冻结 DeepSeek V4 Flash 284B，3 轮×10 篇/1 seed；LiT 是预训练模型上的 PEFT/持续微调；SHINE 原文声明代码在 `MuLabPKU/SHINE`（旧二手 `Yewei-Liu/SHINE` 与原文不符）。
+- 决定：知识库相关条目升为 A0 并补齐口径与作者承认的局限；HOPE 旧无据数字删除；不改变「路线未锁定、先修测量底座」。
+- 状态：完成；可逆（新证据可更新）。详见 [learning.md](knowledge/learning.md)、[INDEX.md](knowledge/INDEX.md)。
+
 ## 2026-12-18 — 下一阶段（active，暂定）
 
-- 先修测量底座（P0 协议修复实验）并并行核验关键原文；完成后再选机制探针（在线优化规则 / 数据配方 / 架构记忆），不预设路线，不再等「全部文献读完」才行动。
+- 先修测量底座（P0 协议修复实验）并并行核验关键原文（已完成）；待 P0 完成后选机制探针（在线优化规则 / 数据配方 / 架构记忆），不预设路线，不再等「全部文献读完」才行动。
