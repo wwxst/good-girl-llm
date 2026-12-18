@@ -6,7 +6,7 @@
 - **SubQ/SSA（2026-05，A3）**：详见 [architecture.md](architecture.md)。核心疑点：疑似基于开源稀疏注意力模型微调；「选择需要比较、比较是平方」未解；12M 只有 needle 成绩；无模型卡/独立复现。教训：先问复杂度搬到哪里去了。
 - **纯线性注意力/SSM 单独使用（A1/A2）**：精确检索/复制掉分；Kimi Linear 采用 3:1 混合，Mamba/RWKV 无前沿 LLM 单独使用。
 - **非反向传播/物理神经网络（A0 摘要）**：Nature 2025 综述确认无方法可规模化到 BP 水平；FF 推理每类一次前向。
-- **持续学习/灾难性遗忘**：工业界无成熟方案；2025–2026 的 HOPE/NL（无官方代码/未独立复现）、Microfitting（依赖文档 ID）、SHINE（依赖底座+超网络）、In-Place TTT（需大规模预训练+持续训练）都是部分进展而非通解。
+- **持续学习/灾难性遗忘**：工业界无成熟方案；2025–2026 的 HOPE/NL（A0 全文：1.3B/100B 有同规模增益，但训练算力未逐 token 匹配、无种子方差、无官方代码，第三方复现自述 13 项偏离）、In-Place TTT（A0 全文：drop-in 需约 35B 持续训练 token；从零版本同 token 预算但未按 FLOPs 匹配）、MesaNet（A0 全文：推理额外 k 步 CG，O(k n_a²)）、Microfitting（A0 全文：Interval；冻结 284B 底座、按文档匹配独立 adapter、3 轮×10 篇/1 seed、只改善局部结构）、SHINE（A0 全文：冻结 Qwen3-8B + 6B token 超网络、max context 1,150 token、多轮随对话变长下降）都是部分进展而非通解。
 - **验证/宣传陷阱**：speedrun 的 canonical token masking/固定小基准；「效率提升」混用推理 FLOPs、KV cache、通信量、墙钟。
 
 ## 2. 本仓库自己的负结果（R，归档在 `../archive/experiments/`）
@@ -50,4 +50,4 @@
 
 ## 5. 待核验队列（下一轮精读）
 
-HOPE/Nested Learning 正文（公平性、成本、消融、第三方复现偏差）；In-Place TTT 全文（表格/开销/重置）；Microfitting 原文复核；LiT 全文；MesaNet 训练 FLOPs；SHINE 原文/代码；modded-nanogpt 逐记录 PR 归因与 n-gram hints 方法；LLaDA 2.0/DiffusionGemma；Qwen3.5；INTELLECT-2/3；2026 神经形态；港大 ICML 2026；Doc-to-LoRA、HY-WU。
+HOPE 官方代码/论文规模独立复现与种子方差；In-Place TTT 图 4 精确开销数字；SHINE 代码链接；modded-nanogpt 逐记录 PR 归因与 n-gram hints 泄漏核查；LLaDA 2.0/DiffusionGemma；Qwen3.5；INTELLECT-2/3；2026 神经形态；港大 ICML 2026；Doc-to-LoRA、HY-WU。

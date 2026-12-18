@@ -21,25 +21,31 @@
 
 ### 3.2 Nested Learning / HOPE（Google，NeurIPS 2025，arXiv 2512.24695）
 
-- **A0 摘要**：模型 = 嵌套、多层/并行优化问题；Adam/SGD-Momentum 可视为压缩梯度信息的联想记忆；提出更表达力的优化器、自修改学习模块、连续记忆系统（CMS，不同更新频率的记忆块）；合成 HOPE，声称在语言建模、知识注入、few-shot、持续学习、长上下文上有初步结果。
-- **A1 数字（原文未读）**：二手称 1.3B 上 HOPE 平均准确率 58.04% vs Transformer 53.38%，ppl 14.39 vs 17.92，参数效率 +15%；M3 优化器训练更快。**不得当结论。**
-- **复现现状**：第三方复现仓库自述写作时无官方代码，并记录了多处偏离（例如仅矩阵形式可精确 chunk-parallel、可用性等）；未见独立复现。公平性（同数据/同算力）与训练成本待核。
+- **A0 全文/附录核对**：模型 = 嵌套、多层/并行优化问题；提出 Delta Gradient Descent/Delta Momentum、多尺度动量 M3、自修改 Titans 与连续记忆系统（CMS，不同更新频率的 MLP 块）；合成 HOPE。语言模型从零预训练：760M/30B 与 1.3B/100B tokens，数据为 FineWeb-Edu + long-context 混合，32K 词表，AdamW，逐模型调 lr（§9.3）。Table 2（1.3B/100B）：Hope Wiki ppl 14.39、LMB ppl 10.08、常识 avg acc 58.04；Transformer++ 17.92/17.73/53.38；Samba*（attention+线性 RNN 混合）16.15/13.21/54.46。
+- **公平性/口径**：按规模分组报告约 1.3B 参数与 100B tokens，但**未见逐 token FLOPs 或总训练算力匹配核算**，也**未见多种子方差**；HOPE 每 token 有多时间尺度更新开销，不能当同 FLOPs 证据。Table 6 消融（Hope 12.24 ppl/58.1 acc；w/o CMS 13.04/57.3；w/o DGD 13.41/56.5；w/o inner-projection q 12.19/57.4，略优于完整模型）也只有单点聚合值。
+- **M3 与持续学习**：§7.2 明说 M3 是 proof-of-concept，有多动量计算开销、扩展到大网络有挑战；§9.7 在 140M/1.3B 上 M3 比 Muon 慢、与 AdaMuon 效率相当。旧库「M3 训练更快」「参数效率 +15%」在原文无依据，已删除。§9.2 的 Llama-3-8B/Llama-3B 实验是 CMS 改造后持续预训练 15B tokens，ICL 对照同样持续预训练 15B tokens。§10 明确灾难性遗忘「not solved in general」。
+- **复现现状（A2，第三方仓库 README/DEVIATIONS.md，2026-08）**：写作时无官方代码。`smallhours19/nested-learning-hope` 自述在 30.6M/0.3B 规模复现，并记录 13 项偏离/欠定：默认矩阵记忆而非原文 Eq. 91 两层 MLP 深记忆；其 D1 实测原文深记忆 needle recall 更高（+0.36–0.38 bits/byte，约 3.6–4 个标准误）但多 14% 参数（单 seed/单规模）；CMS 各层学习率、momentum 系数、门控参数化、归一化、chunk 并行代数与发射相位等原文未写全或由实现者自选。属第三方记录，非官方确认，未覆盖论文规模。
 
 ### 3.3 In-Place Test-Time Training（ByteDance Seed + PKU，2026-04，arXiv 2604.06169）
 
-- **A0 摘要/正文片段**：把 Transformer MLP 的最终投影（W_down）当作适应性 fast weights，可用 chunk-wise 更新、与 next-token prediction 对齐的目标；可 drop-in 到已有 LLM。摘要称 4B 模型在 128k 上下文上表现更好，从零预训练 500M/1.5B/4B 一致优于 TTT 类方法；文档边界重置 fast weights 以防上下文泄漏。
-- **A2 细节**：drop-in 实验在 Qwen3-4B-Base 上做了约 20B tokens@32k + 15B tokens@128k 持续训练；4B 从零对比含 GLA、DeltaNet、LaCT 等。启示：这是直接竞争者，不是「冻结底座、零成本」；主要收益在长上下文/适应，非训练总算力数量级下降。
+- **A0 全文+附录**：把 Transformer MLP 的 `W_down` 当作 fast weights，chunk-wise 更新，目标为 LM 对齐的 next-token 预测（Conv1D 生成目标 + `W_target`）；文档边界重置 `W_down`；drop-in 默认每 6 层插入，Qwen3-4B 推理时对 ΔW 做 Frobenius 范数裁剪（τ=1e-5）。
+- **drop-in（有持续训练成本）**：Qwen3-4B-Base 与 baseline 走同一持续训练课程（~20B tokens@32k + ~15B tokens@128k，AdamW lr 5e-6，第二阶段 YaRN；Table 6），Table 1 RULER avg：64k 78.7 vs 74.3、256k 43.9 vs 41.7（短上下文差距小）。Table 2 扩到 LLaMA-3.1-8B / Qwen3-14B-Base（各约 20B tokens@32k，无 YaRN）：64k +2.1 / +2.7。不是零成本 drop-in。
+- **从零预训练**：500M/1.5B（20B/60B tokens、32k 序列、SWA 窗口 2048/4096）对照 GLA/DeltaNet/LaCT 等；4B（120B tokens、8k 上下文）Table 3：Full Attn RULER-16k 6.58→19.99；SWA RULER-8k 9.91→26.80、RULER-16k 5.07→7.57。**口径**：同 token 预算、同 SWA/Full 骨干的 token 级对照，未按训练 FLOPs 匹配（TTT 额外更新计算未在正文量化）。
+- **消融（1.7B）**：TTT 层越多（状态越大）越好；chunk 512/1024 最优，1024 更高效；Conv1D 与 `W_target` 均必要。**开销**：图 4 在 H800、batch=1、8k–128k 上比较 prefill 吞吐/峰值显存，正文只称「negligible overhead」，无具体数字。
+- **代码**：https://github.com/ByteDance-Seed/In-Place-TTT （Apache-2.0，2026-03 开源，基于 VeOmni；ICLR 2026 Oral；A0 仓库 README）。启示：长上下文/持续适应强，但依赖预训练底座或持续训练，主要收益不是训练总算力数量级下降。
 
 ### 3.4 MesaNet（arXiv 2506.05233，ICLR 2026）
 
-- **A0 摘要**：把 in-context 回归目标在每个时间点解到最优（用 chunkwise 并行的共轭梯度），到十亿参数级；在 SlimPajama 上（据论文摘要/正文）140M/440M/1B 从零预训练，ppl 低于同底座 Transformer/Mamba2/xLSTM/DeltaNet/门控 DeltaNet，尤其长上下文任务。**代价：推理时额外 FLOPs**（动态 CG 步数；可用停止准则在质量接近固定 30 步时把平均步数降到约 9）。
-- 启示：属于「测试时花算力换质量」，不是训练算力下降；它证明从零可训练，也证明该赛道已工程化。
+- **A0 全文+附录**：将 in-context 回归在每步解到最优（chunkwise 并行的共轭梯度 CG）；SlimPajama 140M/440M/940M（≈1B）× 15B/50B tokens 从零预训练，PPL 低于同骨干 Transformer/Mamba2/xLSTM/DeltaNet/门控 DeltaNet，长上下文优势更明显；Table 10 为各规模/预算在 2048 序列上的 PPL。
+- **口径**：G.3/G.4 同骨干参数量、同 token 预算、逐模型 peak LR 网格搜索（Table 8）；G.6 明说各模型速度大致可比、按平均估计、不区分模型成本（1B/50B 单次约 36h TPUv5，400M/15B 约 3–12h），**不是严格训练 FLOPs 匹配**。
+- **代价**：推理需额外 k 步 CG，代价 O(k·n_a²)；k=0 退化为 GLA（k>0 才有别于 GLA，且是额外推理成本）；Fig 2 用 30/15 步；G.7 称 10 步足以获得主文优势；动态 stopping 可按误差容忍度分配测试时算力。启示：测试时算力换质量，赛道已工程化。
 
 ### 3.5 参数化记忆与缓存适配
 
-- **SHINE（北大，2026，arXiv 2602.06358；A2）**：超网络（复用底座 LLM 的 memory embeddings + M2P Transformer）一次前向把文本变成该 LLM 的 LoRA；预训练 6B token（重建+补全）+ 指令微调；二手称在 SQuAD 等 6 个 QA 数据集接近/部分超过 in-context 学习，远超测试时训练。依赖冻结底座 + 预训练超网络，不是从零学习；代码/仓库地址待核。
-- **Microfitting（DeepSeek，2026-11，arXiv 2611.20258；A0/A1）**：底座冻结（DeepSeek V4 Flash 284B），每篇文档独立 LoRA（参数隔离 + 文档 ID 路由，天然无遗忘）；内层由生成器造约 40 个合成问答、超网络初始化 LoRA、训练评估入缓存；外层配方优化器 Φ 按评估迭代数据配方（哪些题型基座错但适配器能改对）。EDO 相对基座 30.9%→37.5%→38.2%（3 轮）；每文档 40 问是经验点；2×RTX PRO 6000 约 16.8 分钟/50 步。**局限（作者承认）**：文档仅 2.2K–4K token、3 轮×10 篇、每条件 1 种子；缺严格对照；查询分布漂移未测；只学局部结构，不提升长程推理/计数。启示：把「持续学习」变为缓存管理 + 数据配方；依赖文档 ID，不是无边界；Φ 的效用驱动数据配方可能迁移到从零课程。
-- **LiT（arXiv 2611.41224；A0 摘要）**：随机稀疏坐标更新，不依赖低秩约束；在匹配可训练参数预算下，持续学习和 RL 设置都优于 LoRA；TRACE 上最多 +18.95 分，合并独立更新时遗忘相对降低最多 58.2%。仍是基于预训练模型的 PEFT/持续微调，不是从零。
+- **SHINE（北大，arXiv 2602.06358；A0 全文）**：Qwen3-8B 冻结底座 + 超网络（Meta LoRA rank 128、生成 LoRA rank 8、M=148 个可学习 memory embeddings、4 层 M2P Transformer、最大上下文 1,150 tokens）；6B tokens 预训练（TransMLA 数据集，重构+补全）+ MQA/1QA 指令微调（8×A100）。Table 1 MS MARCO MQA：F1 55.6 vs In-Context 69.4、SFT 33.0、Naive 23.2；生成 LoRA 0.3s（一次性），生成 11.0s vs In-Context 14.2s。原文自述多轮对话随 QA 变长而下降（缺长上下文后训练）。依赖冻结底座 + 6B token 预训练超网络，不是从零；代码链接未从原文核实（旧存档记为 Yewei-Liu/SHINE，A3，抓取失败）。
+- **Microfitting（Interval，arXiv 2611.20258v1，2026-11-15；A0 全文）**：**不是 DeepSeek 论文**；作者 Nick Ryan、Peter A. Devine、Ben Sirb、Hannah Sansford、Alex Chiocchi（Interval）。底座为冻结的 DeepSeek V4 Flash（284B MoE），每个 adapter 是每层三个 shared-expert 投影上的 rank-16 LoRA；每篇文档独立适配器，参数隔离，服务时按文档匹配/加载对应 adapter（论文未提供自动路由机制）。内层：冻结 target-question generator 造 held-out 评估问题，训练问题由配方生成器 G_t 产出（不接触 held-out 问题/答案）；超网络初始化 LoRA，训练评估入缓存；外层 Φ 只采纳实测有提升的配方。EDO 相对基座 30.9%→37.5%→38.2%（3 轮×10 篇）；每文档 40 问为经验点；2×RTX PRO 6000 上 50 步从近 2h 降到 16.8 min（缓存填充 22.8s/步，热缓存 18.3s/步）。
+  **作者承认的局限**：文档仅 2.2K–4K token；主序列 3 轮×10 篇、每条件 1 个训练种子、每轮 1 次 base-model run，单调提升只有 3 个样本，不能归因到单次配方修订；correctable-error 研究在配方间改变 V_{t,i}，是 adaptive targeting 而非固定 workload；部分收益来自更广任务适应；target-document/unrelated-document/shared-adapter 系统对照留待未来；未测用户问题分布漂移 U。Table 8：相关项 1–3 个时 corrected .70 / regressed .05，11–15 个时 .33 / .40；48 道整表计数题准确率近零。改善文档局部结构/检索操作，不提升长程串行推理。启示：把「持续学习」变为缓存管理 + 数据配方；依赖文档 ID，不是无边界。
+- **LiT（arXiv 2611.41224v1，NTU/Fudan；A0 全文）**：随机稀疏坐标更新，不依赖低秩约束；Qwen3-4B / Qwen3-8B / Qwen3.5-9B 上匹配可训练参数（LoRA r=1，8B 约 2.7M 参数覆盖 36 层 252 个投影）；TRACE 8 任务顺序学习 OP 62.15/65.97/67.35 vs LoRA(r=1) 57.76/57.49/48.40，BWT −1.25 至 −1.87 vs LoRA 最低 −20.32；摘要称 sequential 遗忘最多减少 91.1%；独立训练后 merging 的合并退化最多减少 58.2%，merge 后平均准确率相对 LoRA +1.00/+5.01/+1.35（9B 66.45）；Qwen3-8B merging：HumanEval vanilla 64.63 / LoRA 7.32 / LiT 59.15，IFEval 43.81 / 12.38 / 32.16；预算扫描 p∈[3.33e-4, 1e-1] 内 LiT 超过 full fine-tuning；4B 可在单张 24GB RTX 4090D 上做 GRPO/DAPO RL；附录 E 对 Qwen3-8B sequential TRACE 做了 7-seed（42–48）复核。仍是预训练模型上的 PEFT/持续微调，不是从零。
 - **MemoryBench（ICML 2026，PMLR v306；A0 摘要）**：面向 LLM 系统的记忆与持续学习基准（用户反馈模拟服务期学习）。说明方向已形成可比评测。
 
 ### 3.6 传统持续学习综述
@@ -61,4 +67,4 @@
 
 ## 待核验（详见 [INDEX.md](INDEX.md)）
 
-HOPE 全文与公平性；In-Place TTT 开销/表格；SHINE 原文；Microfitting 原文复核；MesaNet 训练 FLOPs 匹配；modded-nanogpt 逐记录归因；LLaDA 2.0/DiffusionGemma 训练效率。
+HOPE 官方代码/独立复现（第三方 13 项偏离，未覆盖论文规模）；HOPE/MesaNet 多种子方差；In-Place TTT 图 4 精确开销数字；SHINE 代码链接；modded-nanogpt 逐记录归因与 n-gram hints 泄漏核查；LLaDA 2.0/DiffusionGemma 训练效率；Qwen3.5/INTELLECT-2/3 原文。
