@@ -1,0 +1,56 @@
+# 技术知识库索引
+
+更新：2026-12-18。先读本页，按需进入主题文件。本库只放可追溯的技术证据，不放路线命令；路线判断在 [../DECISIONS.md](../DECISIONS.md) 与 [../STATE.md](../STATE.md)。
+
+## 证据等级
+
+| 等级 | 含义 |
+|---|---|
+| **A0** | 已直接核对论文摘要或正文页面（条目注明摘要/全文） |
+| **A1** | 多源二手一致，原文未核对 |
+| **A2** | 单源二手/新闻报道，待核对 |
+| **A3** | 博客、传闻、未验证线索（只作 lead，不作结论） |
+| **R** | 本仓库实测/复现 |
+
+口径必须随数字记录：训练 FLOPs / 推理 FLOPs / KV cache / 通信量 / 墙钟 / 参数量 / tokenizer / 基线。**不同口径不直接比较。**
+
+## 主题文件
+
+| 文件 | 内容 |
+|---|---|
+| [landscape.md](landscape.md) | 全景矩阵（规范化口径）：各方向实际改进了什么、是否从零适用、瓶颈 |
+| [learning.md](learning.md) | 算法进步速率、优化器、持续/在线学习、TTT、参数化记忆、数据配方、我们的 P1/P1b |
+| [architecture.md](architecture.md) | Transformer 替代/混合线性注意力、稀疏选择、MoE、条件计算、扩散 LM |
+| [compute.md](compute.md) | 光/神经形态/非反向传播、低通信与去中心化训练 |
+| [open-problems.md](open-problems.md) | 失败案例、本仓库负结果、未解核心问题、反自欺清单、待核验队列 |
+
+## 截至 2026-12-18 的硬结论（附等级）
+
+1. **没有已核实证据表明训练大模型的算力需求已被改变一个数量级。** 已核实的大幅改进都在推理/长上下文/通信侧或固定小基准竞赛。前沿效率数字：DeepSeek-V4 在 1M 上下文单 token FLOPs 为 V3.2 的 27%（Pro）/10%（Flash），KV cache 10%/7%（A0，据技术报告数据）。详见 architecture.md。
+2. **Muon 类优化器已在万亿参数级使用**（Kimi K2、DeepSeek-V4，A0/A1）；但收益是常数倍且赛道拥挤。
+3. **去中心化从零训练在 10B/1T token 级可行**（INTELLECT-1：最多 14 节点跨三洲、30 个算力提供者、83–96% 计算利用率、36.2–41.4% MFU，A0 摘要），但规模离前沿远；INTELLECT-3 是 512×H200 集中集群 + 开源底座后训练（A2）。「从零 + 去中心化 + 前沿规模」无证据。
+4. **硬件/非反向传播仍无法规模化到反向传播水平**（Nature 2025 综述，A0 摘要）：物理神经网络仍限于实验室小规模演示。
+5. **2026 年持续/在线学习是活跃赛道，不是空白**：In-Place TTT（arXiv 2604.06169，A0 摘要：4B 模型、128k、从零预训练 500M/1.5B/4B 有增益，文档边界重置 fast weights；二手称 drop-in 需 20B@32k+15B@128k 持续训练）、MesaNet（arXiv 2506.05233，ICLR 2026，A0 摘要：chunkwise CG 求最优测试时回归，到 1B 规模，代价是推理多花 FLOPs）、HOPE/Nested Learning（NeurIPS 2025，A0 摘要；具体数字仍 A1，第三方复现仓库自述有多处偏离、当时无官方代码）、SHINE（超网络一次前向生成 LoRA，A2）、LiT（匹配可训练参数下随机稀疏坐标更新优于 LoRA，TRACE 最多 +18.95 分，A0 摘要）、MemoryBench（ICML 2026，A0 摘要）。**所有大收益都依赖预训练底座、超网络、文档 ID、任务边界或额外推理算力；「从零、无边界、总成本下降」的窄空白仍在。**
+6. **本仓库 P1/P1b 仅作基线线索（R）**：n-gram 在线混合 7.29 bpc（约 75 FLOPs/字符，冻结 8.27）；P1b 在线 GRU 7.68 vs 离线冻结 9.75 只说明话题偏移下在线适应优于冻结；协议有 bug 且无同分布/多种子/匹配预算对照，不能作为路线依据。详见 open-problems.md。
+
+## 本轮修正（相对旧知识库）
+
+- DeepSeek-V4 旧库只记了 27%；补全 Flash 10%、KV 10%/7%。
+- 更正 INTELLECT-3 参数口径不一致：采用 106B 总 / 12B 活跃（A2，待原文核对）。
+- 新增 In-Place TTT、MesaNet、LiT、MemoryBench；重写 TTT 与持续学习条目。
+- 降低 P1b 结论等级（从「成立」改为「协议无效，仅话题漂移观察」）。
+- 新增「从零适用性」维度：对已有预训练模型有效的后处理/超网络不等于从零可迁移。
+- 旧版知识库完整保留在 [archive/docs/pre-refactor-20261218/knowledge/](../archive/docs/pre-refactor-20261218/knowledge/README.md)。
+
+## 待核验/缺口（下一轮）
+
+- HOPE/Nested Learning 正文：1.3B 的 ppl/acc 数字、与 Transformer++ 的参数/数据/算力公平性、M3/CMS 消融；第三方复现的偏差清单。
+- In-Place TTT 正文表格：从零预训练各规模增益、fast-weight 更新开销、drop-in 持续训练 token 数与重置规则。
+- Microfitting 的配方优化器 Φ 细节与局限（原文复核）；SHINE 原文/代码；LiT 全文；MesaNet 训练 FLOPs 是否匹配。
+- modded-nanogpt 逐记录 PR 归因；2026-10 「retrieval-augmented n-gram hints 6.7s」仅博客（A3），需查实现是否泄漏验证集。
+- LLaDA 2.0 / DiffusionGemma、Qwen3.5、INTELLECT-2/3 原文；2026 神经形态进展；港大 ICML 2026 300+ 任务工作；Doc-to-LoRA、HY-WU。
+- 我们自己的 P1/P1b 协议修复与同分布基线（进行中，见 `../experiments/`）。
+
+## 维护规则
+
+每阶段收尾更新：新证据进主题文件并标等级与口径；`INDEX.md` 只留硬结论与修正；过时内容移 `../archive/`。数字无来源或只有摘要的不写成「硬结论」。

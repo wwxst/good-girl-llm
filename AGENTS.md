@@ -1,15 +1,8 @@
-# AGENTS.md — 路由
+# AGENTS.md — 路由与共同约定
 
-本仓库是 monorepo，包含两条相互独立的工作线。**本文件只做路由，不重复细则**；进入某个子目录工作前，先读该子目录的 `AGENTS.md`，它在对应范围内是权威规则。
-
-| 工作范围 | 先读 | 一句话概括 |
-|---|---|---|
-| `research/` | [`research/AGENTS.md`](research/AGENTS.md) | 研究档案：先读报告与数据再动代码；实验完成后默认由助手主动推送到 `main`。 |
-| `model-lab/` | [`model-lab/AGENTS.md`](model-lab/AGENTS.md) | 工程库：Commit-driven、功能分支 + PR + Review PASS 才合并、最小实现、核心组件必须有测试。 |
-
-## 边界规则
-
-1. 两条线互不依赖：不要在 `research/` 里引用 `model-lab/` 的代码，反之亦然；也不要跨目录顺手重构。
-2. 两套 Git 纪律各自生效：在 `research/` 范围内按研究线规则可直接推送 `main`；在 `model-lab/` 范围内禁止直接改 `main`，必须走功能分支与 Review。一次改动同时涉及两边时，拆成独立提交。
-3. 根目录只放总览与路由：`README.md`、`AGENTS.md`。两条线的细节写进各自子目录，不在这里复制维护。
-4. 根目录改动保持最小，不借机重写子目录文档。
+1. **新对话最短读法**：`README.md` → `research/STATE.md` → `research/AGENTS.md`。查文献/证据时看 `research/knowledge/INDEX.md`；只做工程时看 `model-lab/AGENTS.md`。不要默认加载 `research/archive/`，按需追溯。
+2. **两条线**：`research/` 负责研究、实验、知识库与决策；`model-lab/` 负责从零模型工程。research 可以依赖 model-lab 的已测试组件；model-lab 不依赖 research 的具体脚本。
+3. **自主权**：用户已授予技术研究范围内的自主决策权。可自行选题、查资料、设计/执行实验、更新文档、提交并推送，无需逐步确认；仅重大风险、额外费用、不可逆操作或必要授权需要询问。
+4. **版本**：小而清楚的提交；提交前跑相关验证；不 force push、不改写已发布历史；破坏性重构前先打 tag/快照；推送后核对远端。
+5. **文档**：长期原则、当前状态、决策日志、证据知识库、历史归档分开；一个事实一处权威来源；每个研究阶段结束即蒸馏更新（细则见 `research/AGENTS.md`），不把临时计划或实验标准固化成永久规则。
+6. **真实与安全**：不编造论文、数据、实验结果或推送成功；负结果、失败代码和协议错误同样归档并修正知识库。

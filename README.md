@@ -1,35 +1,24 @@
-# Good Girl Lab
+# Good Girl LLM
 
-这个仓库是一个 monorepo，包含两条相互独立的工作线：一条做**研究**（智能如何从经历中形成），一条做**工程**（从零实现并训练生成式模型）。一个入口，各自独立。
+目标：从零研发一款能与主流先进大模型竞争的自主通用大语言模型。不靠微调、蒸馏或套壳现有模型；以小团队、可迁移硬件（当前为 i5-14400F + 32GB + AMD RX 7650 GRE 8GB）为约束，检验能否把达到同等能力所需的总算力/数据/学习成本降下来。规模不是目标，可验证的效率突破才是。
 
-| 目录 | 是什么 | 从这里开始 |
-|---|---|---|
-| [`research/`](research/README.md) | **Good Girl LLM**：低资源发育型智能研究档案。研究纲领、实验报告、源码与逐种子原始数据。 | [`research/README.md`](research/README.md) · [`research/AGENTS.md`](research/AGENTS.md) |
-| [`model-lab/`](model-lab/README.md) | **Model Lab**：教学型工程库，用 Python + PyTorch 从零实现并训练 Decoder-only Transformer。 | [`model-lab/README.md`](model-lab/README.md) · [`model-lab/AGENTS.md`](model-lab/AGENTS.md) |
+## 两条工作线
 
-## 目录结构
+- **research/**：研究问题、文献证据、实验、知识库与决策。入口 [research/README.md](research/README.md)。新对话最少读 [research/STATE.md](research/STATE.md) + [research/PRINCIPLES.md](research/PRINCIPLES.md) + [research/knowledge/INDEX.md](research/knowledge/INDEX.md)。
+- **model-lab/**：从零实现的 PyTorch 模型工程库，提供可读、可测、可复现的基线与实验床。入口 [model-lab/README.md](model-lab/README.md)。
 
-```text
-.
-├── README.md          ← 本文件：总入口
-├── AGENTS.md          ← 协作规则路由（细则在各自子目录）
-├── research/          ← 研究线（Good Girl LLM）
-│   ├── README.md / AGENTS.md
-│   ├── RESEARCH_PROGRAM.md / RESEARCH_LOG.md / DIRECTION.md
-│   └── dev/、dev-03*/、etn-01/ …   各实验目录（报告 + 源码 + 原始数据）
-└── model-lab/         ← 工程线（Model Lab）
-    ├── pyproject.toml
-    ├── src/model_lab/、tests/、docs/、scripts/、examples/
-    └── README.md / AGENTS.md
-```
+两条线可以协作：研究探针可以直接 import model-lab 的组件（例如 `model_lab` 的 Transformer、Tokenizer、Loss）；model-lab 不依赖 research 的具体脚本。历史实验、旧纲领和旧文档都在 [research/archive/](research/archive/)，只在追溯时查阅。
 
-## 两条线的关系
+## 快速入口
 
-- 并列存放，不共享代码、不互相 import、没有统一的安装入口。
-- 研究线按自己的节奏追加实验归档；工程线按 Commit 逐个实现模型组件。
-- 工程线的 Transformer 实现与 `docs/` 可作为研究线的知识参考，但当前不存在依赖关系。
+| 想了解 | 读 |
+|---|---|
+| 当前阶段、活跃假设、下一步 | [research/STATE.md](research/STATE.md) |
+| 长期原则、证据标准、自主边界 | [research/PRINCIPLES.md](research/PRINCIPLES.md) |
+| 研究决策及被推翻的旧路线 | [research/DECISIONS.md](research/DECISIONS.md) |
+| 技术知识库（按需深入） | [research/knowledge/INDEX.md](research/knowledge/INDEX.md) |
+| 当前实验 | [research/experiments/](research/experiments/) |
+| 历史实验源码与数据 | [research/archive/experiments/](research/archive/experiments/) |
+| 工程库用法与规则 | [model-lab/README.md](model-lab/README.md) · [model-lab/AGENTS.md](model-lab/AGENTS.md) |
 
-## 历史
-
-- `research/` 原为 [wwxst/good-girl-llm](https://github.com/wwxst/good-girl-llm)，保留了原有 69 条提交历史；其 `README.md`、`AGENTS.md` 已移入 `research/`。
-- `model-lab/` 原为 `wwxst/model-lab`（原仓库已删除，旧地址不可访问），以压缩后的单次导入提交并入（来源 `main` @ `a876fd3`）。
+重构前快照：`git tag snapshot-pre-refactor-20261218`（2026-12-18，含旧文档与旧知识库只读副本 `research/archive/docs/pre-refactor-20261218/`）。
