@@ -32,4 +32,4 @@
 ## 历史
 
 - `research/` 原为 [wwxst/good-girl-llm](https://github.com/wwxst/good-girl-llm)，保留了原有 69 条提交历史；其 `README.md`、`AGENTS.md` 已移入 `research/`。
-- `model-lab/` 原为 [wwxst/model-lab](https://github.com/wwxst/model-lab)，以压缩后的单次导入提交并入（来源 `main` @ `a876fd3`），原仓库归档只读。
+- `model-lab/` 原为 `wwxst/model-lab`（原仓库已删除，旧地址不可访问），以压缩后的单次导入提交并入（来源 `main` @ `a876fd3`）。
