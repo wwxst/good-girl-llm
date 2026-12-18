@@ -7,7 +7,7 @@
 
 ## 下一步（按优先级）
 
-1. **补神经锚点**：在 model-lab 的 decoder-only Transformer 上，用同一份 `examples/foundation/pretraining.txt` 训练字符级小模型（1–5M 参数），记录训练 FLOPs 与验证段 bpc，得到"神经离线 bpc vs FLOPs"参照点，和本探针的 bpc–FLOPs 点放在同一张图上。依赖：model-lab 的 py3.14 venv 装好 torch 2.13（后台进行中）。
+1. **补神经锚点（v1 失败，待修复）**：`anchor_transformer.py` 的 v1 在 420k 参数/3 轮下训练 bpc 2.62 但评估 bpc 14.22（过拟合 + 分布偏移，见 REPORT）。修复方向：同分布验证划分（如随机打乱窗口而非按话题切尾段）、权重衰减/更小容量/早停、按验证 loss 选轮次。当前策略下暂缓，调研后再决定是否作为对照。
 2. **改进在线预测器（仍不反向传播）**：
    - PPM 式排除（exclusion）与 Kneser-Ney 平滑；
    - 多类型上下文混合（跳字上下文、词级上下文、字符类别）；
