@@ -47,3 +47,7 @@
 6. **硬件（光/神经形态）与非反向传播**——跟踪，不投入执行资源。
 
 > 排序不是路线决定：在读完 DeepSeek-V4 / Kimi Linear / Qwen3.5 / Nested Learning / INTELLECT-1 原文之前，不启动新的针对性实验。
+
+## P1b 结果回填（2026-12-18）
+
+- 在线学习一行更新：字符级 GRU（258,600 参数）流式 prequential 评估段 **7.68 bpc**（训练 FLOPs 1.55×10^11）；离线 3 轮冻结 9.75；离线+在线适应 8.48；n-gram 混合 7.29（约 7.5×10^9 FLOPs）。结论：纯在线神经学习作为流式学习器成立（优于冻结/两阶段），但每 FLOP 效率远低于 n-gram，在线优化规则（稳定性、步长）是瓶颈。详见 [../online-learning-20261218/P1B_REPORT.md](../online-learning-20261218/P1B_REPORT.md)。

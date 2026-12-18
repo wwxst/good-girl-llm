@@ -125,6 +125,7 @@
 - 2026-12-18：P1 v1 完成（无反向传播的在线 n-gram 混合预测器，评估段 7.29 bpc，约 75 FLOPs/字符；在线比冻结低约 1 bit/char）。见 [online-learning-20261218/REPORT.md](online-learning-20261218/REPORT.md)。
 - 2026-12-18：离线 Transformer 锚点 v1 为负结果（训练 bpc 2.62、评估 14.22，过拟合+分布偏移），暂不修复。
 - 2026-12-18：**策略调整（用户指示）**：保留已有实验成果，**暂缓单一技术路线的深入优化**；当前优先任务是系统性全球技术调研 + 长期知识库建设，先搞清全世界研究到哪了，再决定技术路线和针对性实验。知识库见 [knowledge/README.md](knowledge/README.md)。
+- 2026-12-18：S0 三轮调研完成，见 [ROUTE_DECISION_2026-12-18.md](ROUTE_DECISION_2026-12-18.md)。决定主攻**在线/持续学习轴**，启动 P1b：在线 GRU 评估段 7.68 bpc（online）vs 9.75（离线冻结）vs 8.48（离线+在线）；优于冻结但不如 n-gram 7.29，在线优化规则是瓶颈。见 [online-learning-20261218/P1B_REPORT.md](online-learning-20261218/P1B_REPORT.md)。
 
 ## 10. 当前阶段：S0 系统性调研与知识库（2026-12-18 起）
 

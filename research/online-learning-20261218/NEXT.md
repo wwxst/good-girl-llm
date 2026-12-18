@@ -19,3 +19,11 @@
 
 - 所有对比必须同语料、同评估段、同口径；FLOPs 同时给解析估计和实测墙钟。
 - 本目录的 `raw.json` 由 `py -3.14 experiment.py > raw.json` 生成，可重跑复现。
+
+## P1b 之后的下一步（2026-12-18）
+
+- [x] P1b 在线 GRU 探针完成（见 [P1B_REPORT.md](P1B_REPORT.md)）：online 7.68 / offline 9.75 / offline+online 8.48 bpc；在线优于冻结但不如 n-gram 7.29，在线 SGD 对 lr 极敏感（0.03 发散）。
+- [ ] 补"同分布离线上限"对照：用随机打乱窗口的验证集（而非按话题切尾段）测离线 GRU/Transformer 的 bpc，分离"容量上限"与"分布偏移惩罚"。
+- [ ] 改进在线优化规则：梯度裁剪 + lr warmup、每块多步、Muon 式正交化在线更新、块长 32/128 消融。
+- [ ] 在线模型容量扫描（hidden 32/64/128）看 bpc–FLOPs 斜率。
+- [ ] 再决定是否扩大规模或换机制（如 fast-weight / 线性注意力在线更新）。

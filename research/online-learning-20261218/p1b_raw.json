@@ -1,0 +1,88 @@
+{
+  "probe": "P1b-online-neural-gru",
+  "date": "2026-12-18",
+  "data": {
+    "chars": 100175,
+    "vocab": 2472,
+    "split": 80140,
+    "sha256": "dd0f23a88e2cae217e9c2471ba9fe6db8a0e6ac66c3cd7dc1f5c4c298508a1a9"
+  },
+  "config": {
+    "chunk": 64,
+    "emb": 32,
+    "hidden": 64,
+    "params": 258600,
+    "online_lr_grid": [
+      0.001,
+      0.003,
+      0.01
+    ],
+    "online_lr": 0.01,
+    "offline_epochs": 3,
+    "offline_lr": 0.002
+  },
+  "online_lr_sweep_train_slice": [
+    {
+      "lr": 0.001,
+      "train_bpc": 8.7612,
+      "eval_bpc": 8.4505
+    },
+    {
+      "lr": 0.003,
+      "train_bpc": 8.1243,
+      "eval_bpc": 7.8125
+    },
+    {
+      "lr": 0.01,
+      "train_bpc": 7.8204,
+      "eval_bpc": 7.6763
+    }
+  ],
+  "online": {
+    "train_bpc": 7.820385798421274,
+    "eval_bpc": 7.6762999665636835,
+    "eval_tokens": 19968,
+    "eval_bpc_chunks": {
+      "0": 7.5673,
+      "1": 7.5868,
+      "2": 7.8478,
+      "3": 7.4747,
+      "4": 7.9037
+    },
+    "flops_train_est": 155431530000,
+    "wall_sec": 21.93
+  },
+  "offline": {
+    "epochs": [
+      {
+        "epoch": 1,
+        "train_bpc": 6.4007,
+        "sec": 65.23
+      },
+      {
+        "epoch": 2,
+        "train_bpc": 4.7414,
+        "sec": 65.14
+      },
+      {
+        "epoch": 3,
+        "train_bpc": 4.2561,
+        "sec": 64.63
+      }
+    ],
+    "eval_bpc": 9.7505,
+    "flops_train_est": 373035672000,
+    "wall_sec_train": 195.0
+  },
+  "offline_plus_online": {
+    "train_bpc": 6.5880758685514635,
+    "eval_bpc": 8.478468482296728,
+    "eval_tokens": 19968,
+    "flops_train_est": 404121978000,
+    "wall_sec": 46.64
+  },
+  "flops_per_token": {
+    "train": 1551600,
+    "eval": 517200
+  }
+}
