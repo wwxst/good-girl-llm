@@ -33,6 +33,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DATA = ROOT / "model-lab" / "examples" / "foundation" / "pretraining.txt"
 OUT = HERE / "raw.json"
+CHECKPOINT = HERE / "checkpoint.json"
 
 CHUNK = 64
 SPLIT_SEED = 20261218
@@ -220,6 +221,7 @@ def main() -> None:
         },
         "config": {
             "chunk": CHUNK,
+            "threads": torch.get_num_threads(),
             "seeds": list(SEEDS),
             "scales": {k: {"emb": v[0], "hid": v[1]} for k, v in SCALES.items()},
             "mults": list(MULTS),
@@ -250,8 +252,49 @@ def main() -> None:
     for scale in ("medium", "large"):
         params = count_params(make_model(V, scale, 0))
         result["results"][scale] = {"params": params, "arms": {arm: {} for arm in ARMS}}
+
+    source_sha = hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest()
+    signature = {
+        "data_sha256": sha256,
+        "env": result["env"],
+        "config": result["config"],
+        "source_sha256": source_sha,
+    }
+    completed: set[str] = set()
+    resumed = False
+    if CHECKPOINT.exists():
+        try:
+            cp = json.loads(CHECKPOINT.read_text(encoding="utf-8"))
+        except Exception as exc:  # noqa: BLE001
+            cp = None
+            print(f"[checkpoint] unreadable, ignoring: {exc}", flush=True)
+        if cp is not None:
+            if cp.get("signature") == signature:
+                result["results"] = cp["results"]
+                completed = set(cp.get("completed", []))
+                resumed = True
+                print(f"[checkpoint] resumed {len(completed)} completed cells", flush=True)
+            else:
+                print("[checkpoint] signature mismatch, ignoring checkpoint", flush=True)
+
+    def save_checkpoint() -> None:
+        CHECKPOINT.write_text(
+            json.dumps(
+                {"signature": signature, "completed": sorted(completed), "results": result["results"]},
+                ensure_ascii=False,
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+
+    for scale in ("medium", "large"):
+        params = count_params(make_model(V, scale, 0))
         for arm in ARMS:
             for M in MULTS:
+                key = f"{scale}|{arm}|{M}"
+                if key in completed:
+                    print(f"[{scale}] {arm:8s} M={M:2d} skipped (checkpoint)", flush=True)
+                    continue
                 runs = []
                 for seed in SEEDS:
                     m = make_model(V, scale, seed)
@@ -297,6 +340,8 @@ def main() -> None:
                     f"sec={sum(r['wall_sec'] for r in runs):.1f}",
                     flush=True,
                 )
+                completed.add(key)
+                save_checkpoint()
 
     result["wall_sec_total"] = round(time.perf_counter() - t_start, 1)
     OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
