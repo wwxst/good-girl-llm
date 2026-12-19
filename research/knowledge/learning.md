@@ -54,9 +54,15 @@
 
 ## 4. 我们自己的探针（R，基线线索；协议问题见 open-problems）
 
-- **P1（无反向传播在线 n-gram 混合）**：字符级中文语料（100k 字符，2472 字表），前 80%/后 20% 话题切分；在线评估段 7.29 bpc，冻结 8.27；均匀 11.27；约 75 FLOPs/字符；alpha=32, eta=0.05 在学习段选出。整文件压缩参照 zlib 9.59 / bz2 7.69 / lzma 8.06（口径不同仅量级参照）。报告归档：[archive/exp/online P1 REPORT](../archive/experiments/online-learning-20261218/REPORT.md)。
+- **P1（无反向传播在线 n-gram 混合）**：字符级中文语料（100k 字符，2472 字表），前 80%/后 20% 话题切分；在线评估段 7.29 bpc，冻结 8.27；均匀 11.27；约 75 FLOPs/字符；alpha=32, eta=0.05 在学习段选出。**该 7.29 是话题偏移划分的数字，不是同分布**（P0 同分布 n-gram online 为 6.7531）。整文件压缩参照 zlib 9.59 / bz2 7.69 / lzma 8.06（口径不同仅量级参照）。报告归档：[archive/exp/online P1 REPORT](../archive/experiments/online-learning-20261218/REPORT.md)。
 - **离线 Transformer 锚点 v1（负结果）**：420k 参数、2 层、3 轮；训练 bpc 2.62 → 评估 bpc 14.22（比均匀还差），严重过拟合 + 分布偏移，不能当神经基线。
 - **P1b（char GRU，258,600 参数）**：online 7.68 bpc（1.55e11 FLOPs 估计）vs offline 3 轮冻结 9.75（3.73e11）vs offline+online 8.48；仍不如 n-gram 7.29。**审计发现**：offline+online 从 `s=0` 重跑整个训练段（代码 bug，FLOPs 少算）；话题偏移使离线评估 OOD；单种子、单规模、无匹配总 FLOPs 曲线；预注册判据被事后改读。结论降级：只观察到「话题偏移下在线适应优于冻结」，不能证明从零在线学习可用。报告归档：[P1B_REPORT.md](../archive/experiments/online-learning-20261218/P1B_REPORT.md)。
+- **P0 协议修复（2026-12-18 预注册，2026-12-19 完成；R，[REPORT.md](../experiments/20261218-protocol-repair/REPORT.md)）**：同分布段落 70/15/15 划分（train/val/test 72,529/15,176/12,465 字符；测试块目标 T=12,416）、非重叠块、显式在线流起点、3 scale（104k/237k/460k GRU）×3 种子×M=1/2/4/8/16×（Offline / Off+On / Pure online）+ n-gram（75/40 FLOPs/字符）+ topic-shift 压力划分（medium）。
+  - **健全性**：三 scale Offline M=16 test 8.9837/8.4601/7.9399，均 < 均匀 11.2715，test−val（均值 vs seed0 val）−0.048/+0.013/−0.068，全过。
+  - **同分布**：Pure online 仅在 M=1/2/4 三 scale 优于同预算 Offline（改善 +0.25–1.79 bpc，3/3 种子同向；M=1 三 scale 改善分别 +1.79/+1.44/+0.41），M=8 小规模 +0.1906 未达 0.2、其余无优势，M=16 反转（medium/large 差 +1.46/+2.98 bpc）。Off+On 仅在 M=2/4 稳定改善（+0.15–1.28 bpc，3/3），M=8/16 无稳定收益（M=16 转负）。低预算优势伴随在线条件实际 FLOPs 少约 7–33%（因 Offline batch 取整，对 Offline 有利；Offline 实际多 2–49%）。
+  - **话题偏移**：Off+On 在 M=2/4/8/16 全部改善 +0.4112–0.9500 bpc 且 3/3 种子同向 → **旧 P1b 观察被支持为话题偏移适应效应**，不是同分布通用在线优势；同分布无同等收益。
+  - **n-gram 强基线**：online 6.7531 bpc @ 6.37M FLOPs（75/字符）；全部 42 个神经条件均未达到；最好 large Offline M=16 7.9399 @ 564.55G = 88,574× n-gram online FLOPs，仍差 +1.1868 bpc；交叉所需倍数 >88,574×（未达到）。**在本探针设定下不能宣称神经在线学习优于强基线。**
+  - 局限：100k 字符/字符 GRU/3 种子；实际 FLOPs 近似匹配（Offline 多 2–49%）；Pure online 只见 12,416 测试字符而 Offline 见 72,512 训练字符（数据多样性混淆）；topic-shift 复用同分布超参；首次运行因服务器重启中断，已用同源码重跑，未改判据（详见 `RUN_NOTES.md`）。
 
 ## 5. 组合机会（假设，待检验）
 
