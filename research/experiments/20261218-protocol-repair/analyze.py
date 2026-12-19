@@ -140,21 +140,29 @@ def main() -> None:
     # ---------------- sanity check ----------------
     print("## Pre-registered sanity check (Offline at M=16)")
     print()
-    print("| scale | offline test mean | offline val (seed0, selected lr) | test-val | < uniform? | <=1.0? |")
-    print("|---|---:|---:|---:|---|---|")
+    print(
+        "| scale | offline test mean | seed0 test | val (seed0, selected lr) | mean-val | seed0-val | < uniform? | <=1.0? |"
+    )
+    print("|---|---:|---:|---:|---:|---:|---|---|")
     sanity_pass = True
     for scale in SCALES:
         s = sd["scales"][scale]
         off16 = s["offline"]["16"]
         tm = bpc_mean(off16)
+        seed0_test = off16["runs"][0]["test_bpc"]
         vb = off16["val_selection"]["val_bpc"]
         diff = tm - vb
+        diff0 = seed0_test - vb
         c1 = tm < uniform
         c2 = diff <= 1.0
         sanity_pass = sanity_pass and c1 and c2
-        print(f"| {scale} | {tm:.4f} | {vb:.4f} | {diff:+.4f} | {'yes' if c1 else 'NO'} | {'yes' if c2 else 'NO'} |")
+        print(
+            f"| {scale} | {tm:.4f} | {seed0_test:.4f} | {vb:.4f} | {diff:+.4f} | {diff0:+.4f} | "
+            f"{'yes' if c1 else 'NO'} | {'yes' if c2 else 'NO'} |"
+        )
     print()
-    print(f"Sanity global pass: {'PASS' if sanity_pass else 'FAIL'}")
+    print("Sanity global pass (criterion uses mean test vs seed0 val): " + ("PASS" if sanity_pass else "FAIL"))
+    print("Note: val is selected on seed 0 only; seed0-val is the like-for-like comparison, mean-val is the pre-registered check as written.")
     print()
 
     # ---------------- main tables ----------------
