@@ -73,6 +73,14 @@
   - **对比**：M=16 最好 decay 仍差于同预算 P0 Offline（medium 9.4961 vs 8.4601；large 10.1456 vs 7.9399）；全场最好 8.7993（large M4 baseline）@137.13G 仍比 n-gram online 6.7531 @6.37M 差 +2.0461 bpc、21,515× FLOPs。
   - 局限：单语料/两 scale/固定 lr0/单规则超参/3 种子/无多重比较校正；首次运行被 60 分钟工具超时终止，加 checkpoint 后重跑，逻辑与判据未变（`RUN_NOTES.md`）。
 
+- **P0c 预算归一化学习率剂量探针（2026-12-19 预注册并完成；R，[REPORT.md](../experiments/20261219-lr-dose/REPORT.md)）**：沿用 P0/P0b 同数据/划分/评估/FLOPs；medium (24,64,237k) / large (32,128,460k) × M=4/8/16 × seeds 0/1/2 × 3 臂（baseline / `dose_const`：`lr=lr0_ref·(4/M)` 常数、总剂量恒 1D / `dose_cos`：同峰值余弦 1→0.1、总剂量恒约 0.55D），固定 `lr0_ref=3e-3`、无 val 调参，`D=lr0_ref·194·4=2.328`；16 线程。
+  - **双复现门全过**：baseline 6/6 与 P0b baseline 逐位一致（medium 8.8855/8.9656/9.9198；large 8.7993/9.4295/10.9214）；`dose_cos` M=4 2/2 与 P0b decay M=4 逐位一致（medium 8.9864 / large 8.8270）。
+  - **预注册绝对恢复**（Δ16≥0.2、3/3 种子改善、M16≤M4，且 M16≤baseline M4）：`dose_const` medium Δ16=+1.2020（8.7177 vs 9.9198，3/3）、large +2.1542（8.7672 vs 10.9214，3/3）；`dose_cos` medium +1.0772（8.8426 vs 9.9198，3/3）、large +2.1868（8.7346 vs 10.9214，3/3）→ 4/4 `ABSOLUTE-RECOVERY`；**H_dose_const 支持、H_dose_cos 支持、H_none 不成立**。
+  - **机制（推断，有直接操控支持）**：固定 `lr0` 下高预算崩溃主要是总 lr 剂量随 M 线性累积（baseline 1D/2D/4D；P0b decay 0.55D/1.1D/2.2D 仍线性增长，故只部分缓解）；按 1/M 归一化后 M=8/16 不再崩溃且 M=16 略优于 M=4 baseline。注意 AdamW weight decay 项也随 `Σlr` 缩放，本实验不能分离。
+  - **日程对比（描述性）**：`dose_cos`（0.55D）vs `dose_const`（1D）差异小且随 scale 变号——medium 常数各 M 更好（0/3 种子 cos 更好）；large M=16 cos 略好（+0.0326，3/3），M=8 +0.0023（2/3）。总剂量不同，不能干净归因形状。
+  - **边界**：M=16 仍差于同预算 P0 Offline（medium 8.7177 vs 8.4601；large 8.7346 vs 7.9399）；全场最好 8.7177（medium `dose_const` M16）@282.83G 仍比 n-gram online 6.7531 @6.37M 差 +1.9646 bpc、44,374× FLOPs；large 最好 8.7346 @548.53G（86,060×）。M=8 两剂量臂在两档也 3/3 种子优于 baseline。
+  - 局限：单语料/两 scale/3 种子/固定 lr0/无 val 调参；仅两个剂量目标（1D 常数、0.55D 余弦），无中间剂量（如 1/√M、2D/4D）与干净形状对照、无 weight-decay-only/eps 对照；单次运行 1515.3 s 无中断。
+
 ## 5. 组合机会（假设，待检验）
 
 - Microfitting 的参数隔离 + 效用数据配方 Φ × 无边界路由：能否自动决定新建/合并/改写记忆，而不靠文档 ID？
