@@ -1,42 +1,35 @@
 # 当前状态
 
-更新：2026-12-19（P0 完成后）。本文件只保留当前事实与下一步；细节在链接里。
+更新：2026-12-19（P0b 完成后）。细节在链接里。
 
 ## 阶段
 
-- 已完成：S0 第一版全景调研与知识库；仓库治理重构；六篇关键论文原文核验写回（A0）；**P0 协议修复实验**（测量底座，R）。
-- 当前阶段：测量底座已修复，进入「选择并预注册下一机制探针」。路线未锁定。
-- 当前工作押注（暂定，可推翻）：先让比较可信；在小规模上用匹配总 FLOPs 的实验找能降低「达到同等 bpc 所需总 FLOPs」的学习规则/架构/数据方法；在强基线上不占优的机制立即淘汰；不扩规模。
+- 已完成：S0 调研/知识库、治理重构、六篇原文核验（A0）、P0 协议修复（R）、P0b 崩溃诊断（R）。
+- 当前：测量底座可用；P0b 显示固定 lr0 下 clip/decay/replay 单因素均不能恢复高预算崩溃；下一步预注册 P0c 预算归一化学习率剂量。路线未锁定。
+- 押注（暂定）：小规模匹配总 FLOPs，找降低「达到同等 bpc 所需总 FLOPs」的规则/架构/数据方法；强基线上不占优即淘汰；不扩规模。
 
 ## 已核实事实
 
-- 前沿效率大数字在**推理/长上下文/通信侧**：DeepSeek-V4 在 1M 上下文的单 token FLOPs 为 V3.2 的 27%/10%，KV cache 10%/7%（A0），不是训练总算力下降。详见 [knowledge/architecture.md](knowledge/architecture.md)。
-- Muon 类优化器已在万亿参数级使用；收益是常数倍且赛道拥挤。
-- 去中心化从零训练在 10B/1T token 可行但离前沿远；INTELLECT-3 是集中集群后训练。纯软件团队暂不能靠聚合算力翻盘。
-- 硬件/非反向传播无法规模化到 BP 水平；只跟踪。
-- 2026 年持续/在线学习是活跃赛道：In-Place TTT、MesaNet、HOPE、SHINE、Microfitting、LiT、MemoryBench 等原文已核（A0，详见 [knowledge/learning.md](knowledge/learning.md)）。所有大收益都依赖预训练底座、超网络、按文档匹配、任务边界、长上下文持续训练或额外推理算力；「从零、无边界、总成本下降」的窄空白仍在。
-- **P0 协议修复（R，[REPORT.md](experiments/20261218-protocol-repair/REPORT.md)）**：三 scale 健全性通过（Offline M=16 test 8.9837/8.4601/7.9399 < 11.2715）。同分布低预算正信号、高预算无优势/反转；topic-shift 上 Off+On 全预算改善 +0.41–0.95 bpc（3/3），支持旧观察为话题偏移适应效应。**n-gram online 6.7531 bpc @6.37M FLOPs 仍强于全部 42 个神经条件；最好 7.9399 @564.55G=88,574×，差 +1.19 bpc，交叉 >88,574× 未达到。** 详见 [REPORT.md](experiments/20261218-protocol-repair/REPORT.md) 与 [learning.md](knowledge/learning.md) §4。
-- P1/P1b 旧数字仅作历史线索（P1 的 7.29 是话题偏移划分）；P1b 协议曾有 bug，不能作路线依据。详见 [knowledge/open-problems.md](knowledge/open-problems.md)。
+- 前沿效率大数字多在推理/长上下文/通信侧（DeepSeek-V4 1M 单 token FLOPs 27%/10%，A0）；Muon 类收益常数倍；去中心化/硬件/非 BP 不能规模化翻盘。详见 [architecture.md](knowledge/architecture.md)。
+- 2026 在线/持续学习是活跃赛道（六篇 A0 已核）；收益依赖预训练底座/超网络/文档 ID/任务边界/长上下文/推理算力；「从零、无边界、总成本下降」仍无证据。详见 [learning.md](knowledge/learning.md)。
+- **P0（R）**：同分布 Pure online 仅 M=1/2/4 优于同预算 Offline（+0.25–1.79 bpc，3/3），高预算反转；topic-shift Off+On 全预算 +0.41–0.95 bpc（3/3）。**P0b（R）**：复现门 6/6；预注册 recovery（Δ16≥0.2、3/3 种子、M16≤M4）无规则通过（clip/decay/replay → H_none，固定 lr0 单因素）；decay 最强部分缓解，但 M=16 仍差于同预算 Offline（9.4961/10.1456 vs 8.4601/7.9399）；全场最好 8.7993 @137.13G 仍差 n-gram 6.7531 @6.37M +2.0461 bpc / 21,515×。详见 [P0](experiments/20261218-protocol-repair/REPORT.md)、[P0b](experiments/20261219-online-collapse/REPORT.md)。
+- P1/P1b 仅作历史线索（P1b 协议有 bug）。详见 [open-problems.md](knowledge/open-problems.md)。
 
 ## 活跃问题
 
-1. **高预算纯在线崩溃**：medium/large M=16 比 M=4 更差；是优化不稳定、小流过拟合还是缺回放？未诊断。
-2. **低预算优势的归因**：Pure online 只见 12,416 测试字符，Offline 见 72,512 训练字符；同 FLOPs 不等数据暴露，优势是否只是低预算/数据饥饿效应？
-3. **外部效度**：100k 字符单语料、字符 GRU、3 种子；n-gram 强基线在第二语料是否仍压倒神经？topic-shift 效应是否复现？
-4. **从零可迁移性**：六篇原文里哪些机制不依赖预训练底座/超网络/按文档匹配？In-Place TTT 与 MesaNet 有从零版本但未按训练 FLOPs 匹配；Microfitting 的 Φ 未在从零验证。
+1. 高预算崩溃：P0b 排除单因素；总 lr 剂量随 M 增长是否主因？
+2. 低预算优势：在线只见 12,416 测试字符，Offline 见 72,512。
+3. 外部效度：单 100k 语料/字符 GRU/3 种子；第二语料是否复现？
+4. 从零可迁移性：六篇机制哪些不依赖预训练底座/超网络/按文档匹配？
 
 ## 下一步
 
-1. 下一机制探针（先写新 `PROTOCOL.md` 再跑；候选见 [DECISIONS.md](DECISIONS.md)）：
-   - 高预算纯在线崩溃诊断（梯度裁剪 / lr 衰减 / 内步预算 / 早停 / 回放）；
-   - 第二语料（约 1MB 公开文本）外部效度；
-   - n-gram/检索混合记忆 vs 神经。
-2. 所有新实验保留 n-gram 强基线、实际总 FLOPs 记账（含 batch 取整偏差）、3 种子、先健全性后判定。
-3. 按 [knowledge/INDEX.md](knowledge/INDEX.md) 待核验队列继续：HOPE 官方复现/种子方差、MesaNet 方差、SHINE 仓库、modded-nanogpt 归因等。
+1. 预注册并运行 **P0c：预算归一化学习率剂量**：同 P0 数据/评估/FLOPs；medium/large × M=4/8/16 × 3 seeds；arms=baseline / dose_const（lr∝1/M）/ dose_cos（余弦 + 1/M 归一化总剂量）；lr0_ref=3e-3，无 val 调参；先复现门，判据同 P0b。
+2. 若 recovery → 确认协议（含 val 调参/独立设置）；若否 → 第二语料（约 1MB）或 n-gram/检索混合记忆，先预注册。
+3. 新实验保留 n-gram 基线、实际总 FLOPs 记账、3 种子、先健全性后判定；不扩规模。
 
 ## 已知坑
 
-- 100k 字符探针不能外推为「通用 LLM 学习律」；第二轮需第二语料（约 1MB）。
-- P0 的「匹配预算」因 batch 取整 Offline 实际多 2–49% FLOPs（对 Offline 有利，低预算在线胜出更保守）；topic-shift 复用同分布超参。
-- 不用 P1b 旧结论；不混用训练/推理 FLOPs、KV、通信、墙钟。
-- 启动时不要加载 `archive/`。
+- 100k 字符不能外推为通用 LLM 学习律；第二轮需第二语料。
+- P0 匹配预算 Offline 实际多 2–49% FLOPs；P0b 固定 lr0、仅 medium/large、单语料、无 val 调参；线程数改变数值（16 线程复现 P0）。
+- 不用 P1b 旧结论；不混用训练/推理 FLOPs、KV、通信、墙钟；启动不加载 archive/。

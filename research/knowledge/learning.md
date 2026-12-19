@@ -64,6 +64,15 @@
   - **n-gram 强基线**：online 6.7531 bpc @ 6.37M FLOPs（75/字符）；全部 42 个神经条件均未达到；最好 large Offline M=16 7.9399 @ 564.55G = 88,574× n-gram online FLOPs，仍差 +1.1868 bpc；交叉所需倍数 >88,574×（未达到）。**在本探针设定下不能宣称神经在线学习优于强基线。**
   - 局限：100k 字符/字符 GRU/3 种子；实际 FLOPs 近似匹配（Offline 多 2–49%）；Pure online 只见 12,416 测试字符而 Offline 见 72,512 训练字符（数据多样性混淆）；topic-shift 复用同分布超参；首次运行因服务器重启中断，已用同源码重跑，未改判据（详见 `RUN_NOTES.md`）。
 
+- **P0b 高预算纯在线崩溃诊断（2026-12-19 预注册并完成；R，[REPORT.md](../experiments/20261219-online-collapse/REPORT.md)）**：P0 同数据/划分/评估/FLOPs；medium (24,64,237k) / large (32,128,460k) × M=4/8/16 × seeds 0/1/2 × 4 臂（baseline / clip 1.0 / decay cosine 3e-3→3e-4 / replay 64-chunk FIFO 均匀有放回），固定 lr0=3e-3，无 val 调参；16 线程。
+  - **复现门 6/6 PASS**：baseline 与 P0 Pure online 逐种子完全一致（medium 8.8855/8.9656/9.9198；large 8.7993/9.4295/10.9214）。
+  - **无 recovery（预注册：M=16 Δ≥0.2、3/3 种子、M16≤M4）**：clip medium +0.0448 / large +0.0813（no-support）；decay +0.4236 / +0.7758（3/3，但 M16 仍 >M4 → positive-not-recovered）；replay medium −0.2446（0/3，no-support）/ large +0.5347（3/3，positive-not-recovered）→ **H_none（固定 lr0 单因素）**。
+  - **decay 最强部分缓解**：M=16 两档 3/3 改善，M=8 也 +0.1257/+0.3943（3/3）；但 M=4 时 decay 比 baseline 差（8.9864/8.8270），固定余弦在短预算过度缩小早期步长。
+  - **clip 单独不足**：M=16 有 83%–91% 步梯度范数 >1.0（最大 34.7/46.8），裁剪仅 +0.045/+0.081 bpc；与 AdamW 对全局梯度缩放近似不变（除 eps/weight decay）的推断一致。
+  - **replay 非通用**：M=4/8 两档都变差；仅 large M=16 改善。绑定 cap=64、均匀有放回设计。
+  - **对比**：M=16 最好 decay 仍差于同预算 P0 Offline（medium 9.4961 vs 8.4601；large 10.1456 vs 7.9399）；全场最好 8.7993（large M4 baseline）@137.13G 仍比 n-gram online 6.7531 @6.37M 差 +2.0461 bpc、21,515× FLOPs。
+  - 局限：单语料/两 scale/固定 lr0/单规则超参/3 种子/无多重比较校正；首次运行被 60 分钟工具超时终止，加 checkpoint 后重跑，逻辑与判据未变（`RUN_NOTES.md`）。
+
 ## 5. 组合机会（假设，待检验）
 
 - Microfitting 的参数隔离 + 效用数据配方 Φ × 无边界路由：能否自动决定新建/合并/改写记忆，而不靠文档 ID？

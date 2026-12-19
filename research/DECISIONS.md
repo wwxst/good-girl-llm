@@ -72,3 +72,9 @@
   - 不立即扩规模。
 - 下一探针候选（先预注册再运行；选一个或最小组合）：(a) 高预算纯在线崩溃诊断（裁剪/lr 衰减/内步预算/早停/回放）；(b) 第二个约 1MB 公开语料检验外部效度；(c) n-gram/检索混合记忆 vs 神经。
 - 状态：active；可被后续多种子、第二语料、更大规模证据推翻。
+
+## 2026-12-19 — P0b 崩溃诊断：H_none（固定 lr0 单因素），decay 最强部分缓解（active）
+
+- 依据（R，[REPORT](experiments/20261219-online-collapse/REPORT.md)、`raw.json`）：复现门 6/6；预注册 recovery（Δ16≥0.2、3/3 种子、M16≤M4）无规则通过（clip/decay/replay），H_none 成立。decay 3/3 改善 +0.424/+0.776 但 M16>M4；M=8 也 3/3 改善但 M=4 变差；clip 单独不足；replay 低预算两档变差。M=16 最好 decay 仍差于同预算 Offline（9.4961 vs 8.4601；10.1456 vs 7.9399）；全场最好 8.7993 @137.13G 仍差 n-gram +2.0461 bpc / 21,515×。
+- 决定：不锁定在线路线；下一探针预注册 P0c 预算归一化学习率剂量（dose_const/dose_cos vs baseline，medium/large，M=4/8/16，3 种子，无 val 调参）；recovery → 确认协议，否则转第二语料/混合记忆。
+- 状态：active；可被 P0c、第二语料、多种子/多规模证据推翻。
