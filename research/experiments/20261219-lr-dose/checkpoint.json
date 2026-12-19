@@ -1,0 +1,977 @@
+{
+  "signature": {
+    "data_sha256": "dd0f23a88e2cae217e9c2471ba9fe6db8a0e6ac66c3cd7dc1f5c4c298508a1a9",
+    "env": {
+      "python": "3.14.7",
+      "torch": "2.13.0+cpu",
+      "threads": 16,
+      "device": "cpu"
+    },
+    "config": {
+      "chunk": 64,
+      "threads": 16,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "scales": {
+        "medium": {
+          "emb": 24,
+          "hid": 64
+        },
+        "large": {
+          "emb": 32,
+          "hid": 128
+        }
+      },
+      "mults": [
+        4,
+        8,
+        16
+      ],
+      "arms": [
+        "baseline",
+        "dose_const",
+        "dose_cos"
+      ],
+      "lr0_ref": 0.003,
+      "m_ref": 4,
+      "dose_target_D": "lr0_ref * test_chunks * m_ref",
+      "schedule": {
+        "baseline": "lr_s = lr0_ref",
+        "dose_const": "lr_s = lr0_ref * (m_ref / M)",
+        "dose_cos": "lr_s = lr0_ref * (m_ref / M) * (0.1 + 0.9*0.5*(1+cos(pi*s/(S-1))))"
+      },
+      "flops_rule": "6N per char step (one forward+backward of a 64-char chunk per inner step); all three arms have identical model FLOPs; lr schedules add 0 model FLOPs",
+      "tuning": "none this run; lr0_ref=3e-3 reused from P0 val selection for medium/large M=4/8/16"
+    },
+    "source_sha256": "830e4f098c02de9822f84fe8bd570129f2ffd57a61acd06ff5035af3021ef854"
+  },
+  "completed": [
+    "large|baseline|16",
+    "large|baseline|4",
+    "large|baseline|8",
+    "large|dose_const|16",
+    "large|dose_const|4",
+    "large|dose_const|8",
+    "large|dose_cos|16",
+    "large|dose_cos|4",
+    "large|dose_cos|8",
+    "medium|baseline|16",
+    "medium|baseline|4",
+    "medium|baseline|8",
+    "medium|dose_const|16",
+    "medium|dose_const|4",
+    "medium|dose_const|8",
+    "medium|dose_cos|16",
+    "medium|dose_cos|4",
+    "medium|dose_cos|8"
+  ],
+  "results": {
+    "medium": {
+      "params": 237288,
+      "arms": {
+        "baseline": {
+          "4": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr0_ref": 0.003,
+                "lr_start": 0.003,
+                "lr_end": 0.003,
+                "lr_peak": 0.003,
+                "total_lr_dose": 2.328,
+                "mean_lr": 0.003,
+                "dose_ratio_vs_D": 1.0,
+                "inner_steps": 4,
+                "test_bpc": 8.88711,
+                "total_flops": 70708027392,
+                "wall_sec": 12.2
+              },
+              {
+                "seed": 1,
+                "lr0_ref": 0.003,
+                "lr_start": 0.003,
+                "lr_end": 0.003,
+                "lr_peak": 0.003,
+                "total_lr_dose": 2.328,
+                "mean_lr": 0.003,
+                "dose_ratio_vs_D": 1.0,
+                "inner_steps": 4,
+                "test_bpc": 8.89865,
+                "total_flops": 70708027392,
+                "wall_sec": 11.76
+              },
+              {
+                "seed": 2,
+                "lr0_ref": 0.003,
+                "lr_start": 0.003,
+                "lr_end": 0.003,
+                "lr_peak": 0.003,
+                "total_lr_dose": 2.328,
+                "mean_lr": 0.003,
+                "dose_ratio_vs_D": 1.0,
+                "inner_steps": 4,
+                "test_bpc": 8.87086,
+                "total_flops": 70708027392,
+                "wall_sec": 11.63
+              }
+            ],
+            "mean_test_bpc": 8.88554,
+            "mean_total_flops": 70708027392,
+            "mean_dose_ratio_vs_D": 1.0
+          },
+          "8": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr0_ref": 0.003,
+                "lr_start": 0.003,
+                "lr_end": 0.003,
+                "lr_peak": 0.003,
+                "total_lr_dose": 4.656,
+                "mean_lr": 0.003,
+                "dose_ratio_vs_D": 2.0,
+                "inner_steps": 8,
+                "test_bpc": 8.94891,
+                "total_flops": 141416054784,
+                "wall_sec": 22.15
+              },
+              {
+                "seed": 1,
+                "lr0_ref": 0.003,
+                "lr_start": 0.003,
+                "lr_end": 0.003,
+                "lr_peak": 0.003,
+                "total_lr_dose": 4.656,
+                "mean_lr": 0.003,
+                "dose_ratio_vs_D": 2.0,
+                "inner_steps": 8,
+                "test_bpc": 8.97655,
+                "total_flops": 141416054784,
+                "wall_sec": 22.48
+              },
+              {
+                "seed": 2,
+                "lr0_ref": 0.003,
+                "lr_start": 0.003,
+                "lr_end": 0.003,
+                "lr_peak": 0.003,
+                "total_lr_dose": 4.656,
+                "mean_lr": 0.003,
+                "dose_ratio_vs_D": 2.0,
+                "inner_steps": 8,
+                "test_bpc": 8.97144,
+                "total_flops": 141416054784,
+                "wall_sec": 23.26
+              }
+            ],
+            "mean_test_bpc": 8.96563,
+            "mean_total_flops": 141416054784,
+            "mean_dose_ratio_vs_D": 2.0
+          },
+          "16": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr0_ref": 0.003,
+                "lr_start": 0.003,
+                "lr_end": 0.003,
+                "lr_peak": 0.003,
+                "total_lr_dose": 9.312,
+                "mean_lr": 0.003,
+                "dose_ratio_vs_D": 4.0,
+                "inner_steps": 16,
+                "test_bpc": 9.89715,
+                "total_flops": 282832109568,
+                "wall_sec": 44.23
+              },
+              {
+                "seed": 1,
+                "lr0_ref": 0.003,
+                "lr_start": 0.003,
+                "lr_end": 0.003,
+                "lr_peak": 0.003,
+                "total_lr_dose": 9.312,
+                "mean_lr": 0.003,
+                "dose_ratio_vs_D": 4.0,
+                "inner_steps": 16,
+                "test_bpc": 9.91777,
+                "total_flops": 282832109568,
+                "wall_sec": 43.1
+              },
+              {
+                "seed": 2,
+                "lr0_ref": 0.003,
+                "lr_start": 0.003,
+                "lr_end": 0.003,
+                "lr_peak": 0.003,
+                "total_lr_dose": 9.312,
+                "mean_lr": 0.003,
+                "dose_ratio_vs_D": 4.0,
+                "inner_steps": 16,
+                "test_bpc": 9.94433,
+                "total_flops": 282832109568,
+                "wall_sec": 43.72
+              }
+            ],
+            "mean_test_bpc": 9.91975,
+            "mean_total_flops": 282832109568,
+            "mean_dose_ratio_vs_D": 4.0
+          }
+        },
+        "dose_const": {
+          "4": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr0_ref": 0.003,
+                "lr_start": 0.003,
+                "lr_end": 0.003,
+                "lr_peak": 0.003,
+                "total_lr_dose": 2.328,
+                "mean_lr": 0.003,
+                "dose_ratio_vs_D": 1.0,
+                "inner_steps": 4,
+                "test_bpc": 8.88711,
+                "total_flops": 70708027392,
+                "wall_sec": 10.69
+              },
+              {
+                "seed": 1,
+                "lr0_ref": 0.003,
+                "lr_start": 0.003,
+                "lr_end": 0.003,
+                "lr_peak": 0.003,
+                "total_lr_dose": 2.328,
+                "mean_lr": 0.003,
+                "dose_ratio_vs_D": 1.0,
+                "inner_steps": 4,
+                "test_bpc": 8.89865,
+                "total_flops": 70708027392,
+                "wall_sec": 10.71
+              },
+              {
+                "seed": 2,
+                "lr0_ref": 0.003,
+                "lr_start": 0.003,
+                "lr_end": 0.003,
+                "lr_peak": 0.003,
+                "total_lr_dose": 2.328,
+                "mean_lr": 0.003,
+                "dose_ratio_vs_D": 1.0,
+                "inner_steps": 4,
+                "test_bpc": 8.87086,
+                "total_flops": 70708027392,
+                "wall_sec": 10.93
+              }
+            ],
+            "mean_test_bpc": 8.88554,
+            "mean_total_flops": 70708027392,
+            "mean_dose_ratio_vs_D": 1.0
+          },
+          "8": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr0_ref": 0.003,
+                "lr_start": 0.0015,
+                "lr_end": 0.0015,
+                "lr_peak": 0.0015,
+                "total_lr_dose": 2.328,
+                "mean_lr": 0.0015,
+                "dose_ratio_vs_D": 1.0,
+                "inner_steps": 8,
+                "test_bpc": 8.78937,
+                "total_flops": 141416054784,
+                "wall_sec": 22.73
+              },
+              {
+                "seed": 1,
+                "lr0_ref": 0.003,
+                "lr_start": 0.0015,
+                "lr_end": 0.0015,
+                "lr_peak": 0.0015,
+                "total_lr_dose": 2.328,
+                "mean_lr": 0.0015,
+                "dose_ratio_vs_D": 1.0,
+                "inner_steps": 8,
+                "test_bpc": 8.77866,
+                "total_flops": 141416054784,
+                "wall_sec": 23.25
+              },
+              {
+                "seed": 2,
+                "lr0_ref": 0.003,
+                "lr_start": 0.0015,
+                "lr_end": 0.0015,
+                "lr_peak": 0.0015,
+                "total_lr_dose": 2.328,
+                "mean_lr": 0.0015,
+                "dose_ratio_vs_D": 1.0,
+                "inner_steps": 8,
+                "test_bpc": 8.76201,
+                "total_flops": 141416054784,
+                "wall_sec": 22.5
+              }
+            ],
+            "mean_test_bpc": 8.77668,
+            "mean_total_flops": 141416054784,
+            "mean_dose_ratio_vs_D": 1.0
+          },
+          "16": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr0_ref": 0.003,
+                "lr_start": 0.00075,
+                "lr_end": 0.00075,
+                "lr_peak": 0.00075,
+                "total_lr_dose": 2.328,
+                "mean_lr": 0.00075,
+                "dose_ratio_vs_D": 1.0,
+                "inner_steps": 16,
+                "test_bpc": 8.70777,
+                "total_flops": 282832109568,
+                "wall_sec": 45.89
+              },
+              {
+                "seed": 1,
+                "lr0_ref": 0.003,
+                "lr_start": 0.00075,
+                "lr_end": 0.00075,
+                "lr_peak": 0.00075,
+                "total_lr_dose": 2.328,
+                "mean_lr": 0.00075,
+                "dose_ratio_vs_D": 1.0,
+                "inner_steps": 16,
+                "test_bpc": 8.73454,
+                "total_flops": 282832109568,
+                "wall_sec": 46.4
+              },
+              {
+                "seed": 2,
+                "lr0_ref": 0.003,
+                "lr_start": 0.00075,
+                "lr_end": 0.00075,
+                "lr_peak": 0.00075,
+                "total_lr_dose": 2.328,
+                "mean_lr": 0.00075,
+                "dose_ratio_vs_D": 1.0,
+                "inner_steps": 16,
+                "test_bpc": 8.7108,
+                "total_flops": 282832109568,
+                "wall_sec": 45.51
+              }
+            ],
+            "mean_test_bpc": 8.7177,
+            "mean_total_flops": 282832109568,
+            "mean_dose_ratio_vs_D": 1.0
+          }
+        },
+        "dose_cos": {
+          "4": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr0_ref": 0.003,
+                "lr_start": 0.003,
+                "lr_end": 0.0003,
+                "lr_peak": 0.003,
+                "total_lr_dose": 1.2804,
+                "mean_lr": 0.00165,
+                "dose_ratio_vs_D": 0.55,
+                "inner_steps": 4,
+                "test_bpc": 8.98536,
+                "total_flops": 70708027392,
+                "wall_sec": 11.17
+              },
+              {
+                "seed": 1,
+                "lr0_ref": 0.003,
+                "lr_start": 0.003,
+                "lr_end": 0.0003,
+                "lr_peak": 0.003,
+                "total_lr_dose": 1.2804,
+                "mean_lr": 0.00165,
+                "dose_ratio_vs_D": 0.55,
+                "inner_steps": 4,
+                "test_bpc": 8.99955,
+                "total_flops": 70708027392,
+                "wall_sec": 11.01
+              },
+              {
+                "seed": 2,
+                "lr0_ref": 0.003,
+                "lr_start": 0.003,
+                "lr_end": 0.0003,
+                "lr_peak": 0.003,
+                "total_lr_dose": 1.2804,
+                "mean_lr": 0.00165,
+                "dose_ratio_vs_D": 0.55,
+                "inner_steps": 4,
+                "test_bpc": 8.97436,
+                "total_flops": 70708027392,
+                "wall_sec": 11.11
+              }
+            ],
+            "mean_test_bpc": 8.98642,
+            "mean_total_flops": 70708027392,
+            "mean_dose_ratio_vs_D": 0.55
+          },
+          "8": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr0_ref": 0.003,
+                "lr_start": 0.0015,
+                "lr_end": 0.00015,
+                "lr_peak": 0.0015,
+                "total_lr_dose": 1.2804,
+                "mean_lr": 0.000825,
+                "dose_ratio_vs_D": 0.55,
+                "inner_steps": 8,
+                "test_bpc": 8.89532,
+                "total_flops": 141416054784,
+                "wall_sec": 22.5
+              },
+              {
+                "seed": 1,
+                "lr0_ref": 0.003,
+                "lr_start": 0.0015,
+                "lr_end": 0.00015,
+                "lr_peak": 0.0015,
+                "total_lr_dose": 1.2804,
+                "mean_lr": 0.000825,
+                "dose_ratio_vs_D": 0.55,
+                "inner_steps": 8,
+                "test_bpc": 8.88897,
+                "total_flops": 141416054784,
+                "wall_sec": 22.43
+              },
+              {
+                "seed": 2,
+                "lr0_ref": 0.003,
+                "lr_start": 0.0015,
+                "lr_end": 0.00015,
+                "lr_peak": 0.0015,
+                "total_lr_dose": 1.2804,
+                "mean_lr": 0.000825,
+                "dose_ratio_vs_D": 0.55,
+                "inner_steps": 8,
+                "test_bpc": 8.87945,
+                "total_flops": 141416054784,
+                "wall_sec": 22.4
+              }
+            ],
+            "mean_test_bpc": 8.88791,
+            "mean_total_flops": 141416054784,
+            "mean_dose_ratio_vs_D": 0.55
+          },
+          "16": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr0_ref": 0.003,
+                "lr_start": 0.00075,
+                "lr_end": 7.5e-05,
+                "lr_peak": 0.00075,
+                "total_lr_dose": 1.2804,
+                "mean_lr": 0.0004125,
+                "dose_ratio_vs_D": 0.55,
+                "inner_steps": 16,
+                "test_bpc": 8.8383,
+                "total_flops": 282832109568,
+                "wall_sec": 44.75
+              },
+              {
+                "seed": 1,
+                "lr0_ref": 0.003,
+                "lr_start": 0.00075,
+                "lr_end": 7.5e-05,
+                "lr_peak": 0.00075,
+                "total_lr_dose": 1.2804,
+                "mean_lr": 0.0004125,
+                "dose_ratio_vs_D": 0.55,
+                "inner_steps": 16,
+                "test_bpc": 8.85006,
+                "total_flops": 282832109568,
+                "wall_sec": 44.96
+              },
+              {
+                "seed": 2,
+                "lr0_ref": 0.003,
+                "lr_start": 0.00075,
+                "lr_end": 7.5e-05,
+                "lr_peak": 0.00075,
+                "total_lr_dose": 1.2804,
+                "mean_lr": 0.0004125,
+                "dose_ratio_vs_D": 0.55,
+                "inner_steps": 16,
+                "test_bpc": 8.83933,
+                "total_flops": 282832109568,
+                "wall_sec": 44.62
+              }
+            ],
+            "mean_test_bpc": 8.84256,
+            "mean_total_flops": 282832109568,
+            "mean_dose_ratio_vs_D": 0.55
+          }
+        }
+      }
+    },
+    "large": {
+      "params": 460200,
+      "arms": {
+        "baseline": {
+          "4": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr0_ref": 0.003,
+                "lr_start": 0.003,
+                "lr_end": 0.003,
+                "lr_peak": 0.003,
+                "total_lr_dose": 2.328,
+                "mean_lr": 0.003,
+                "dose_ratio_vs_D": 1.0,
+                "inner_steps": 4,
+                "test_bpc": 8.81325,
+                "total_flops": 137132236800,
+                "wall_sec": 12.93
+              },
+              {
+                "seed": 1,
+                "lr0_ref": 0.003,
+                "lr_start": 0.003,
+                "lr_end": 0.003,
+                "lr_peak": 0.003,
+                "total_lr_dose": 2.328,
+                "mean_lr": 0.003,
+                "dose_ratio_vs_D": 1.0,
+                "inner_steps": 4,
+                "test_bpc": 8.77603,
+                "total_flops": 137132236800,
+                "wall_sec": 12.82
+              },
+              {
+                "seed": 2,
+                "lr0_ref": 0.003,
+                "lr_start": 0.003,
+                "lr_end": 0.003,
+                "lr_peak": 0.003,
+                "total_lr_dose": 2.328,
+                "mean_lr": 0.003,
+                "dose_ratio_vs_D": 1.0,
+                "inner_steps": 4,
+                "test_bpc": 8.80855,
+                "total_flops": 137132236800,
+                "wall_sec": 12.95
+              }
+            ],
+            "mean_test_bpc": 8.79928,
+            "mean_total_flops": 137132236800,
+            "mean_dose_ratio_vs_D": 1.0
+          },
+          "8": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr0_ref": 0.003,
+                "lr_start": 0.003,
+                "lr_end": 0.003,
+                "lr_peak": 0.003,
+                "total_lr_dose": 4.656,
+                "mean_lr": 0.003,
+                "dose_ratio_vs_D": 2.0,
+                "inner_steps": 8,
+                "test_bpc": 9.44297,
+                "total_flops": 274264473600,
+                "wall_sec": 26.39
+              },
+              {
+                "seed": 1,
+                "lr0_ref": 0.003,
+                "lr_start": 0.003,
+                "lr_end": 0.003,
+                "lr_peak": 0.003,
+                "total_lr_dose": 4.656,
+                "mean_lr": 0.003,
+                "dose_ratio_vs_D": 2.0,
+                "inner_steps": 8,
+                "test_bpc": 9.43591,
+                "total_flops": 274264473600,
+                "wall_sec": 27.37
+              },
+              {
+                "seed": 2,
+                "lr0_ref": 0.003,
+                "lr_start": 0.003,
+                "lr_end": 0.003,
+                "lr_peak": 0.003,
+                "total_lr_dose": 4.656,
+                "mean_lr": 0.003,
+                "dose_ratio_vs_D": 2.0,
+                "inner_steps": 8,
+                "test_bpc": 9.40949,
+                "total_flops": 274264473600,
+                "wall_sec": 28.14
+              }
+            ],
+            "mean_test_bpc": 9.42946,
+            "mean_total_flops": 274264473600,
+            "mean_dose_ratio_vs_D": 2.0
+          },
+          "16": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr0_ref": 0.003,
+                "lr_start": 0.003,
+                "lr_end": 0.003,
+                "lr_peak": 0.003,
+                "total_lr_dose": 9.312,
+                "mean_lr": 0.003,
+                "dose_ratio_vs_D": 4.0,
+                "inner_steps": 16,
+                "test_bpc": 10.87062,
+                "total_flops": 548528947200,
+                "wall_sec": 52.31
+              },
+              {
+                "seed": 1,
+                "lr0_ref": 0.003,
+                "lr_start": 0.003,
+                "lr_end": 0.003,
+                "lr_peak": 0.003,
+                "total_lr_dose": 9.312,
+                "mean_lr": 0.003,
+                "dose_ratio_vs_D": 4.0,
+                "inner_steps": 16,
+                "test_bpc": 10.9913,
+                "total_flops": 548528947200,
+                "wall_sec": 49.92
+              },
+              {
+                "seed": 2,
+                "lr0_ref": 0.003,
+                "lr_start": 0.003,
+                "lr_end": 0.003,
+                "lr_peak": 0.003,
+                "total_lr_dose": 9.312,
+                "mean_lr": 0.003,
+                "dose_ratio_vs_D": 4.0,
+                "inner_steps": 16,
+                "test_bpc": 10.90227,
+                "total_flops": 548528947200,
+                "wall_sec": 51.61
+              }
+            ],
+            "mean_test_bpc": 10.9214,
+            "mean_total_flops": 548528947200,
+            "mean_dose_ratio_vs_D": 4.0
+          }
+        },
+        "dose_const": {
+          "4": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr0_ref": 0.003,
+                "lr_start": 0.003,
+                "lr_end": 0.003,
+                "lr_peak": 0.003,
+                "total_lr_dose": 2.328,
+                "mean_lr": 0.003,
+                "dose_ratio_vs_D": 1.0,
+                "inner_steps": 4,
+                "test_bpc": 8.81325,
+                "total_flops": 137132236800,
+                "wall_sec": 12.64
+              },
+              {
+                "seed": 1,
+                "lr0_ref": 0.003,
+                "lr_start": 0.003,
+                "lr_end": 0.003,
+                "lr_peak": 0.003,
+                "total_lr_dose": 2.328,
+                "mean_lr": 0.003,
+                "dose_ratio_vs_D": 1.0,
+                "inner_steps": 4,
+                "test_bpc": 8.77603,
+                "total_flops": 137132236800,
+                "wall_sec": 12.49
+              },
+              {
+                "seed": 2,
+                "lr0_ref": 0.003,
+                "lr_start": 0.003,
+                "lr_end": 0.003,
+                "lr_peak": 0.003,
+                "total_lr_dose": 2.328,
+                "mean_lr": 0.003,
+                "dose_ratio_vs_D": 1.0,
+                "inner_steps": 4,
+                "test_bpc": 8.80855,
+                "total_flops": 137132236800,
+                "wall_sec": 12.25
+              }
+            ],
+            "mean_test_bpc": 8.79928,
+            "mean_total_flops": 137132236800,
+            "mean_dose_ratio_vs_D": 1.0
+          },
+          "8": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr0_ref": 0.003,
+                "lr_start": 0.0015,
+                "lr_end": 0.0015,
+                "lr_peak": 0.0015,
+                "total_lr_dose": 2.328,
+                "mean_lr": 0.0015,
+                "dose_ratio_vs_D": 1.0,
+                "inner_steps": 8,
+                "test_bpc": 8.75056,
+                "total_flops": 274264473600,
+                "wall_sec": 25.35
+              },
+              {
+                "seed": 1,
+                "lr0_ref": 0.003,
+                "lr_start": 0.0015,
+                "lr_end": 0.0015,
+                "lr_peak": 0.0015,
+                "total_lr_dose": 2.328,
+                "mean_lr": 0.0015,
+                "dose_ratio_vs_D": 1.0,
+                "inner_steps": 8,
+                "test_bpc": 8.74042,
+                "total_flops": 274264473600,
+                "wall_sec": 25.6
+              },
+              {
+                "seed": 2,
+                "lr0_ref": 0.003,
+                "lr_start": 0.0015,
+                "lr_end": 0.0015,
+                "lr_peak": 0.0015,
+                "total_lr_dose": 2.328,
+                "mean_lr": 0.0015,
+                "dose_ratio_vs_D": 1.0,
+                "inner_steps": 8,
+                "test_bpc": 8.73893,
+                "total_flops": 274264473600,
+                "wall_sec": 25.2
+              }
+            ],
+            "mean_test_bpc": 8.7433,
+            "mean_total_flops": 274264473600,
+            "mean_dose_ratio_vs_D": 1.0
+          },
+          "16": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr0_ref": 0.003,
+                "lr_start": 0.00075,
+                "lr_end": 0.00075,
+                "lr_peak": 0.00075,
+                "total_lr_dose": 2.328,
+                "mean_lr": 0.00075,
+                "dose_ratio_vs_D": 1.0,
+                "inner_steps": 16,
+                "test_bpc": 8.76289,
+                "total_flops": 548528947200,
+                "wall_sec": 50.04
+              },
+              {
+                "seed": 1,
+                "lr0_ref": 0.003,
+                "lr_start": 0.00075,
+                "lr_end": 0.00075,
+                "lr_peak": 0.00075,
+                "total_lr_dose": 2.328,
+                "mean_lr": 0.00075,
+                "dose_ratio_vs_D": 1.0,
+                "inner_steps": 16,
+                "test_bpc": 8.78506,
+                "total_flops": 548528947200,
+                "wall_sec": 50.65
+              },
+              {
+                "seed": 2,
+                "lr0_ref": 0.003,
+                "lr_start": 0.00075,
+                "lr_end": 0.00075,
+                "lr_peak": 0.00075,
+                "total_lr_dose": 2.328,
+                "mean_lr": 0.00075,
+                "dose_ratio_vs_D": 1.0,
+                "inner_steps": 16,
+                "test_bpc": 8.75354,
+                "total_flops": 548528947200,
+                "wall_sec": 51.36
+              }
+            ],
+            "mean_test_bpc": 8.76716,
+            "mean_total_flops": 548528947200,
+            "mean_dose_ratio_vs_D": 1.0
+          }
+        },
+        "dose_cos": {
+          "4": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr0_ref": 0.003,
+                "lr_start": 0.003,
+                "lr_end": 0.0003,
+                "lr_peak": 0.003,
+                "total_lr_dose": 1.2804,
+                "mean_lr": 0.00165,
+                "dose_ratio_vs_D": 0.55,
+                "inner_steps": 4,
+                "test_bpc": 8.84381,
+                "total_flops": 137132236800,
+                "wall_sec": 12.38
+              },
+              {
+                "seed": 1,
+                "lr0_ref": 0.003,
+                "lr_start": 0.003,
+                "lr_end": 0.0003,
+                "lr_peak": 0.003,
+                "total_lr_dose": 1.2804,
+                "mean_lr": 0.00165,
+                "dose_ratio_vs_D": 0.55,
+                "inner_steps": 4,
+                "test_bpc": 8.80244,
+                "total_flops": 137132236800,
+                "wall_sec": 13.08
+              },
+              {
+                "seed": 2,
+                "lr0_ref": 0.003,
+                "lr_start": 0.003,
+                "lr_end": 0.0003,
+                "lr_peak": 0.003,
+                "total_lr_dose": 1.2804,
+                "mean_lr": 0.00165,
+                "dose_ratio_vs_D": 0.55,
+                "inner_steps": 4,
+                "test_bpc": 8.83461,
+                "total_flops": 137132236800,
+                "wall_sec": 12.66
+              }
+            ],
+            "mean_test_bpc": 8.82695,
+            "mean_total_flops": 137132236800,
+            "mean_dose_ratio_vs_D": 0.55
+          },
+          "8": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr0_ref": 0.003,
+                "lr_start": 0.0015,
+                "lr_end": 0.00015,
+                "lr_peak": 0.0015,
+                "total_lr_dose": 1.2804,
+                "mean_lr": 0.000825,
+                "dose_ratio_vs_D": 0.55,
+                "inner_steps": 8,
+                "test_bpc": 8.74279,
+                "total_flops": 274264473600,
+                "wall_sec": 25.05
+              },
+              {
+                "seed": 1,
+                "lr0_ref": 0.003,
+                "lr_start": 0.0015,
+                "lr_end": 0.00015,
+                "lr_peak": 0.0015,
+                "total_lr_dose": 1.2804,
+                "mean_lr": 0.000825,
+                "dose_ratio_vs_D": 0.55,
+                "inner_steps": 8,
+                "test_bpc": 8.73754,
+                "total_flops": 274264473600,
+                "wall_sec": 24.54
+              },
+              {
+                "seed": 2,
+                "lr0_ref": 0.003,
+                "lr_start": 0.0015,
+                "lr_end": 0.00015,
+                "lr_peak": 0.0015,
+                "total_lr_dose": 1.2804,
+                "mean_lr": 0.000825,
+                "dose_ratio_vs_D": 0.55,
+                "inner_steps": 8,
+                "test_bpc": 8.74258,
+                "total_flops": 274264473600,
+                "wall_sec": 24.52
+              }
+            ],
+            "mean_test_bpc": 8.74097,
+            "mean_total_flops": 274264473600,
+            "mean_dose_ratio_vs_D": 0.55
+          },
+          "16": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr0_ref": 0.003,
+                "lr_start": 0.00075,
+                "lr_end": 7.5e-05,
+                "lr_peak": 0.00075,
+                "total_lr_dose": 1.2804,
+                "mean_lr": 0.0004125,
+                "dose_ratio_vs_D": 0.55,
+                "inner_steps": 16,
+                "test_bpc": 8.71729,
+                "total_flops": 548528947200,
+                "wall_sec": 53.83
+              },
+              {
+                "seed": 1,
+                "lr0_ref": 0.003,
+                "lr_start": 0.00075,
+                "lr_end": 7.5e-05,
+                "lr_peak": 0.00075,
+                "total_lr_dose": 1.2804,
+                "mean_lr": 0.0004125,
+                "dose_ratio_vs_D": 0.55,
+                "inner_steps": 16,
+                "test_bpc": 8.74804,
+                "total_flops": 548528947200,
+                "wall_sec": 49.99
+              },
+              {
+                "seed": 2,
+                "lr0_ref": 0.003,
+                "lr_start": 0.00075,
+                "lr_end": 7.5e-05,
+                "lr_peak": 0.00075,
+                "total_lr_dose": 1.2804,
+                "mean_lr": 0.0004125,
+                "dose_ratio_vs_D": 0.55,
+                "inner_steps": 16,
+                "test_bpc": 8.73832,
+                "total_flops": 548528947200,
+                "wall_sec": 50.86
+              }
+            ],
+            "mean_test_bpc": 8.73455,
+            "mean_total_flops": 548528947200,
+            "mean_dose_ratio_vs_D": 0.55
+          }
+        }
+      }
+    }
+  }
+}
