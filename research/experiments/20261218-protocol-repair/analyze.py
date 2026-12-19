@@ -284,46 +284,63 @@ def main() -> None:
     print("|---|---:|---|---|---|---|")
     any_beat = False
     min_gap = None
+    min_gap_label = None
+    all_flops = []
+    n_cond_cells = 0
     for scale in SCALES:
         s = sd["scales"][scale]
         for M in MULTS:
             off = s["offline"][str(M)]
             off_b = bpc_mean(off)
             off_f = flops_mean(off)
+            all_flops.append((off_f, f"{scale} Offline M={M}"))
+            n_cond_cells += 1
             parts = [f"{off_b:.4f} / {fmt_flops(off_f)} ({off_f / ng_on['total_flops']:.0f}x)"]
-            best = off_b
+            cell_best = [(off_b, "Offline")]
             if M >= 2:
                 oo = s["offline_plus_online"][str(M)]
                 oo_b = bpc_mean(oo)
                 oo_f = flops_mean(oo)
-                best = min(best, oo_b)
+                all_flops.append((oo_f, f"{scale} Off+On M={M}"))
+                n_cond_cells += 1
+                cell_best.append((oo_b, "Off+On"))
                 parts.append(f"{oo_b:.4f} / {fmt_flops(oo_f)} ({oo_f / ng_on['total_flops']:.0f}x)")
             else:
                 parts.append("n/a")
             po = s["pure_online"][str(M)]
             po_b = bpc_mean(po)
             po_f = flops_mean(po)
-            best = min(best, po_b)
+            all_flops.append((po_f, f"{scale} PureOnline M={M}"))
+            n_cond_cells += 1
+            cell_best.append((po_b, "PureOnline"))
             parts.append(f"{po_b:.4f} / {fmt_flops(po_f)} ({po_f / ng_on['total_flops']:.0f}x)")
+            best, best_name = min(cell_best, key=lambda t: t[0])
             beat = best <= ng_on["test_bpc"]
             any_beat = any_beat or beat
             gap = best - ng_on["test_bpc"]
-            min_gap = gap if min_gap is None else min(min_gap, gap)
+            if min_gap is None or gap < min_gap:
+                min_gap = gap
+                min_gap_label = f"{scale} {best_name} M={M}"
             print(f"| {scale} | {M} | {parts[0]} | {parts[1]} | {parts[2]} | {'yes' if beat else 'no'} |")
     print()
+    print(f"- neural condition cells checked: {n_cond_cells} (15 Offline + 12 Off+On + 15 PureOnline).")
     if any_beat:
-        print(f"At least one neural cell beats/ties n-gram online bpc (best gap to n-gram = {min_gap:+.4f} bpc).")
+        print(f"At least one neural cell beats/ties n-gram online bpc (best gap to n-gram = {min_gap:+.4f} bpc, {min_gap_label}).")
         print("Rough crossover multiplier: see first M/scale above that reaches n-gram; refine from table.")
     else:
         print(
-            "No neural cell in tested budgets beats n-gram online bpc; closest neural cell is "
-            f"{min_gap:+.4f} bpc above n-gram online (positive = worse than n-gram)."
+            "No neural condition cell in tested budgets beats n-gram online bpc; closest neural cell is "
+            f"{min_gap:+.4f} bpc above n-gram online (positive = worse than n-gram; {min_gap_label})."
         )
+        max_all, max_label = max(all_flops)
         max_online = max(
             (flops_mean(sd["scales"][sc]["pure_online"][str(M)]) for sc in SCALES for M in MULTS)
         )
         print(
-            f"Largest tested pure-online total FLOPs = {max_online:,} = {max_online / ng_on['total_flops']:.0f}x n-gram online; "
+            f"Largest tested pure-online total FLOPs = {max_online:,} = {max_online / ng_on['total_flops']:.0f}x n-gram online."
+        )
+        print(
+            f"Largest tested neural total FLOPs = {max_all:,} ({max_label}) = {max_all / ng_on['total_flops']:.0f}x n-gram online; "
             "crossover multiplier is > that (not reached)."
         )
     print()
