@@ -1,0 +1,966 @@
+{
+  "signature": {
+    "data_sha256": "dd0f23a88e2cae217e9c2471ba9fe6db8a0e6ac66c3cd7dc1f5c4c298508a1a9",
+    "env": {
+      "python": "3.14.7",
+      "torch": "2.13.0+cpu",
+      "threads": 16,
+      "device": "cpu"
+    },
+    "config": {
+      "chunk": 64,
+      "threads": 16,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "scales": {
+        "medium": {
+          "emb": 24,
+          "hid": 64
+        },
+        "large": {
+          "emb": 32,
+          "hid": 128
+        }
+      },
+      "mults": [
+        4,
+        8,
+        16
+      ],
+      "arms": [
+        "baseline",
+        "clip",
+        "decay",
+        "replay"
+      ],
+      "lr0": 0.003,
+      "clip_norm": 1.0,
+      "replay_capacity": 64,
+      "replay_rng_base": 10000,
+      "flops_rule": "6N per char step (one forward+backward of a 64-char chunk per inner step); clip adds 4N per inner step for global-norm compute/scale; decay/replay add 0 model FLOPs",
+      "tuning": "none this run; lr0=3e-3 reused from P0 val selection for medium/large M=4/8/16"
+    },
+    "source_sha256": "9411edd400e5a35546b450ee320b139be76c26fa3b7b6145bf8ef1dfb4b0aa13"
+  },
+  "completed": [
+    "large|baseline|16",
+    "large|baseline|4",
+    "large|baseline|8",
+    "large|clip|16",
+    "large|clip|4",
+    "large|clip|8",
+    "large|decay|16",
+    "large|decay|4",
+    "large|decay|8",
+    "large|replay|16",
+    "large|replay|4",
+    "large|replay|8",
+    "medium|baseline|16",
+    "medium|baseline|4",
+    "medium|baseline|8",
+    "medium|clip|16",
+    "medium|clip|4",
+    "medium|clip|8",
+    "medium|decay|16",
+    "medium|decay|4",
+    "medium|decay|8",
+    "medium|replay|16",
+    "medium|replay|4",
+    "medium|replay|8"
+  ],
+  "results": {
+    "medium": {
+      "params": 237288,
+      "arms": {
+        "baseline": {
+          "4": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr": 0.003,
+                "inner_steps": 4,
+                "test_bpc": 8.88711,
+                "total_flops": 70708027392,
+                "wall_sec": 47.71
+              },
+              {
+                "seed": 1,
+                "lr": 0.003,
+                "inner_steps": 4,
+                "test_bpc": 8.89865,
+                "total_flops": 70708027392,
+                "wall_sec": 86.68
+              },
+              {
+                "seed": 2,
+                "lr": 0.003,
+                "inner_steps": 4,
+                "test_bpc": 8.87086,
+                "total_flops": 70708027392,
+                "wall_sec": 88.14
+              }
+            ],
+            "mean_test_bpc": 8.88554,
+            "mean_total_flops": 70708027392
+          },
+          "8": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr": 0.003,
+                "inner_steps": 8,
+                "test_bpc": 8.94891,
+                "total_flops": 141416054784,
+                "wall_sec": 176.52
+              },
+              {
+                "seed": 1,
+                "lr": 0.003,
+                "inner_steps": 8,
+                "test_bpc": 8.97655,
+                "total_flops": 141416054784,
+                "wall_sec": 178.21
+              },
+              {
+                "seed": 2,
+                "lr": 0.003,
+                "inner_steps": 8,
+                "test_bpc": 8.97144,
+                "total_flops": 141416054784,
+                "wall_sec": 57.44
+              }
+            ],
+            "mean_test_bpc": 8.96563,
+            "mean_total_flops": 141416054784
+          },
+          "16": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr": 0.003,
+                "inner_steps": 16,
+                "test_bpc": 9.89715,
+                "total_flops": 282832109568,
+                "wall_sec": 47.54
+              },
+              {
+                "seed": 1,
+                "lr": 0.003,
+                "inner_steps": 16,
+                "test_bpc": 9.91777,
+                "total_flops": 282832109568,
+                "wall_sec": 48.67
+              },
+              {
+                "seed": 2,
+                "lr": 0.003,
+                "inner_steps": 16,
+                "test_bpc": 9.94433,
+                "total_flops": 282832109568,
+                "wall_sec": 51.45
+              }
+            ],
+            "mean_test_bpc": 9.91975,
+            "mean_total_flops": 282832109568
+          }
+        },
+        "clip": {
+          "4": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr": 0.003,
+                "inner_steps": 4,
+                "test_bpc": 8.8916,
+                "total_flops": 71444569344,
+                "wall_sec": 13.49,
+                "clip_norm": 1.0,
+                "grad_norm_mean": 0.894162,
+                "grad_norm_max": 3.857198,
+                "clipped_step_frac": 0.141753
+              },
+              {
+                "seed": 1,
+                "lr": 0.003,
+                "inner_steps": 4,
+                "test_bpc": 8.88699,
+                "total_flops": 71444569344,
+                "wall_sec": 12.44,
+                "clip_norm": 1.0,
+                "grad_norm_mean": 0.897107,
+                "grad_norm_max": 4.370138,
+                "clipped_step_frac": 0.136598
+              },
+              {
+                "seed": 2,
+                "lr": 0.003,
+                "inner_steps": 4,
+                "test_bpc": 8.86994,
+                "total_flops": 71444569344,
+                "wall_sec": 11.8,
+                "clip_norm": 1.0,
+                "grad_norm_mean": 0.876299,
+                "grad_norm_max": 3.051651,
+                "clipped_step_frac": 0.132732
+              }
+            ],
+            "mean_test_bpc": 8.88284,
+            "mean_total_flops": 71444569344
+          },
+          "8": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr": 0.003,
+                "inner_steps": 8,
+                "test_bpc": 8.96408,
+                "total_flops": 142889138688,
+                "wall_sec": 21.97,
+                "clip_norm": 1.0,
+                "grad_norm_mean": 1.143816,
+                "grad_norm_max": 5.415629,
+                "clipped_step_frac": 0.655928
+              },
+              {
+                "seed": 1,
+                "lr": 0.003,
+                "inner_steps": 8,
+                "test_bpc": 8.9829,
+                "total_flops": 142889138688,
+                "wall_sec": 21.79,
+                "clip_norm": 1.0,
+                "grad_norm_mean": 1.143705,
+                "grad_norm_max": 3.815829,
+                "clipped_step_frac": 0.670103
+              },
+              {
+                "seed": 2,
+                "lr": 0.003,
+                "inner_steps": 8,
+                "test_bpc": 9.00511,
+                "total_flops": 142889138688,
+                "wall_sec": 21.62,
+                "clip_norm": 1.0,
+                "grad_norm_mean": 1.176808,
+                "grad_norm_max": 5.077153,
+                "clipped_step_frac": 0.686856
+              }
+            ],
+            "mean_test_bpc": 8.98403,
+            "mean_total_flops": 142889138688
+          },
+          "16": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr": 0.003,
+                "inner_steps": 16,
+                "test_bpc": 9.85711,
+                "total_flops": 285778277376,
+                "wall_sec": 43.64,
+                "clip_norm": 1.0,
+                "grad_norm_mean": 2.44443,
+                "grad_norm_max": 24.794031,
+                "clipped_step_frac": 0.836662
+              },
+              {
+                "seed": 1,
+                "lr": 0.003,
+                "inner_steps": 16,
+                "test_bpc": 9.85313,
+                "total_flops": 285778277376,
+                "wall_sec": 51.22,
+                "clip_norm": 1.0,
+                "grad_norm_mean": 2.209579,
+                "grad_norm_max": 25.270725,
+                "clipped_step_frac": 0.821843
+              },
+              {
+                "seed": 2,
+                "lr": 0.003,
+                "inner_steps": 16,
+                "test_bpc": 9.91449,
+                "total_flops": 285778277376,
+                "wall_sec": 46.87,
+                "clip_norm": 1.0,
+                "grad_norm_mean": 2.287596,
+                "grad_norm_max": 34.710949,
+                "clipped_step_frac": 0.833441
+              }
+            ],
+            "mean_test_bpc": 9.87491,
+            "mean_total_flops": 285778277376
+          }
+        },
+        "decay": {
+          "4": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr": 0.003,
+                "inner_steps": 4,
+                "test_bpc": 8.98536,
+                "total_flops": 70708027392,
+                "wall_sec": 10.91,
+                "lr_start": 0.003,
+                "lr_end": 0.00030000000000000003
+              },
+              {
+                "seed": 1,
+                "lr": 0.003,
+                "inner_steps": 4,
+                "test_bpc": 8.99955,
+                "total_flops": 70708027392,
+                "wall_sec": 10.43,
+                "lr_start": 0.003,
+                "lr_end": 0.00030000000000000003
+              },
+              {
+                "seed": 2,
+                "lr": 0.003,
+                "inner_steps": 4,
+                "test_bpc": 8.97436,
+                "total_flops": 70708027392,
+                "wall_sec": 10.49,
+                "lr_start": 0.003,
+                "lr_end": 0.00030000000000000003
+              }
+            ],
+            "mean_test_bpc": 8.98642,
+            "mean_total_flops": 70708027392
+          },
+          "8": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr": 0.003,
+                "inner_steps": 8,
+                "test_bpc": 8.85058,
+                "total_flops": 141416054784,
+                "wall_sec": 21.75,
+                "lr_start": 0.003,
+                "lr_end": 0.00030000000000000003
+              },
+              {
+                "seed": 1,
+                "lr": 0.003,
+                "inner_steps": 8,
+                "test_bpc": 8.84554,
+                "total_flops": 141416054784,
+                "wall_sec": 21.14,
+                "lr_start": 0.003,
+                "lr_end": 0.00030000000000000003
+              },
+              {
+                "seed": 2,
+                "lr": 0.003,
+                "inner_steps": 8,
+                "test_bpc": 8.8236,
+                "total_flops": 141416054784,
+                "wall_sec": 21.97,
+                "lr_start": 0.003,
+                "lr_end": 0.00030000000000000003
+              }
+            ],
+            "mean_test_bpc": 8.83991,
+            "mean_total_flops": 141416054784
+          },
+          "16": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr": 0.003,
+                "inner_steps": 16,
+                "test_bpc": 9.44766,
+                "total_flops": 282832109568,
+                "wall_sec": 43.47,
+                "lr_start": 0.003,
+                "lr_end": 0.00030000000000000003
+              },
+              {
+                "seed": 1,
+                "lr": 0.003,
+                "inner_steps": 16,
+                "test_bpc": 9.51067,
+                "total_flops": 282832109568,
+                "wall_sec": 44.14,
+                "lr_start": 0.003,
+                "lr_end": 0.00030000000000000003
+              },
+              {
+                "seed": 2,
+                "lr": 0.003,
+                "inner_steps": 16,
+                "test_bpc": 9.53006,
+                "total_flops": 282832109568,
+                "wall_sec": 42.75,
+                "lr_start": 0.003,
+                "lr_end": 0.00030000000000000003
+              }
+            ],
+            "mean_test_bpc": 9.49613,
+            "mean_total_flops": 282832109568
+          }
+        },
+        "replay": {
+          "4": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr": 0.003,
+                "inner_steps": 4,
+                "test_bpc": 9.02591,
+                "total_flops": 70708027392,
+                "wall_sec": 10.44,
+                "replay_capacity": 64,
+                "replay_rng_seed": 10000
+              },
+              {
+                "seed": 1,
+                "lr": 0.003,
+                "inner_steps": 4,
+                "test_bpc": 9.05036,
+                "total_flops": 70708027392,
+                "wall_sec": 10.42,
+                "replay_capacity": 64,
+                "replay_rng_seed": 10001
+              },
+              {
+                "seed": 2,
+                "lr": 0.003,
+                "inner_steps": 4,
+                "test_bpc": 9.04047,
+                "total_flops": 70708027392,
+                "wall_sec": 10.31,
+                "replay_capacity": 64,
+                "replay_rng_seed": 10002
+              }
+            ],
+            "mean_test_bpc": 9.03891,
+            "mean_total_flops": 70708027392
+          },
+          "8": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr": 0.003,
+                "inner_steps": 8,
+                "test_bpc": 9.27056,
+                "total_flops": 141416054784,
+                "wall_sec": 21.66,
+                "replay_capacity": 64,
+                "replay_rng_seed": 10000
+              },
+              {
+                "seed": 1,
+                "lr": 0.003,
+                "inner_steps": 8,
+                "test_bpc": 9.29374,
+                "total_flops": 141416054784,
+                "wall_sec": 22.73,
+                "replay_capacity": 64,
+                "replay_rng_seed": 10001
+              },
+              {
+                "seed": 2,
+                "lr": 0.003,
+                "inner_steps": 8,
+                "test_bpc": 9.32212,
+                "total_flops": 141416054784,
+                "wall_sec": 22.34,
+                "replay_capacity": 64,
+                "replay_rng_seed": 10002
+              }
+            ],
+            "mean_test_bpc": 9.29547,
+            "mean_total_flops": 141416054784
+          },
+          "16": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr": 0.003,
+                "inner_steps": 16,
+                "test_bpc": 10.16978,
+                "total_flops": 282832109568,
+                "wall_sec": 44.66,
+                "replay_capacity": 64,
+                "replay_rng_seed": 10000
+              },
+              {
+                "seed": 1,
+                "lr": 0.003,
+                "inner_steps": 16,
+                "test_bpc": 10.1429,
+                "total_flops": 282832109568,
+                "wall_sec": 44.86,
+                "replay_capacity": 64,
+                "replay_rng_seed": 10001
+              },
+              {
+                "seed": 2,
+                "lr": 0.003,
+                "inner_steps": 16,
+                "test_bpc": 10.18042,
+                "total_flops": 282832109568,
+                "wall_sec": 48.6,
+                "replay_capacity": 64,
+                "replay_rng_seed": 10002
+              }
+            ],
+            "mean_test_bpc": 10.16437,
+            "mean_total_flops": 282832109568
+          }
+        }
+      }
+    },
+    "large": {
+      "params": 460200,
+      "arms": {
+        "baseline": {
+          "4": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr": 0.003,
+                "inner_steps": 4,
+                "test_bpc": 8.81325,
+                "total_flops": 137132236800,
+                "wall_sec": 15.4
+              },
+              {
+                "seed": 1,
+                "lr": 0.003,
+                "inner_steps": 4,
+                "test_bpc": 8.77603,
+                "total_flops": 137132236800,
+                "wall_sec": 13.71
+              },
+              {
+                "seed": 2,
+                "lr": 0.003,
+                "inner_steps": 4,
+                "test_bpc": 8.80855,
+                "total_flops": 137132236800,
+                "wall_sec": 14.38
+              }
+            ],
+            "mean_test_bpc": 8.79928,
+            "mean_total_flops": 137132236800
+          },
+          "8": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr": 0.003,
+                "inner_steps": 8,
+                "test_bpc": 9.44297,
+                "total_flops": 274264473600,
+                "wall_sec": 27.97
+              },
+              {
+                "seed": 1,
+                "lr": 0.003,
+                "inner_steps": 8,
+                "test_bpc": 9.43591,
+                "total_flops": 274264473600,
+                "wall_sec": 27.33
+              },
+              {
+                "seed": 2,
+                "lr": 0.003,
+                "inner_steps": 8,
+                "test_bpc": 9.40949,
+                "total_flops": 274264473600,
+                "wall_sec": 27.51
+              }
+            ],
+            "mean_test_bpc": 9.42946,
+            "mean_total_flops": 274264473600
+          },
+          "16": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr": 0.003,
+                "inner_steps": 16,
+                "test_bpc": 10.87062,
+                "total_flops": 548528947200,
+                "wall_sec": 55.44
+              },
+              {
+                "seed": 1,
+                "lr": 0.003,
+                "inner_steps": 16,
+                "test_bpc": 10.9913,
+                "total_flops": 548528947200,
+                "wall_sec": 55.89
+              },
+              {
+                "seed": 2,
+                "lr": 0.003,
+                "inner_steps": 16,
+                "test_bpc": 10.90227,
+                "total_flops": 548528947200,
+                "wall_sec": 55.2
+              }
+            ],
+            "mean_test_bpc": 10.9214,
+            "mean_total_flops": 548528947200
+          }
+        },
+        "clip": {
+          "4": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr": 0.003,
+                "inner_steps": 4,
+                "test_bpc": 8.81637,
+                "total_flops": 138560697600,
+                "wall_sec": 14.02,
+                "clip_norm": 1.0,
+                "grad_norm_mean": 1.197536,
+                "grad_norm_max": 5.642539,
+                "clipped_step_frac": 0.856959
+              },
+              {
+                "seed": 1,
+                "lr": 0.003,
+                "inner_steps": 4,
+                "test_bpc": 8.78621,
+                "total_flops": 138560697600,
+                "wall_sec": 14.17,
+                "clip_norm": 1.0,
+                "grad_norm_mean": 1.182189,
+                "grad_norm_max": 3.68829,
+                "clipped_step_frac": 0.82732
+              },
+              {
+                "seed": 2,
+                "lr": 0.003,
+                "inner_steps": 4,
+                "test_bpc": 8.83668,
+                "total_flops": 138560697600,
+                "wall_sec": 14.46,
+                "clip_norm": 1.0,
+                "grad_norm_mean": 1.176135,
+                "grad_norm_max": 4.376147,
+                "clipped_step_frac": 0.80799
+              }
+            ],
+            "mean_test_bpc": 8.81309,
+            "mean_total_flops": 138560697600
+          },
+          "8": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr": 0.003,
+                "inner_steps": 8,
+                "test_bpc": 9.35339,
+                "total_flops": 277121395200,
+                "wall_sec": 27.54,
+                "clip_norm": 1.0,
+                "grad_norm_mean": 2.071839,
+                "grad_norm_max": 8.241115,
+                "clipped_step_frac": 0.960052
+              },
+              {
+                "seed": 1,
+                "lr": 0.003,
+                "inner_steps": 8,
+                "test_bpc": 9.3252,
+                "total_flops": 277121395200,
+                "wall_sec": 28.17,
+                "clip_norm": 1.0,
+                "grad_norm_mean": 1.974892,
+                "grad_norm_max": 10.193331,
+                "clipped_step_frac": 0.946521
+              },
+              {
+                "seed": 2,
+                "lr": 0.003,
+                "inner_steps": 8,
+                "test_bpc": 9.30967,
+                "total_flops": 277121395200,
+                "wall_sec": 28.81,
+                "clip_norm": 1.0,
+                "grad_norm_mean": 1.942549,
+                "grad_norm_max": 7.867712,
+                "clipped_step_frac": 0.949098
+              }
+            ],
+            "mean_test_bpc": 9.32942,
+            "mean_total_flops": 277121395200
+          },
+          "16": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr": 0.003,
+                "inner_steps": 16,
+                "test_bpc": 10.78376,
+                "total_flops": 554242790400,
+                "wall_sec": 56.86,
+                "clip_norm": 1.0,
+                "grad_norm_mean": 4.187304,
+                "grad_norm_max": 33.881168,
+                "clipped_step_frac": 0.908505
+              },
+              {
+                "seed": 1,
+                "lr": 0.003,
+                "inner_steps": 16,
+                "test_bpc": 10.84986,
+                "total_flops": 554242790400,
+                "wall_sec": 56.5,
+                "clip_norm": 1.0,
+                "grad_norm_mean": 3.935535,
+                "grad_norm_max": 26.006432,
+                "clipped_step_frac": 0.90174
+              },
+              {
+                "seed": 2,
+                "lr": 0.003,
+                "inner_steps": 16,
+                "test_bpc": 10.88669,
+                "total_flops": 554242790400,
+                "wall_sec": 56.11,
+                "clip_norm": 1.0,
+                "grad_norm_mean": 4.04653,
+                "grad_norm_max": 46.787445,
+                "clipped_step_frac": 0.906572
+              }
+            ],
+            "mean_test_bpc": 10.8401,
+            "mean_total_flops": 554242790400
+          }
+        },
+        "decay": {
+          "4": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr": 0.003,
+                "inner_steps": 4,
+                "test_bpc": 8.84381,
+                "total_flops": 137132236800,
+                "wall_sec": 13.83,
+                "lr_start": 0.003,
+                "lr_end": 0.00030000000000000003
+              },
+              {
+                "seed": 1,
+                "lr": 0.003,
+                "inner_steps": 4,
+                "test_bpc": 8.80244,
+                "total_flops": 137132236800,
+                "wall_sec": 13.61,
+                "lr_start": 0.003,
+                "lr_end": 0.00030000000000000003
+              },
+              {
+                "seed": 2,
+                "lr": 0.003,
+                "inner_steps": 4,
+                "test_bpc": 8.83461,
+                "total_flops": 137132236800,
+                "wall_sec": 13.55,
+                "lr_start": 0.003,
+                "lr_end": 0.00030000000000000003
+              }
+            ],
+            "mean_test_bpc": 8.82695,
+            "mean_total_flops": 137132236800
+          },
+          "8": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr": 0.003,
+                "inner_steps": 8,
+                "test_bpc": 9.0437,
+                "total_flops": 274264473600,
+                "wall_sec": 27.23,
+                "lr_start": 0.003,
+                "lr_end": 0.00030000000000000003
+              },
+              {
+                "seed": 1,
+                "lr": 0.003,
+                "inner_steps": 8,
+                "test_bpc": 9.02593,
+                "total_flops": 274264473600,
+                "wall_sec": 27.5,
+                "lr_start": 0.003,
+                "lr_end": 0.00030000000000000003
+              },
+              {
+                "seed": 2,
+                "lr": 0.003,
+                "inner_steps": 8,
+                "test_bpc": 9.03592,
+                "total_flops": 274264473600,
+                "wall_sec": 27.53,
+                "lr_start": 0.003,
+                "lr_end": 0.00030000000000000003
+              }
+            ],
+            "mean_test_bpc": 9.03518,
+            "mean_total_flops": 274264473600
+          },
+          "16": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr": 0.003,
+                "inner_steps": 16,
+                "test_bpc": 10.11292,
+                "total_flops": 548528947200,
+                "wall_sec": 54.71,
+                "lr_start": 0.003,
+                "lr_end": 0.00030000000000000003
+              },
+              {
+                "seed": 1,
+                "lr": 0.003,
+                "inner_steps": 16,
+                "test_bpc": 10.17723,
+                "total_flops": 548528947200,
+                "wall_sec": 60.15,
+                "lr_start": 0.003,
+                "lr_end": 0.00030000000000000003
+              },
+              {
+                "seed": 2,
+                "lr": 0.003,
+                "inner_steps": 16,
+                "test_bpc": 10.14675,
+                "total_flops": 548528947200,
+                "wall_sec": 55.17,
+                "lr_start": 0.003,
+                "lr_end": 0.00030000000000000003
+              }
+            ],
+            "mean_test_bpc": 10.14563,
+            "mean_total_flops": 548528947200
+          }
+        },
+        "replay": {
+          "4": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr": 0.003,
+                "inner_steps": 4,
+                "test_bpc": 9.01849,
+                "total_flops": 137132236800,
+                "wall_sec": 14.0,
+                "replay_capacity": 64,
+                "replay_rng_seed": 10000
+              },
+              {
+                "seed": 1,
+                "lr": 0.003,
+                "inner_steps": 4,
+                "test_bpc": 9.03832,
+                "total_flops": 137132236800,
+                "wall_sec": 13.97,
+                "replay_capacity": 64,
+                "replay_rng_seed": 10001
+              },
+              {
+                "seed": 2,
+                "lr": 0.003,
+                "inner_steps": 4,
+                "test_bpc": 9.02431,
+                "total_flops": 137132236800,
+                "wall_sec": 13.92,
+                "replay_capacity": 64,
+                "replay_rng_seed": 10002
+              }
+            ],
+            "mean_test_bpc": 9.02704,
+            "mean_total_flops": 137132236800
+          },
+          "8": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr": 0.003,
+                "inner_steps": 8,
+                "test_bpc": 9.51658,
+                "total_flops": 274264473600,
+                "wall_sec": 27.71,
+                "replay_capacity": 64,
+                "replay_rng_seed": 10000
+              },
+              {
+                "seed": 1,
+                "lr": 0.003,
+                "inner_steps": 8,
+                "test_bpc": 9.57485,
+                "total_flops": 274264473600,
+                "wall_sec": 29.18,
+                "replay_capacity": 64,
+                "replay_rng_seed": 10001
+              },
+              {
+                "seed": 2,
+                "lr": 0.003,
+                "inner_steps": 8,
+                "test_bpc": 9.59594,
+                "total_flops": 274264473600,
+                "wall_sec": 27.58,
+                "replay_capacity": 64,
+                "replay_rng_seed": 10002
+              }
+            ],
+            "mean_test_bpc": 9.56246,
+            "mean_total_flops": 274264473600
+          },
+          "16": {
+            "runs": [
+              {
+                "seed": 0,
+                "lr": 0.003,
+                "inner_steps": 16,
+                "test_bpc": 10.36922,
+                "total_flops": 548528947200,
+                "wall_sec": 54.77,
+                "replay_capacity": 64,
+                "replay_rng_seed": 10000
+              },
+              {
+                "seed": 1,
+                "lr": 0.003,
+                "inner_steps": 16,
+                "test_bpc": 10.39228,
+                "total_flops": 548528947200,
+                "wall_sec": 55.44,
+                "replay_capacity": 64,
+                "replay_rng_seed": 10001
+              },
+              {
+                "seed": 2,
+                "lr": 0.003,
+                "inner_steps": 16,
+                "test_bpc": 10.39872,
+                "total_flops": 548528947200,
+                "wall_sec": 55.14,
+                "replay_capacity": 64,
+                "replay_rng_seed": 10002
+              }
+            ],
+            "mean_test_bpc": 10.38674,
+            "mean_total_flops": 548528947200
+          }
+        }
+      }
+    }
+  }
+}

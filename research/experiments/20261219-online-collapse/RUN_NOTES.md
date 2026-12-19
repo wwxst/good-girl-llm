@@ -48,5 +48,7 @@ baseline 三格与 P0 `raw.json` 的 Pure online 均值逐位一致（8.8855 / 8
 
 ## 5. 重跑
 
-- 启动时间：待填（见下方追加）。
-- 结束时间 / 退出码：待填。
+- 启动时间：2026-12-19 11:10（后台 PID 27780，`run.log` 创建）。
+- 结束时间：2026-12-19 11:54:31；`exit_code=0`；`wall_sec_total=2665.1 s`。
+- `checkpoint.json` 完成 24/24 cell，签名与 `raw.json` 的 data/env/config/source 一致；`raw.json` 已写。
+- 复现门 6/6 PASS；baseline 逐种子与 P0 完全一致（最大绝对差 0）。
